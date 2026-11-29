@@ -5,7 +5,6 @@ local ADDON, YB = ...
 local ICON = "INV_MISC_QUESTIONMARK"
 
 local function name(key) local _, n = YB:Spell(key); return n or "?" end
-local function click(button) return "/click " .. button .. " LeftButton true\n/click " .. button .. " LeftButton false" end
 
 -- Índice de una forma en la barra de formas (cambia al aprender formas nuevas)
 function YB:FormIndex(key)
@@ -42,14 +41,22 @@ YB.MACROS = {
   { "YB Bear Enrage", function() return formExtra("bear", "enrage") end, false, true },
   { "YB Travel",     function() return "#showtooltip\n/cast [swimming] " .. name("aquatic") .. "; " .. name("travel") end, true, false },
   { "YB Rejuv Self", function() return "#showtooltip\n/cast [@player] " .. name("rejuv") end, true, false },
+  { "YB Regrowth Self", function() return "#showtooltip\n/cast [@player] " .. name("regrowth") end, true, false },
   { "YB Ping",       function() return YB.PingCommand() .. " [@target,exists][]" end, false, true },
-  { "YB EC Frases",  function() return click("ControllerKeyboardPhrasesToggle") end, false, true },
-  { "YB EC Consum",  function() return click("ControllerKeyboardWheelToggle") end, false, true },
-  { "YB EC Usables", function() return click("ControllerKeyboardUsableToggle") end, false, true },
   { "YB Ajustes",    function() return "/yag" end, false, true },
-  { "YB EC Ajustes", function() return "/ec config" end, false, true },
 }
-local DECK_KEY_MACROS = { ["YB Travel"] = true, ["YB Rejuv Self"] = true, ["YB EC Frases"] = true, ["YB Ajustes"] = true }
+-- Macros de la 6.0 que no funcionaban (abrir ventanas de Easy Controller con /click): se borran al preparar
+YB.OLD_MACROS = { "YB EC Frases", "YB EC Consum", "YB EC Usables", "YB EC Ajustes" }
+function YB:DeleteOldMacros()
+  if YB.InCombat() then return 0 end
+  local n = 0
+  for _, m in ipairs(YB.OLD_MACROS) do
+    local i = GetMacroIndexByName(m)
+    if i and i ~= 0 then DeleteMacro(i); n = n + 1 end
+  end
+  return n
+end
+local DECK_KEY_MACROS = { ["YB Travel"] = true, ["YB Rejuv Self"] = true, ["YB Ajustes"] = true }
 
 function YB.MacroBody(n)
   if GetMacroIndexByName(n) == 0 then return nil end

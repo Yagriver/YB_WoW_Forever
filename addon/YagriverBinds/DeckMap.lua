@@ -37,6 +37,7 @@ local VIEWS = {
   { id = "ec", button = "L2 + R2", caption = "Easy Controller: mantén L2 + R2 y pulsa", change = {
     AB = { "A B X Y", "A = Emergencias", "B = Habilidades", "X = Formas", "Y = Utilidad" },
     RST = { "Stick derecho", "Apunta en la rueda", "Clic (R3) = modo sanador" },
+    DP = { "Cruceta", "Arriba = utilizables", "Abajo = consumibles", "Izq. = frases típicas" },
     L2 = { "L2", "Mantenido" }, R2 = { "R2", "Mantenido" } } },
   { id = "town", button = "Juego Ciudad", caption = "Juego Ciudad: solo lo que cambia", change = {
     L4 = { "L4", "Viaje / Acuática", "Mantener = Ctrl" }, L5 = { "L5", "Oso", "Mantener = Mayús" },
@@ -53,7 +54,7 @@ local SCREEN = {   -- lo que sale en la pantalla de la Deck en cada vista
                    { "Menú del pad derecho", { "yb_innervate", "yb_barkskin", "yb_natures_grasp", "yb_rejuv_me" }, 2, 38 } },
          text = { "\"Chat + Prof.\" abre ahora las frases de Easy Controller." } },
   ec = { title = "Ruedas de Easy Controller", text = { "Mantén L2 + R2 y pulsa A, X, Y o B.",
-         "Mini ruedas: apunta con el stick derecho y suelta.", "Utilidad (Y) es grande: elige con el stick.",
+         "Apunta con el stick y suelta.", "Cruceta: arriba utilizables, abajo consumibles,", "izquierda frases típicas.",
          "R3 (también con L2, R2 o los dos): modo sanador." } },
   town = { title = "Juego Ciudad", text = { "Solo cambian L4 y L5 mantenidos:", "Ctrl y Mayús, para Ctrl/Mayús + clic",
            "(enlazar objetos, partir montones).", " ", "Todo lo demás = juego Combate." } },
@@ -184,8 +185,9 @@ local function drawScreen(page, viewId)
     ty = ty + 20
   end
   if cfg.id == "ec" and not (YB.EC and YB.EC:Applied()) then
-    cfg = { title = cfg.title, text = { cfg.text[1], cfg.text[2], cfg.text[3], cfg.text[4], " ",
-      "|cffffff00Aún sin preparar: pestaña Easy Controller.|r" } }
+    local t = { unpack(cfg.text) }
+    table.insert(t, "|cffffff00Aún sin preparar: pestaña Easy Controller.|r")
+    cfg = { title = cfg.title, text = t }
   end
   for _, l in ipairs(cfg.text or {}) do
     local t = text("GameFontHighlightSmall"); t:ClearAllPoints(); t:SetPoint("TOPLEFT", page, "TOPLEFT", sx + 14, -ty); t:SetText(l)

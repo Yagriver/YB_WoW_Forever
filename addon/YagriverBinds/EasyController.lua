@@ -59,10 +59,33 @@ end
 
 function EC:SlotAction(s)
   local kind, v = s[1], s[2]
+  if kind == "first" then
+    -- la primera opción que tengas; si no, la última
+    for i = 2, #s do
+      local o = s[i]
+      if o[1] ~= "spell" or select(3, YB:Spell(o[2])) or i == #s then return self:SlotAction(o) end
+    end
+  end
   if kind == "spell" then local id, n = YB:Spell(v); return id and ("spell:" .. id), n end
   if kind == "macro" then return "macro:" .. v, v end
   if kind == "item" then return "item:" .. v, YB.ItemName(v) or ("objeto " .. v) end
   if kind == "mount" then return self:MountAction() end
+end
+-- ¿Este contenido de un hueco es de YB (cualquier rango de sus hechizos, o una de sus opciones)?
+-- Lo que hayas cambiado tú a mano no lo toca nunca.
+function EC:IsOurs(s, cur)
+  if type(cur) ~= "string" then return false end
+  local opts = s[1] == "first" and { select(2, unpack(s)) } or { s }
+  local curSpell = tonumber(cur:match("^spell:(%d+)$") or "")
+  for _, o in ipairs(opts) do
+    if o[1] == "spell" then
+      for _, id in ipairs(YB.SPELL[o[2]] or {}) do
+        if curSpell and (curSpell == id or (YB.SpellName(curSpell) and YB.SpellName(curSpell) == YB.SpellName(id))) then return true end
+      end
+    elseif o[1] == "macro" and cur == "macro:" .. o[2] then return true
+    elseif o[1] == "item" and cur == "item:" .. o[2] then return true end
+  end
+  return false
 end
 function EC:PartyAction(p)
   local id, n = YB:Spell(p.spell)
@@ -71,10 +94,13 @@ end
 
 ---------------------------------------------------------------- vista previa
 local LAYER_TEXT = { [""] = "", LT = "ZL + ", RT = "ZR + ", LTRT = "ZL + ZR + " }
-local POSITION = { A = "abajo (A)", B = "derecha (B)", X = "izquierda (X)", Y = "arriba (Y)", R3 = "R3" }
+local POSITION = { A = "abajo (A)", B = "derecha (B)", X = "izquierda (X)", Y = "arriba (Y)", R3 = "R3",
+  UP = "cruceta arriba", DOWN = "cruceta abajo", LEFT = "cruceta izquierda", RIGHT = "cruceta derecha" }
 local LAYER_DECK = { [""] = "", LT = "L2 + ", RT = "R2 + ", LTRT = "L2 + R2 + " }
 local function combo(input, layer)
-  if YB:Device() == "deck" then return LAYER_DECK[layer] .. input end   -- en la Deck las letras coinciden
+  if YB:Device() == "deck" then   -- en la Deck las letras coinciden
+    return LAYER_DECK[layer] .. ((input:len() > 2) and POSITION[input] or input)
+  end
   return LAYER_TEXT[layer] .. (POSITION[input] or input)
 end
 function EC:Preview()
@@ -88,13 +114,16 @@ function EC:Preview()
     table.insert(lines, ("%s  %s (%s): %s"):format(combo(w.input, w.layer), w.name:gsub("^YB ", ""),
       w.style == "stick" and "mini de stick" or "grande", table.concat(names, ", ")))
   end
+  for _, b in ipairs(YB.EC_BUILTIN) do
+    table.insert(lines, ("%s  %s (de Easy Controller)"):format(combo(b.input, b.layer), b.name))
+  end
   for _, p in ipairs(YB.EC_PARTY) do
     local _, n = self:PartyAction(p)
     table.insert(lines, ("%s  sanador: %s"):format(combo(p.input, p.layer), n or "?"))
   end
   table.insert(lines, "Opciones: vender lo gris, reparar, ocultar errores de cada pulsación, punto central que cambia de color (OLED)" ..
     (YB:Device() == "pc" and ", letras de Switch" or "") .. ".")
-  table.insert(lines, "R3 deja de hacer ping: el ping (" .. YB.PingCommand() .. ") va en la rueda de Utilidad.")
+  table.insert(lines, "R3 deja de hacer ping: el ping (" .. YB.PingCommand() .. ") va en Emergencias y Utilidad.")
   return lines
 end
 
@@ -107,8 +136,20 @@ end
 local OPTIONS = {
   { path = { "modules", "sellJunk" }, value = true },
   { path = { "modules", "autoRepair" }, value = true },
-  { path = { "features", "quietErrors" }, value = true, apply = function(ck) if ck.QuietErrors and ck.QuietErrors.Apply then ck.QuietErrors:Apply() end end },
 }
+-- Ocultar errores: la 1.24 tenía una opción; desde la 1.25 son dos (texto y voz)
+local function quietApply(ck) if ck.QuietErrors and ck.QuietErrors.Apply then pcall(ck.QuietErrors.Apply, ck.QuietErrors) end end
+local function options()
+  local list = { unpack(OPTIONS) }
+  local ck = CK()
+  if ck and ck.QuietErrors and ck.QuietErrors.HideText then
+    table.insert(list, { path = { "features", "hideErrorText" }, value = true, apply = quietApply })
+    table.insert(list, { path = { "features", "muteErrorVoice" }, value = true, apply = quietApply })
+  else
+    table.insert(list, { path = { "features", "quietErrors" }, value = true, apply = quietApply })
+  end
+  return list
+end
 local function getPath(t, path) for i = 1, #path - 1 do t = t and t[path[i]] end return t and t[path[#path]] end
 local function setPath(t, path, v)
   for i = 1, #path - 1 do t[path[i]] = t[path[i]] or {}; t = t[path[i]] end
@@ -180,6 +221,17 @@ applyInner = function(self, b)
     end
   end
 
+  -- Easy Controller's own wheels on L2 + R2 + D-pad
+  for _, w in ipairs(YB.EC_BUILTIN) do
+    remember(b, s, w.input, w.layer)
+    if ck.MapPage:Put(ck.Mapping.BY_ID[w.input], w.layer, w.action) then
+      done = done + 1
+    else
+      table.insert(failed, combo(w.input, w.layer) .. " (" .. w.name .. ")")
+    end
+  end
+  YB:DeleteOldMacros()
+
   -- healer mode on R3 (alone first: then its trigger layers open up)
   for _, p in ipairs(YB.EC_PARTY) do
     local action = self:PartyAction(p)
@@ -192,7 +244,7 @@ applyInner = function(self, b)
   end
 
   -- options
-  for _, o in ipairs(OPTIONS) do
+  for _, o in ipairs(options()) do
     local k = table.concat(o.path, ".")
     if b.options[k] == nil then
       local cur = getPath(s, o.path)
@@ -269,9 +321,10 @@ function EC:SyncRanks()
     local wheel = id and ck.MyWheels:Get(id)
     if wheel then
       for i, slot in ipairs(w.slots) do
-        if slot[1] == "spell" then
-          local action = self:SlotAction(slot)
-          if action and wheel.slots[i] ~= action then ck.MyWheels:SetSlot(id, i, action); changed = changed + 1 end
+        local action = self:SlotAction(slot)
+        local cur = wheel.slots[i]
+        if action and cur ~= action and self:IsOurs(slot, cur) then
+          ck.MyWheels:SetSlot(id, i, action); changed = changed + 1
         end
       end
     end

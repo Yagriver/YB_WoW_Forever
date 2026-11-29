@@ -52,7 +52,8 @@ def build(base, before_load=""):
     function MW:SetSlot(id, i, a) self:Get(id).slots[i] = a end
     function MW:SetStyle(id, st) self:Get(id).style = st return 0 end
     function MW:Delete(id) for i, w in ipairs(S.myWheels.list) do if w.id == id then table.remove(S.myWheels.list, i) end end for k, v in pairs(S.replaced) do if v == "wheel:" .. id then S.replaced[k] = nil end end end
-    local M = { BY_ID = { A = { id = "A" }, B = { id = "B" }, X = { id = "X" }, Y = { id = "Y" }, R3 = { id = "R3" } } }
+    local M = { BY_ID = { A = { id = "A" }, B = { id = "B" }, X = { id = "X" }, Y = { id = "Y" }, R3 = { id = "R3" },
+      UP = { id = "UP" }, DOWN = { id = "DOWN" }, LEFT = { id = "LEFT" }, RIGHT = { id = "RIGHT" } } }
     function M:Enabled() return true end
     function M:SetReplaced(i, l, a) S.replaced[i .. ":" .. l] = a end
     function M:Apply() end
@@ -80,6 +81,10 @@ def build(base, before_load=""):
     function GetCurrentBindingSet() return 1 end
     function GetNumShapeshiftForms() return #FORMS end
     SLASH_PING1 = "/aviso"
+    NAMES[2637] = "Hibernar"; NAMES[18657] = "Hibernar"; NAMES[2908] = "Calmar animal"; NAMES[16914] = "Huracán"
+    NAMES[437138] = "Revivir"; NAMES[8936] = NAMES[8936] or "Recrecimiento"
+    KNOWN[2637] = true; KNOWN[437138] = true
+    function DeleteMacro(i) for n, m in pairs(MACROS) do if GetMacroIndexByName(n) == i then MACROS[n] = nil end end end
     function GetNumMacros() local a, c = 0, 0 for _, m in pairs(MACROS) do if m.perChar then c = c + 1 else a = a + 1 end end return a, c end
     ''')
     L.execute(before_load)

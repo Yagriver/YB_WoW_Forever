@@ -1,8 +1,15 @@
-Yagriver Binds 6.1 (PC)
+Yagriver Binds 6.2 (PC)
 =======================
 
 Un solo addon para el PC y la Steam Deck (la Deck tiene su propio paquete con install.sh).
 En el PC: modos PC y Moonlight, armas, y el boton "Preparar Easy Controller".
+
+Novedades de la 6.2
+  * Ruedas como las montaste a mano (fotos del 30/11), las cuatro mini de stick, rango maximo siempre.
+  * L2 + R2 + cruceta: arriba utilizables, abajo consumibles, izquierda frases tipicas (de Easy Controller).
+  * Si cambias un hueco a mano (otra pocion), YB ya no te lo pisa al subir de rango.
+  * Huracan entra solo en lugar del Ping de Utilidad al aprenderlo; Calmar animal, en lugar de un Hibernar.
+  * Borradas las macros YB EC Frases / Consum / Usables / Ajustes, que no funcionaban.
 
 Novedades de la 6.1
   * Gato + Acecho, Gato + Carrera y Oso + Enfurecer: primera pulsacion la forma, segunda el extra.
@@ -34,7 +41,8 @@ Lista de pruebas
   [ ] Las cuatro ruedas se abren y lanzan, tambien en combate. En las mini ruedas: suelta el stick derecho.
   [ ] Gato -> Acecho: primera pulsacion gato, segunda acecho. Igual Carrera y Enfurecer.
   [ ] Sanador: R3 abre tu grupo; empuja el stick derecho hacia alguien y suelta.
-  [ ] Utilidad: piedra, montura, frases rapidas, consumibles, ajustes de YB y de Easy Controller.
+  [ ] Utilidad: pociones, Claro de la Luna, Ping, venda, menu YB, piedra de hogar.
+  [ ] L2 + R2 + cruceta arriba / abajo / izquierda: utilizables, consumibles, frases.
   [ ] Ping desde la rueda: con objetivo marca al objetivo; sin objetivo, donde mires.
   [ ] Moonlight: comprueba si "abajo" es el boton de abajo de tu Switch (si A/B estan cambiados).
   [ ] Volver al escritorio: modo PC, teclado, tu escala.

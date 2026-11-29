@@ -1,5 +1,17 @@
 # Yagriver Binds 6 (un addon para PC y Steam Deck)
 
+## 6.2 — 2026-11-30
+- Ruedas según lo que Yago montó a mano (IDs sacados de su EasyController.lua):
+  Emergencias con Ping, Recrecimiento en ti (nueva macro YB Regrowth Self) e Hibernar;
+  Utilidad mini de stick con pociones fijas, Claro de la Luna, Ping → Huracán, venda, menú YB y piedra;
+  Habilidades con Marca de lo salvaje, Revivir, bebida, Renacer, Espinas, Hibernar → Calmar animal, comida, Hibernar.
+- Huecos "first": la primera opción que conozcas (Huracán, Calmar animal), puesta sola al aprenderla.
+- La sincronización de rangos solo toca huecos que siguen siendo de YB: lo cambiado a mano se queda.
+- L2 + R2 + cruceta: utilizables (arriba), consumibles (abajo), frases típicas (izquierda).
+- Borradas las macros YB EC Frases / Consum / Usables / Ajustes. En la Deck, "Chat + Prof." pulsa
+  directamente el botón de frases de Easy Controller.
+- Easy Controller 1.25+: ocultar errores son dos opciones (texto y voz); 1.27 leída.
+
 ## 6.1.1 — 2026-11-25
 - Easy Controller de otra versión: ya no bloquea "Preparar", solo avisa (en naranja en la pestaña y
   en el mensaje). Si Easy Controller falla a medias, YB lo dice y deja Deshacer disponible.

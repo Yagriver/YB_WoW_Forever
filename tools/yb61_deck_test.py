@@ -53,7 +53,7 @@ check(str(O["F3"]) == "MACRO YB Cat" and str(O["F1"]) == "MACRO YB Travel", "bac
 check(str(O["SHIFT-F3"]) == "CLICK YBClickProwl:LeftButton", "R4 hold: Prowl button")
 check(str(O["CTRL-F1"]) == "SPELL Enervar" and str(O["CTRL-F7"]) == "SPELL Curar veneno", "R5 spells by name")
 check(str(O["CTRL-SHIFT-1"]) == "TARGETSELF" and str(O["CTRL-SHIFT-5"]) == "TARGETPARTYMEMBER4", "party targets")
-check(str(O["CTRL-SHIFT-F11"]) == "MACRO YB EC Frases" and str(O["CTRL-SHIFT-F12"]) == "MACRO YB Ajustes", "old panel key opens EC phrases, YB menu key opens YB")
+check(str(O["CTRL-SHIFT-F11"]) == "CLICK ControllerKeyboardPhrasesToggle:LeftButton" and str(O["CTRL-SHIFT-F12"]) == "MACRO YB Ajustes", "old panel key opens EC phrases, YB menu key opens YB")
 check(str(O["CTRL-SHIFT-F5"]) == "MACRO YB Caster Set" and str(O["CTRL-F10"]) == "MACRO YB Hearth", "weapons and hearthstone")
 check(O["CTRL-F9"] is None, "mount key not touched")
 n = len([k for k in O.keys()])
@@ -69,7 +69,7 @@ check(g.SAVES == 1 and G.cleaned == 23, "saved once, 23 keys cleaned (got %s)" %
 
 M = g.MACROS
 check(str(M["YB Cat"].body) == "#showtooltip\n/cast Forma felina" and str(M["YB Bear"].body) == "#showtooltip\n/cast Forma de oso", "form macros")
-check(str(M["YB Hearth"].body) == "#showtooltip\n/use item:6948" and M["YB Ajustes"] is not None and M["YB EC Frases"] is not None, "key macros exist")
+check(str(M["YB Hearth"].body) == "#showtooltip\n/use item:6948" and M["YB Ajustes"] is not None, "key macros exist")
 check(str(M["YB Caster Set"].body) == "#showtooltip\n/equipslot 16 item:200\n/equipslot 17 item:201", "weapon set from the 5.5 saved weapons")
 
 # 2. login again: nothing more to clean
@@ -95,9 +95,11 @@ check(ec("Applied") == True, "Undo available after the half-way error")
 ok, msg = ec("Undo")
 check(ok, "Undo after the error: " + str(msg))
 ex('ControllerKeyboard.MyWheels.SetStyle = REAL_SETSTYLE')
-# 4b. the newer version working: prepared, with the warning
+# 4b. the newer version working (1.25+: two options to hide errors): prepared, with the warning
+ex('ControllerKeyboard.QuietErrors.HideText = function() end')
 ok, msg = ec("Apply")
 check(ok and "1.26.0" in str(msg), "newer version prepared, warning in the message")
+check(g.ECS.features.hideErrorText == True and g.ECS.features.muteErrorVoice == True, "1.25+: error text and voice both hidden")
 ex('ECV = "1.24.0"')
 ok, msg = ec("Apply")
 check(ok and "1.24" not in str(msg) and str(g.ECS.reticle.mode) == "cycle" and str(g.ECS.glyphStyle) == "auto", "OLED dot on the Deck, labels left alone")

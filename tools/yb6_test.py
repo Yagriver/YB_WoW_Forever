@@ -56,7 +56,7 @@ ex('ECV = "1.24.0"')
 lines = [str(x) for x in ec("Preview").values()]
 print("   " + "\n   ".join(lines))
 check(any("ZL + ZR + abajo (A)  Emergencias (mini de stick): Enervar, Pielcorteza" in l for l in lines), "preview: Emergencias on A")
-check(any("Caballo marrón" in l for l in lines), "preview: the mount from bar 5 button 12")
+check(any("cruceta abajo  Rueda de consumibles" in l for l in lines), "preview: Easy Controller's own wheels on the D-pad")
 check(any("R3  sanador: Rejuvenecimiento" in l for l in lines), "preview: healer on R3")
 
 # 6. apply
@@ -67,13 +67,18 @@ S = g.ECS
 wheels = {str(w.name): w for w in S.myWheels.list.values()}
 check(set(wheels) == {"YB Emergencias", "YB Formas", "YB Utilidad", "YB Habilidades"}, "four YB wheels")
 em, fo, ut, ab = wheels["YB Emergencias"], wheels["YB Formas"], wheels["YB Utilidad"], wheels["YB Habilidades"]
-check(em.style == "stick" and fo.style == "stick" and ab.style == "stick" and ut.style is None, "mini stick wheels, Utilidad big")
-check(str(em.slots[1]) == "spell:29166" and str(em.slots[4]) == "macro:YB Rejuv Self" and str(em.slots[8]) == "spell:5232", "Emergencias slots (MotW at its best rank)")
+check(em.style == "stick" and fo.style == "stick" and ab.style == "stick" and ut.style == "stick", "all four are mini stick wheels")
+check([str(x) for x in em.slots.values()] == ["spell:29166", "spell:22812", "spell:16689", "macro:YB Ping", "macro:YB Regrowth Self",
+      "spell:2782", "spell:8946", "spell:2637"], "Emergencias as in the photo, Regrowth on you instead of Rebirth")
 check(str(fo.slots[2]) == "macro:YB Cat Prowl" and str(fo.slots[4]) == "spell:5487" and str(fo.slots[7]) == "macro:YB Caster Set", "Formas slots (Bear while Dire Bear is unknown)")
-check(str(ut.slots[1]) == "item:6948" and str(ut.slots[2]) == "spell:458" and str(ut.slots[3]) == "macro:YB Ping", "Utilidad slots")
-check(ab.slots[7] is None and str(ab.slots[6]) == "spell:18960", "Habilidades: six spells, two free")
+check([str(x) for x in ut.slots.values()] == ["item:1710", "spell:18960", "macro:YB Ping", "item:3531", "item:3385",
+      "macro:YB Ajustes", "item:2459", "item:6948"], "Utilidad: potions fixed, Ping until Hurricane, YB menu")
+check([str(x) for x in ab.slots.values()] == ["spell:5232", "spell:437138", "item:1708", "spell:20484", "spell:467",
+      "spell:2637", "item:2687", "spell:2637"], "Habilidades as in the photo (MotW at its best rank)")
 R = S.replaced
 check(str(R["A:LTRT"]) == "wheel:%d" % em.id and str(R["X:LTRT"]) == "wheel:%d" % fo.id and str(R["Y:LTRT"]) == "wheel:%d" % ut.id and str(R["B:LTRT"]) == "wheel:%d" % ab.id, "wheels on ZL+ZR+A/X/Y/B")
+check(str(R["UP:LTRT"]) == "wheel:usable" and str(R["DOWN:LTRT"]) == "wheel:consumables" and str(R["LEFT:LTRT"]) == "wheel:phrases" and R["RIGHT:LTRT"] is None,
+      "D-pad: usable up, consumables down, phrases left")
 check(str(R["R3:"]) == "wheel:party:1058" and str(R["R3:LT"]) == "wheel:party:8936" and str(R["R3:RT"]) == "wheel:party:5185" and str(R["R3:LTRT"]) == "wheel:party:20484", "healer on R3 layers, best ranks")
 puts = [str(x) for x in g.PUTS.values()]
 check(puts.index("R3:=wheel:party:1058") < puts.index("R3:LT=wheel:party:8936"), "R3 alone is set before its trigger layers")
@@ -84,7 +89,8 @@ check(str(g.MACROS["YB Cat Prowl"].body) == "#showtooltip Acecho\n/cast [noform:
 check(str(g.MACROS["YB Bear Enrage"].body) == "#showtooltip Enfurecer\n/cast [noform:1] Forma de oso; Enfurecer", "Enrage: bear index 1")
 check(str(g.MACROS["YB Ping"].body) == "/aviso [@target,exists][]", "ping uses the client's own command (/aviso in Spanish)")
 check(str(g.MACROS["YB Travel"].body) == "#showtooltip\n/cast [swimming] Forma acuática; Forma de viaje", "Deck's YB Travel left as it was")
-check("ControllerKeyboardPhrasesToggle LeftButton true" in str(g.MACROS["YB EC Frases"].body), "quick phrases macro")
+check(g.MACROS["YB EC Frases"] is None and g.MACROS["YB EC Usables"] is None and g.MACROS["YB EC Ajustes"] is None, "the 6.0 macros that didn't work are deleted")
+check(str(g.MACROS["YB Regrowth Self"].body) == "#showtooltip\n/cast [@player] Recrecimiento", "YB Regrowth Self")
 check(g.MACROS["YB Rejuv Self"] is not None, "YB Rejuv Self created when missing")
 check(ec("Applied") == True, "remembered as applied")
 
@@ -102,6 +108,15 @@ ex('FORMS = { 5487, 1066, 768 }; FIRE("UPDATE_SHAPESHIFT_FORMS")')
 # 7c. a 6.0 install that turned range tint on: 6.1 turns it off again at login
 ex('ECS.features.rangeTint = true; YagriverBindsCharDB.ec.options["features.rangeTint"] = false; FIRE("PLAYER_LOGIN"); ADVANCE(2)')
 check(g.ECS.features.rangeTint == False and g.YagriverBindsCharDB.ec.options["features.rangeTint"] is None, "6.0's range tint switched back off")
+
+# 7d. your own changes are kept; learned spells fill their slots
+ex('local id; for k, w in pairs(ECS.myWheels.list) do if w.name == "YB Utilidad" then id = w end end; id.slots[1] = "item:929"')
+ex('KNOWN[16914] = true; KNOWN[2908] = true; FIRE("SPELLS_CHANGED"); ADVANCE(2.5)')
+wheels = {str(w.name): w for w in S.myWheels.list.values()}
+check(str(wheels["YB Utilidad"].slots[1]) == "item:929", "a potion you changed by hand stays")
+check(str(wheels["YB Utilidad"].slots[3]) == "spell:16914", "Hurricane replaces Ping once learned")
+check(str(wheels["YB Habilidades"].slots[6]) == "spell:2908" and str(wheels["YB Habilidades"].slots[8]) == "spell:2637", "Soothe Animal replaces one Hibernate once bought")
+ex('KNOWN[16914] = nil; KNOWN[2908] = nil')
 
 # 8. a new rank is learned
 ex('KNOWN[1430] = true; BEST["Rejuvenecimiento"] = 1430; FIRE("SPELLS_CHANGED"); ADVANCE(2.5)')
@@ -133,7 +148,8 @@ ex('YagriverBindsDB.device = "pc"')
 
 # 12. never saves bindings, never deletes macros
 src = "".join(open(os.path.join(base, f), encoding="utf-8").read() for f in os.listdir(base) if f.endswith(".lua") and f != "Deck.lua")
-for bad in ["SaveBindings", "DeleteMacro", "SetBinding(", "SetBindingClick(", "SetBindingSpell", "SetBindingMacro("]:
+check(src.count("DeleteMacro(") == 1 and "OLD_MACROS" in src, "DeleteMacro only for YB's own old 6.0 macros")
+for bad in ["SaveBindings", "SetBinding(", "SetBindingClick(", "SetBindingSpell", "SetBindingMacro("]:
     check(bad not in src, "never calls " + bad + " (outside the Deck cleanup)")
 
 print("\n%d failures" % len(fails))

@@ -8,6 +8,7 @@ local ADDON, YB = ...
 
 -- { tecla, tipo, valor, texto }
 --   macro: nombre de macro YB | spell: clave de YB.SPELL | hold: clave de YB.SPELL (botón oculto) |
+--   click: botón de otro addon (las frases de Easy Controller, como su propio atajo) |
 --   cmd: comando de WoW
 YB.DECK_BINDS = {
   { "F1", "macro", "YB Travel", "L4: Viaje / Acuática" },
@@ -27,7 +28,7 @@ YB.DECK_BINDS = {
   { "CTRL-F10", "macro", "YB Hearth", "R5 + cruceta arriba: Piedra de hogar" },
   { "CTRL-SHIFT-F5", "macro", "YB Caster Set", "R5 + cruceta izq.: arma de lanzador" },
   { "CTRL-SHIFT-F6", "macro", "YB Feral Set", "R5 + cruceta der.: arma feral" },
-  { "CTRL-SHIFT-F11", "macro", "YB EC Frases", "R5 + pad izq.: frases (Easy Controller)" },
+  { "CTRL-SHIFT-F11", "click", "ControllerKeyboardPhrasesToggle", "R5 + pad izq.: frases (Easy Controller)" },
   { "CTRL-SHIFT-F12", "macro", "YB Ajustes", "R5 + pad izq.: menú YB" },
   { "CTRL-SHIFT-1", "cmd", "TARGETSELF", "L2 + pad izq.: yo" },
   { "CTRL-SHIFT-2", "cmd", "TARGETPARTYMEMBER1", "L2 + pad izq.: grupo 1" },
@@ -90,6 +91,8 @@ function YB:ApplyDeckKeys(owner)
     elseif kind == "hold" then
       local _, name = self:HoldButton(value)
       SetOverrideBindingClick(owner, false, key, name, "LeftButton")
+    elseif kind == "click" then
+      SetOverrideBindingClick(owner, false, key, value, "LeftButton")
     elseif kind == "cmd" then
       SetOverrideBinding(owner, false, key, value)
     end

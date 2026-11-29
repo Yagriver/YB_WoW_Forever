@@ -22,6 +22,7 @@ YB.SPELL = {
   removeCurse = { 2782 }, poison = { 2893, 8946 }, motw = { 1126 },
   regrowth = { 8936 }, healingTouch = { 5185 },
   wrath = { 5176 }, moonfire = { 8921 }, roots = { 339 }, faerieFire = { 770 }, thorns = { 467 }, moonglade = { 18960 },
+  hibernate = { 2637 }, soothe = { 2908 }, hurricane = { 16914 }, revive = { 437138 },
 }
 -- Formas donde va el arma feral (Oso, Oso temible, Gato): para el aviso de arma
 YB.feralForms = { 5487, 9634, 768 }
@@ -38,20 +39,39 @@ YB.controllerAddons = { "ControllerForever", "ForeverControllerTweaks", "Improve
 
 -- Ruedas de Easy Controller (ver EasyController.lua). Botones por posición en la barra del mando:
 -- A abajo, X izquierda, Y arriba, B derecha (los nombres de la Deck).
+-- Huecos en el orden de Easy Controller: 1 arriba y luego en el sentido de las agujas del reloj
+-- (arriba-der., der., abajo-der., abajo, abajo-izq., izq., arriba-izq.).
 --   { "spell", clave de YB.SPELL } | { "macro", nombre } | { "item", id } | { "mount" }
+--   { "first", opción, opción... }: la primera que conozcas (para hechizos que aún no tienes)
+-- Los hechizos van siempre al rango más alto que conozcas.
 YB.EC_WHEELS = {
   { name = "YB Emergencias", input = "A", layer = "LTRT", style = "stick", slots = {
-    { "spell", "innervate" }, { "spell", "barkskin" }, { "spell", "grasp" }, { "macro", "YB Rejuv Self" },
-    { "spell", "rebirth" }, { "spell", "removeCurse" }, { "spell", "poison" }, { "spell", "motw" } } },
+    { "spell", "innervate" }, { "spell", "barkskin" }, { "spell", "grasp" }, { "macro", "YB Ping" },
+    { "macro", "YB Regrowth Self" }, { "spell", "removeCurse" }, { "spell", "poison" }, { "spell", "hibernate" } } },
   { name = "YB Formas", input = "X", layer = "LTRT", style = "stick", slots = {
     { "spell", "cat" }, { "macro", "YB Cat Prowl" }, { "macro", "YB Cat Dash" }, { "spell", "bear" },
     { "macro", "YB Bear Enrage" }, { "macro", "YB Travel" }, { "macro", "YB Caster Set" }, { "macro", "YB Feral Set" } } },
-  { name = "YB Utilidad", input = "Y", layer = "LTRT", style = nil, slots = {
-    { "item", 6948 }, { "mount" }, { "macro", "YB Ping" }, { "macro", "YB EC Frases" },
-    { "macro", "YB EC Consum" }, { "macro", "YB EC Usables" }, { "macro", "YB Ajustes" }, { "macro", "YB EC Ajustes" } } },
+  { name = "YB Utilidad", input = "Y", layer = "LTRT", style = "stick", slots = {
+    { "item", 1710 },                                  -- Poción de curación superior
+    { "spell", "moonglade" },
+    { "first", { "spell", "hurricane" }, { "macro", "YB Ping" } },   -- Huracán cuando lo aprendas
+    { "item", 3531 },                                  -- Venda de lana pesada
+    { "item", 3385 },                                  -- Poción de maná inferior
+    { "macro", "YB Ajustes" },
+    { "item", 2459 },                                  -- Poción de velocidad
+    { "item", 6948 } } },                              -- Piedra de hogar
   { name = "YB Habilidades", input = "B", layer = "LTRT", style = "stick", slots = {
-    { "spell", "wrath" }, { "spell", "moonfire" }, { "spell", "roots" }, { "spell", "faerieFire" },
-    { "spell", "thorns" }, { "spell", "moonglade" } } },
+    { "spell", "motw" }, { "spell", "revive" }, { "item", 1708 },       -- Néctar dulce
+    { "spell", "rebirth" }, { "spell", "thorns" },
+    { "first", { "spell", "soothe" }, { "spell", "hibernate" } },        -- Calmar animal cuando lo compres
+    { "item", 2687 },                                                    -- Costillas de cerdo secas
+    { "spell", "hibernate" } } },
+}
+-- Ruedas de serie de Easy Controller en L2 + R2 + cruceta
+YB.EC_BUILTIN = {
+  { input = "UP", layer = "LTRT", action = "wheel:usable", name = "Rueda de objetos utilizables" },
+  { input = "DOWN", layer = "LTRT", action = "wheel:consumables", name = "Rueda de consumibles" },
+  { input = "LEFT", layer = "LTRT", action = "wheel:phrases", name = "Frases típicas" },
 }
 -- Modo sanador en R3: cada capa abre la rueda del grupo con ese hechizo
 YB.EC_PARTY = {
@@ -60,4 +80,4 @@ YB.EC_PARTY = {
   { input = "R3", layer = "RT",   spell = "healingTouch" },
   { input = "R3", layer = "LTRT", spell = "rebirth" },
 }
-YB.EC_TESTED = { ["1.24"] = true }   -- versiones de Easy Controller cuyo código he leído
+YB.EC_TESTED = { ["1.24"] = true, ["1.27"] = true }   -- versiones de Easy Controller cuyo código he leído
