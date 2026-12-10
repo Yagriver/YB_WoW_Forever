@@ -27,6 +27,5 @@ for %%D in (YagriverBindsPC YBProbe) do (
     echo OK: %%D quitado.
   )
 )
-if not exist "%ADDONS%\EasyController\" echo AVISO: falta Easy Controller en AddOns. Instalalo (CurseForge o su zip).
 echo Arranca WoW, o escribe /reload si ya esta abierto.
 pause
