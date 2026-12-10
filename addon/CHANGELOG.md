@@ -1,5 +1,16 @@
 # Yagriver Binds 6 (un addon para PC y Steam Deck)
 
+## 6.6 — 2026-12-11
+- "Preparar Controller Forever" (pestaña "C. Forever", /yag cf, deshacer con /yag sincf): con las
+  funciones del propio Controller Forever 3.9 monta la base de Easy Controller:
+  Ruedas personalizadas 1-4 = Emergencias, Formas, Utilidad, Habilidades (con nombre; hechizos por su
+  nombre = rango más alto); ZL + ZR + A / X / Y / B = esas ruedas; ZL + ZR + cruceta: abajo
+  consumibles, izquierda chat rápido, arriba rueda de ventanas.
+- Apunta lo que había en esos botones y ruedas; Deshacer lo deja igual. Las ruedas 5-6 y lo que
+  cambies a mano no se tocan.
+- Al aprender Huracán o Calmar animal, y cuando YB reescribe sus macros, las ruedas se ponen al día.
+- Las pestañas Easy Controller y C. Forever solo salen si ese addon está activado (o preparado).
+
 ## 6.5.1 — 2026-12-10
 - Forever no deja que un addon ponga "Correr auto." en L3 dentro de su contexto de mando: YB la pone
   en el contexto normal, que hace lo mismo, y ya no avisa de "8 cosas distintas".

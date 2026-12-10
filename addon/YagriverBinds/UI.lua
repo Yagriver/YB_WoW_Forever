@@ -67,7 +67,15 @@ local function page()
 end
 -- { id, texto, ancho, solo en este dispositivo }
 local tabDefs = { { "home", "Inicio", 78 }, { "weapons", "Armas", 70 }, { "device", "Dispositivo", 98 },
-  { "ec", "Easy Controller", 122 }, { "checks", "Comprobar", 94 }, { "deckmap", "Mapa de la Deck", 122, "deck" } }
+  { "ec", "Easy Controller", 122, function() return YB.IsLoaded("EasyController") or YB.EC:Applied() end },
+  { "cf", "C. Forever", 96, function() return YB.IsLoaded("ControllerForever") or YB.CF:Applied() end },
+  { "checks", "Comprobar", 94 }, { "deckmap", "Mapa de la Deck", 122, "deck" } }
+-- una pestaña con condición: dispositivo ("deck"/"pc") o una función
+local function tabVisible(d)
+  if d[4] == nil then return true end
+  if type(d[4]) == "function" then local ok, v = pcall(d[4]); return ok and v and true or false end
+  return d[4] == YB:Device()
+end
 for _, d in ipairs(tabDefs) do
   pages[d[1]] = page()
   tabs[d[1]] = button(f, d[2], d[3], 24)
@@ -76,7 +84,7 @@ local function placeTabs()
   local x = 14
   for _, d in ipairs(tabDefs) do
     local b = tabs[d[1]]
-    if d[4] and d[4] ~= YB:Device() then b:Hide()
+    if not tabVisible(d) then b:Hide()
     else b:Show(); b:ClearAllPoints(); b:SetPoint("TOPLEFT", x, -30); x = x + d[3] + 4 end
   end
 end
@@ -371,6 +379,46 @@ buildEC = function()
   rl:SetScript("OnClick", function() if not YB.InCombat() then ReloadUI() end end)
 end
 
+---------------------------------------------------------------- CONTROLLER FOREVER
+local cfConfirm, buildCF = 0, nil
+buildCF = function()
+  local p = pages.cf
+  local add = holder(p)
+  local y = 0
+  local cf = YB.CF
+  y = section(add, p, "Estado", y)
+  local ready, why = cf:Ready()
+  y = para(add, p, (YB.IsLoaded("ControllerForever") and ("Controller Forever " .. tostring(cf:Version()) .. ". ") or "") ..
+    (ready and "|cff40ff40Listo para preparar.|r" or ("|cffffff00" .. tostring(why) .. "|r")) ..
+    (cf:Applied() and "  |cff40ff40Ya preparado por YB.|r" or ""), y, "GameFontHighlight")
+  local warn = YB.IsLoaded("ControllerForever") and cf:VersionWarning()
+  if warn then y = para(add, p, "|cffff9020" .. warn .. "|r", y) end
+  y = section(add, p, "Lo que YB pondrá (como lo tenías con Easy Controller)", y)
+  for _, line in ipairs(cf:Preview()) do y = para(add, p, line, y) end
+  y = para(add, p, "Botones A, B, X, Y como Xbox: A abajo, B derecha, X izquierda, Y arriba. " ..
+    "El resto, como viene Controller Forever: un toque de ZL o ZR apunta a aliado o enemigo.", y)
+  local armed = GetTime() < cfConfirm
+  local go = add(button(p, armed and "CONFIRMAR: preparar" or (cf:Applied() and "Preparar de nuevo" or "Preparar Controller Forever"), 240, 30))
+  go:SetPoint("BOTTOMLEFT", 0, 2)
+  tip(go, "Dos clics. Apunta lo que había en cada botón para Deshacer.\nFuera de combate y con la interfaz de mando. También /yag cf")
+  if not ready then go:Disable() else go:Enable() end
+  go:SetScript("OnClick", function()
+    if GetTime() < cfConfirm then
+      cfConfirm = 0
+      run(function() return cf:Apply() end, buildCF)
+    else
+      cfConfirm = GetTime() + 15
+      say("Pulsa CONFIRMAR antes de 15 s para preparar Controller Forever.", true)
+      buildCF()
+    end
+  end)
+  local un = add(button(p, "Deshacer", 120, 30)); un:SetPoint("LEFT", go, "RIGHT", 10, 0)
+  if cf:Applied() then un:Enable() else un:Disable() end
+  un:SetScript("OnClick", function() run(function() return cf:Undo() end, buildCF) end)
+  local rl = add(button(p, "Recargar interfaz", 150, 30)); rl:SetPoint("BOTTOMRIGHT", 0, 2)
+  rl:SetScript("OnClick", function() if not YB.InCombat() then ReloadUI() end end)
+end
+
 ---------------------------------------------------------------- COMPROBAR
 local function buildChecks()
   local p = pages.checks
@@ -408,10 +456,10 @@ local function buildDeckMap()
   YB:DeckMapBuild(pages.deckmap); YB:DeckMapShow()
 end
 local builders = { home = buildHome, weapons = function() buildWeapons() end, device = function() buildDevice() end,
-  ec = function() buildEC() end, checks = buildChecks, deckmap = buildDeckMap }
+  ec = function() buildEC() end, cf = function() buildCF() end, checks = buildChecks, deckmap = buildDeckMap }
 local current = "home"
 show = function(which)
-  if (which == "deckmap" and YB:Device() ~= "deck") then which = "home" end
+  for _, d in ipairs(tabDefs) do if d[1] == which and not tabVisible(d) then which = "home" end end
   current = which
   placeTabs()
   if which == "deckmap" and YB.DeckMapSize then f:SetSize(YB.DeckMapSize[1], YB.DeckMapSize[2]) else f:SetSize(W, H) end
@@ -423,7 +471,7 @@ for k, b in pairs(tabs) do b:SetScript("OnClick", function() show(k) end) end
 
 function YB:Toggle(open)
   if f:IsShown() and not open then f:Hide() return end
-  say(""); confirmUntil = 0; f:Show()
+  say(""); confirmUntil = 0; cfConfirm = 0; f:Show()
   show(YB:Device() and current or "home")
 end
 
@@ -432,6 +480,8 @@ SLASH_YAGRIVERBINDS2 = "/yb"
 SlashCmdList["YAGRIVERBINDS"] = function(msg)
   local arg = (msg or ""):lower():match("^%s*(%S*)")
   if arg ~= "" and YB.CPX and YB.CPX:Slash(arg) then return end
+  if arg == "cf" then local ok, msg = YB.CF:Apply(); YB.Tell(msg or ""); return end
+  if arg == "sincf" then local ok, msg = YB.CF:Undo(); YB.Tell(msg or ""); return end
   YB:Toggle()
 end
 

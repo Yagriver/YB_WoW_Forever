@@ -1,7 +1,14 @@
-Yagriver Binds 6.5.1 (PC)
+Yagriver Binds 6.6 (PC)
 =======================
 
-VOLVER DE CONSOLEPORT (6.5)
+VOCONTROLLER FOREVER (6.6)
+  1. Easy Controller desactivado, Controller Forever activado, IU para mandos encendida (modo Moonlight).
+  2. /yag > pestana "C. Forever" > "Preparar Controller Forever" > "CONFIRMAR" (o /yag cf).
+  3. ZL + ZR + A / X / Y / B abren Emergencias, Formas, Utilidad y Habilidades;
+     ZL + ZR + cruceta: abajo consumibles, izquierda chat rapido, arriba rueda de ventanas.
+  Deshacer: el boton de la pestana (o /yag sincf).
+
+LVER DE CONSOLEPORT (6.5)
   1. Instala esta version (install_pc.bat).
   2. Entra y escribe /yag forever. YB desactiva ConsolePort, recarga y deja el mando como Forever de
      serie (botones, gatillos y modificadores como el 22/11). El teclado no se toca.
