@@ -5,7 +5,7 @@
 --     no las copia a la otra máquina. Las macros YB sí se comparten, a propósito.
 --   * Nada se cambia en combate.
 local ADDON, YB = ...
-YB.VERSION = "6.3.1"
+YB.VERSION = "6.3.2"
 
 ---------------------------------------------------------------- compatibilidad de API
 function YB.SpellName(id)
@@ -134,6 +134,9 @@ end
 function YB:Mode() return self:Global().modes[self:ModeKey()] end
 -- Estilo de interfaz de un modo: "1" mando, "0" teclado y ratón. En la Deck se puede cambiar por modo.
 function YB:StyleFor(m)
+  -- Con ConsolePort la interfaz de mando de Forever choca (le prohíbe pulsar su propia barra):
+  -- mientras ConsolePort esté activado, YB la deja siempre apagada.
+  if YB.IsLoaded("ConsolePort") then return "0" end
   local mode = self:Global().modes[m]
   return (mode and mode.style) or YB.MODE_STYLE[m]
 end
