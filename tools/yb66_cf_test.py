@@ -136,6 +136,13 @@ ex('InputUtil.IsGamepadUIEnabled = function() return true end; COMBAT = true')
 ok, why = cf("Ready"); check(not ok and "combate" in why, "refused in combat")
 ex('COMBAT = false')
 
+# L's Ctrl (put back by YB 6.5): given back to Controller Forever at login
+ex('CVARS.GamePadEmulateCtrl = "PADLSHOULDER"; LOG = {}; FIRE("PLAYER_LOGIN"); ADVANCE(6)')
+check(ev('CVARS.GamePadEmulateCtrl') == "none" and ev('LOGHAS("/reload")'), "L's Ctrl taken off for Controller Forever")
+ex('LOG = {}')
+L.eval('function(yb) yb:ConsolePortLogin() end')(YB)
+check(ev('CVARS.GamePadEmulateCtrl') == "none", "the ConsolePort revert never puts it back while Controller Forever is on")
+
 # the tab builds
 ex('LOG = {}'); L.eval('function(yb) yb:Toggle(true) end')(YB)
 ex('local o = FIND("C. Forever"); o.scripts.OnClick(o)')

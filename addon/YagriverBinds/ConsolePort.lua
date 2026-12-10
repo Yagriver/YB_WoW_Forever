@@ -55,8 +55,11 @@ function REV.Differences()
       end
     end
   end
-  for n, v in pairs(YB.FOREVER_CVARS) do
-    if getCVar(n) ~= nil and getCVar(n) ~= v then out[#out + 1] = n .. " = " .. tostring(getCVar(n)) end
+  -- (con Controller Forever los modificadores son cosa suya: L deja de ser Ctrl)
+  if not YB.IsLoaded("ControllerForever") then
+    for n, v in pairs(YB.FOREVER_CVARS) do
+      if getCVar(n) ~= nil and getCVar(n) ~= v then out[#out + 1] = n .. " = " .. tostring(getCVar(n)) end
+    end
   end
   return out
 end
@@ -77,7 +80,9 @@ function REV:Restore()
       if (GetBindingAction(k, false) or "") ~= (normal or "") then SetBinding(k, normal) end
     end
   end
-  for n, v in pairs(YB.FOREVER_CVARS) do if getCVar(n) ~= nil and getCVar(n) ~= v then pcall(YB.SetCVar, n, v) end end
+  if not YB.IsLoaded("ControllerForever") then
+    for n, v in pairs(YB.FOREVER_CVARS) do if getCVar(n) ~= nil and getCVar(n) ~= v then pcall(YB.SetCVar, n, v) end end
+  end
   if before > 0 then SaveBindings(GetCurrentBindingSet()) end
   YB:Global().revertCP = nil
   local left = REV.Differences()

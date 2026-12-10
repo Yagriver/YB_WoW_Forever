@@ -1,5 +1,11 @@
 # Yagriver Binds 6 (un addon para PC y Steam Deck)
 
+## 6.7.1 — 2026-12-11
+- L mantenido abría el apuntado a aliados de Forever en vez de la página de Controller Forever:
+  la vuelta de ConsolePort (6.5) devolvió a L el "Ctrl" del juego (GamePadEmulateCtrl), que
+  Controller Forever le quita. Con Controller Forever activado YB se lo quita al entrar y la vuelta
+  de ConsolePort ya no toca los modificadores.
+
 ## 6.7 — 2026-12-11
 - Controller Forever por formas, en sus páginas de mantener L / R (las barras del juego no se tocan):
   R mantenido = ataque de cada forma (normal: Cólera, Fuego lunar, Fuego estelar, Raíces...; gato:

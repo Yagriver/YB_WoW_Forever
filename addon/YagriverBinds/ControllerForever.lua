@@ -427,9 +427,27 @@ function YB:RefreshMacros(...)
   return r
 end
 
+-- L mantenido: Controller Forever quita a L su "Ctrl" del juego (GamePadEmulateCtrl) para que L sea suyo.
+-- YB 6.5 lo devolvió a L al volver de ConsolePort, y entonces mantener L abría el apuntado de Forever.
+function CF:FixLeftCtrl()
+  if not YB.IsLoaded("ControllerForever") or YB.InCombat() then return false end
+  local ok, cur = pcall(YB.GetCVar, "GamePadEmulateCtrl")
+  if ok and cur == "PADLSHOULDER" then
+    pcall(YB.SetCVar, "GamePadEmulateCtrl", "none")
+    YB.Tell("L vuelve a ser de Controller Forever (le quito el Ctrl del juego). Escribe /reload.")
+    return true
+  end
+  return false
+end
+
 local ev = CreateFrame("Frame")
+ev:RegisterEvent("PLAYER_LOGIN")
 ev:RegisterEvent("SPELLS_CHANGED")
 ev:RegisterEvent("PLAYER_REGEN_ENABLED")
 ev:SetScript("OnEvent", function(_, event)
+  if event == "PLAYER_LOGIN" then
+    if C_Timer and C_Timer.After then C_Timer.After(5, function() CF:FixLeftCtrl() end) else CF:FixLeftCtrl() end
+    return
+  end
   if event == "SPELLS_CHANGED" or CF.syncPending then CF.syncPending = nil; CF:SyncSoon() end
 end)
