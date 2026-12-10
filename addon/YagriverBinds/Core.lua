@@ -5,7 +5,7 @@
 --     no las copia a la otra máquina. Las macros YB sí se comparten, a propósito.
 --   * Nada se cambia en combate.
 local ADDON, YB = ...
-YB.VERSION = "6.2"
+YB.VERSION = "6.3"
 
 ---------------------------------------------------------------- compatibilidad de API
 function YB.SpellName(id)
@@ -383,7 +383,9 @@ function YB:Conflicts()
   local out = {}
   if YB.IsLoaded("YagriverBindsPC") then table.insert(out, "YagriverBindsPC (la versión anterior) está activado: desactívalo.") end
   for _, name in ipairs(YB.controllerAddons) do
-    if YB.IsLoaded(name) then table.insert(out, name .. " está activado: se pelearía con Easy Controller por los botones.") end
+    if YB.IsLoaded(name) and YB.IsLoaded("EasyController") then
+      table.insert(out, name .. " y Easy Controller están activados a la vez: se pelearían por los botones.")
+    end
   end
   return out
 end

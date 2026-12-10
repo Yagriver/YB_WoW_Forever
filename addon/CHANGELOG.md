@@ -1,5 +1,13 @@
 # Yagriver Binds 6 (un addon para PC y Steam Deck)
 
+## 6.3 — 2026-12-10
+- Prueba de ConsolePort (solo PC, pestaña "Prueba CP", /yag cpprep, /yag cp, /yag sincp):
+  copia de todas las teclas del mando (contexto normal y de mando de Forever) y de las opciones antes
+  de instalar ConsolePort; sincronización de teclas apagada; ZL = Mayús, ZR = Ctrl, L1 = Alt con toque
+  (0,3 s) = aliado, R1 = enemigo, L1 + A Fuego lunar, L1 + B Rejuvenecimiento en ti, anillo en ZL + ZR + Y
+  apuntado con el stick derecho, R1 confirma. Deshacer lo devuelve todo y vuelve a Easy Controller.
+- "Addons que chocan" solo avisa si un addon de mando y Easy Controller están activados a la vez.
+
 ## 6.2 — 2026-11-30
 - Ruedas según lo que Yago montó a mano (IDs sacados de su EasyController.lua):
   Emergencias con Ping, Recrecimiento en ti (nueva macro YB Regrowth Self) e Hibernar;

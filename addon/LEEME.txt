@@ -1,5 +1,29 @@
-Yagriver Binds 6.2 (PC)
+Yagriver Binds 6.3 (PC)
 =======================
+
+PRUEBA DE CONSOLEPORT (nuevo en la 6.3, de quita y pon)
+  Comprueba si ConsolePort resuelve lo que Easy Controller no puede:
+  toque de L1/R1 = apuntar y L1 mantenido = capa nueva, y andar con una rueda abierta.
+
+  Paso 1, ANTES de instalar ConsolePort
+    Instala esta version de YB (install_pc.bat) y entra al juego.
+    /yag > pestana "Prueba CP" > "1. Preparar" (o escribe /yag cpprep).
+    YB apunta todas tus teclas del mando y deja de sincronizarlas con el servidor (la Deck no se entera).
+    Sal del juego.
+  Paso 2
+    Instala ConsolePort con la app de CurseForge (la ultima version, 3.3.22 o mas nueva).
+    Entra. Si ConsolePort abre su bienvenida, cierrala sin elegir nada.
+    /yag > "Prueba CP" > "2. Aplicar prueba" > "CONFIRMAR" (o /yag cp). Se recarga sola.
+  Que comprobar (en la Switch por Moonlight)
+    1. Toque de L1 = aliado mas cercano. Toque de R1 = enemigo mas cercano.
+    2. Manten L1 + A = Fuego lunar (tambien en gato). L1 + B = Rejuvenecimiento en ti.
+    3. Corre con el stick izquierdo. Toque de ZL + ZR + Y abre el anillo; apunta con el stick
+       derecho SIN dejar de correr; R1 confirma (B cierra).
+    4. ZL, ZR y ZL + ZR siguen siendo capas con los botones de base de ConsolePort.
+    En los botones de ConsolePort, "A" es el boton de ABAJO, "B" el de la derecha.
+  Volver como estaba: /yag > "Prueba CP" > "Deshacer prueba" (o /yag sincp).
+    Tus teclas, Easy Controller activado, ConsolePort desactivado. Se recarga sola.
+
 
 Un solo addon para el PC y la Steam Deck (la Deck tiene su propio paquete con install.sh).
 En el PC: modos PC y Moonlight, armas, y el boton "Preparar Easy Controller".
