@@ -1,124 +1,109 @@
--- Yagriver Binds 6.4 - ConsolePort en Forever: limpiar lo que choca y comprobar el perfil.
+-- Yagriver Binds 6.5 - volver de ConsolePort a la interfaz de mando de Forever.
 --
--- Lo que hay debajo (leído en el código de ConsolePort 3.3.22):
---  * Forever guarda las teclas de su modo mando en un contexto aparte (GamepadModeInGameCore).
---    ConsolePort activa ese contexto siempre, también con la "IU para mandos" apagada.
---  * Las teclas de ese contexto (GAMEPADACTIONBUTTON1-8, GAMEPADLEFTMOD, OPENRADIAL...) pulsan la
---    barra de mando de Blizzard, que ConsolePort_Bar esconde desde un addon. Pulsar una barra escondida
---    así acaba en "ConsolePort se ha bloqueado de una acción..." (UseAction, SetPreferredGamepadInteractTarget).
---  * Encender la IU para mandos vuelve a poner esas teclas de Blizzard en los botones sin modificador.
--- Por eso, con ConsolePort cargado y la IU para mandos apagada, YB quita al entrar las de ese contexto
--- que chocan: las que pulsan la barra de Blizzard y las que caen en una combinación que ya es tuya.
+-- ConsolePort (y su import) dejó teclas del mando en el contexto normal, cambió los modificadores
+-- (ZL Mayús, ZR Ctrl, L Alt) y YB 6.4 pudo quitar teclas del contexto de mando de Forever.
+-- Esto lo deja exactamente como estaba antes de ConsolePort, según tu YBProbe del 22/11:
+--   * contexto normal: ninguna tecla del mando;
+--   * contexto de mando (GamepadModeInGameCore): las 128 de serie de Forever;
+--   * GamePadEmulateShift = ZL, GamePadEmulateCtrl = L, Alt nada, toque 350 ms.
+-- Se hace solo al entrar, con ConsolePort ya desactivado, si queda rastro suyo (o si lo pides).
 local ADDON, YB = ...
-local CPX = {}
-YB.CPX = CPX
+local REV = {}
+YB.CPX = REV
 
+local CP_ADDONS = { "ConsolePort", "ConsolePort_Bar", "ConsolePort_Cursor", "ConsolePort_Keyboard",
+  "ConsolePort_Menu", "ConsolePort_Rings", "ConsolePort_Target", "ConsolePort_World", "ConsolePort_Config" }
 local PAD_KEYS = { "PAD1", "PAD2", "PAD3", "PAD4", "PAD5", "PAD6", "PADDUP", "PADDDOWN", "PADDLEFT", "PADDRIGHT",
   "PADLSHOULDER", "PADRSHOULDER", "PADLTRIGGER", "PADRTRIGGER", "PADLSTICK", "PADRSTICK",
   "PADBACK", "PADFORWARD", "PADSOCIAL", "PADSYSTEM", "PADPADDLE1", "PADPADDLE2", "PADPADDLE3", "PADPADDLE4" }
 local PREFIXES = { "", "SHIFT-", "CTRL-", "ALT-", "CTRL-SHIFT-", "ALT-SHIFT-", "ALT-CTRL-", "ALT-CTRL-SHIFT-" }
+-- Forever de serie (YBProbe 22/11): cada botón hace lo mismo con cualquier modificador
+YB.FOREVER_PAD = {
+  PAD1 = "GAMEPADACTIONBUTTON8", PAD2 = "GAMEPADACTIONBUTTON7", PAD3 = "GAMEPADACTIONBUTTON5", PAD4 = "GAMEPADACTIONBUTTON6",
+  PADDUP = "GAMEPADACTIONBUTTON2", PADDRIGHT = "GAMEPADACTIONBUTTON3", PADDDOWN = "GAMEPADACTIONBUTTON4", PADDLEFT = "GAMEPADACTIONBUTTON1",
+  PADLSHOULDER = "GAMEPADLEFTTARGETMODIFIER", PADRSHOULDER = "GAMEPADRIGHTTARGETMODIFIER",
+  PADLTRIGGER = "GAMEPADLEFTMOD", PADRTRIGGER = "GAMEPADRIGHTMOD",
+  PADLSTICK = "TOGGLEAUTORUN", PADRSTICK = "TOGGLEPINGSYSTEM", PADBACK = "TOGGLEUIFOCUS", PADFORWARD = "OPENRADIAL",
+}
+YB.FOREVER_CVARS = { GamePadEmulateShift = "PADLTRIGGER", GamePadEmulateCtrl = "PADLSHOULDER",
+  GamePadEmulateAlt = "none", GamePadEmulateTapWindowMs = "350" }
 
 local function ctx() return Enum and Enum.BindingContext and Enum.BindingContext.GamepadModeInGameCore end
 local function getCVar(n) local ok, v = pcall(YB.GetCVar, n) return ok and v or nil end
 
-function CPX.Loaded() return YB.IsLoaded("ConsolePort") and true or false end
+function REV.Loaded() return YB.IsLoaded("ConsolePort") and true or false end
 
--- ¿Está encendida la "Habilitar IU para mandos (beta)" de Forever?
-function CPX.NativeUI()
-  if InputUtil and InputUtil.IsGamepadUIEnabled then
-    local ok, on = pcall(InputUtil.IsGamepadUIEnabled)
-    if ok then return on and true or false end
-  end
-  return YB:InterfaceStyle() == "1"
-end
-
--- Acciones que solo funcionan con la IU para mandos (pulsan la barra de mando de Blizzard)
-local UI_ONLY = { GAMEPADLEFTMOD = true, GAMEPADRIGHTMOD = true, OPENRADIAL = true, TOGGLEUIFOCUS = true }
-local function clashes(key, action)
-  if not action or action == "" then return false end
-  if action:match("^GAMEPADACTIONBUTTON") or UI_ONLY[action] then return true end
-  local mine = GetBindingAction(key, false)          -- la misma combinación ya tiene una tecla tuya
-  return mine ~= nil and mine ~= ""
-end
-
--- Teclas de Blizzard en el contexto del modo mando que chocan con ConsolePort
--- (las demás, como el panel de talentos en el botón Home, se quedan)
-function CPX.Leftovers()
+-- Qué falta para estar como Forever de serie
+function REV.Differences()
   local c, out = ctx(), {}
-  if not c then return out end
   for _, key in ipairs(PAD_KEYS) do
     for _, pre in ipairs(PREFIXES) do
       local k = pre .. key
-      if clashes(k, GetBindingAction(k, false, c)) then out[#out + 1] = k end
+      local mine = GetBindingAction(k, false) or ""
+      if mine ~= "" then out[#out + 1] = k .. " (normal) = " .. mine end
+      if c then
+        local want = YB.FOREVER_PAD[key] or ""
+        local have = GetBindingAction(k, false, c) or ""
+        if have ~= want then out[#out + 1] = k .. " (mando) = " .. (have == "" and "nada" or have) end
+      end
     end
+  end
+  for n, v in pairs(YB.FOREVER_CVARS) do
+    if getCVar(n) ~= nil and getCVar(n) ~= v then out[#out + 1] = n .. " = " .. tostring(getCVar(n)) end
   end
   return out
 end
 
--- Quitar las que chocan. Solo con ConsolePort cargado, la IU para mandos apagada y fuera de combate.
-function CPX:Sweep()
+function REV:Restore()
   if YB.InCombat() then return false, "Sal del combate primero." end
-  if not CPX.Loaded() then return false, "ConsolePort no está cargado." end
-  if CPX.NativeUI() then return false, "Apaga antes 'Habilitar IU para mandos (beta)' (Esc > Opciones > Mando)." end
+  if REV.Loaded() then return false, "ConsolePort sigue activado: /yag forever lo desactiva y recarga." end
   local c = ctx()
-  if not c then return true, "Este cliente no tiene contexto de mando: nada que quitar.", 0 end
-  local keys = CPX.Leftovers()
-  for _, k in ipairs(keys) do SetBinding(k, nil, c) end
-  if #keys > 0 then SaveBindings(GetCurrentBindingSet()) end
-  local left = #CPX.Leftovers()
-  if left > 0 then return false, ("Quedan %d teclas de Blizzard que no he podido quitar."):format(left), #keys - left end
-  return true, ("Quitadas %d teclas del modo mando de Blizzard."):format(#keys), #keys
-end
-
--- Comprobación completa. Devuelve líneas para la ventana y el chat.
-function CPX:Check()
-  local P, lines, bad = YB.CP_PROFILE, {}, 0
-  local function add(ok, text) lines[#lines + 1] = (ok and "|cff40ff40OK|r  " or "|cffff4040MAL|r  ") .. text; if not ok then bad = bad + 1 end end
-  add(CPX.Loaded(), "ConsolePort cargado")
-  local native = CPX.NativeUI()
-  add(not native, native and "IU para mandos (beta) ENCENDIDA: apágala en Esc > Opciones > Mando" or "IU para mandos (beta) apagada")
-  local left = CPX.Leftovers()
-  add(#left == 0, #left == 0 and "Sin teclas de Blizzard por encima" or
-    ("%d teclas de Blizzard por encima (%s...): botón 'Quitar teclas de Blizzard'"):format(#left, table.concat(left, ", ", 1, math.min(3, #left))))
-  local cvBad = {}
-  for n, v in pairs(P.cvars) do
-    if n ~= "SoftTargetInteract" and getCVar(n) ~= v then cvBad[#cvBad + 1] = n .. "=" .. tostring(getCVar(n)) end
+  local before = #REV.Differences()
+  for _, key in ipairs(PAD_KEYS) do
+    for _, pre in ipairs(PREFIXES) do
+      local k = pre .. key
+      if (GetBindingAction(k, false) or "") ~= "" then SetBinding(k, nil) end
+      if c then
+        local want = YB.FOREVER_PAD[key]
+        if (GetBindingAction(k, false, c) or "") ~= (want or "") then SetBinding(k, want, c) end
+      end
+    end
   end
-  add(#cvBad == 0, #cvBad == 0 and "ZL = Mayús, ZR = Ctrl, L = Alt, toque 0,3 s" or ("Modificadores distintos: " .. table.concat(cvBad, ", ")))
-  local n, ok, wrong = 0, 0, {}
-  for k, v in pairs(P.binds) do
-    n = n + 1
-    local a = GetBindingAction(k, false) or ""
-    if a == v then ok = ok + 1 else wrong[#wrong + 1] = k .. " = " .. (a == "" and "nada" or a) end
+  for n, v in pairs(YB.FOREVER_CVARS) do if getCVar(n) ~= nil and getCVar(n) ~= v then pcall(YB.SetCVar, n, v) end end
+  if before > 0 then SaveBindings(GetCurrentBindingSet()) end
+  YB:Global().revertCP = nil
+  local left = REV.Differences()
+  if #left > 0 then return false, ("Quedan %d cosas distintas de Forever de serie: %s"):format(#left, table.concat(left, "; ", 1, math.min(3, #left))) end
+  return true, before > 0 and ("Mando como Forever de serie otra vez (%d cosas devueltas)."):format(before) or "El mando ya estaba como Forever de serie."
+end
+
+-- /yag forever: desactiva ConsolePort, recarga y al entrar lo devuelve todo
+function REV:Start()
+  if YB.InCombat() then return false, "Sal del combate primero." end
+  YB:Global().revertCP = true
+  if REV.Loaded() then
+    if C_AddOns and C_AddOns.DisableAddOn then for _, n in ipairs(CP_ADDONS) do pcall(C_AddOns.DisableAddOn, n) end end
+    if C_Timer and C_Timer.After then C_Timer.After(2, function() if not YB.InCombat() then ReloadUI() end end) end
+    return true, "ConsolePort desactivado. Se recarga en 2 s y al entrar YB devuelve el mando a Forever de serie."
   end
-  table.sort(wrong)
-  add(ok == n, ("Perfil: %d de %d combinaciones como el import"):format(ok, n) ..
-    (#wrong > 0 and (" (distintas: " .. table.concat(wrong, "; ", 1, math.min(4, #wrong)) .. (#wrong > 4 and "; ..." or "") .. ")") or ""))
-  return bad == 0, lines, wrong
+  return self:Restore()
 end
 
-function CPX:Report()
-  local allOK, lines, wrong = self:Check()
-  YB.Tell(allOK and "ConsolePort: todo en orden." or "ConsolePort: hay cosas que no cuadran:")
-  for _, l in ipairs(lines) do print("   " .. l) end
-  if #wrong > 4 then for i = 5, #wrong do print("      " .. wrong[i]) end end
-  return allOK
-end
-
--- Al entrar: si ConsolePort está y la IU para mandos está apagada, fuera las teclas de Blizzard.
-function CPX:OnLogin()
-  if not CPX.Loaded() then return end
-  if CPX.NativeUI() then
-    YB.Tell("|cffffff00ConsolePort necesita 'Habilitar IU para mandos (beta)' APAGADA|r (Esc > Opciones > Mando). " ..
-      "Con ella encendida salen los avisos de 'bloqueado'.")
+-- Al entrar: si ConsolePort ya no está y queda rastro suyo, devolverlo solo
+function REV:OnLogin()
+  local g = YB:Global()
+  if REV.Loaded() then
+    if g.revertCP then YB.Tell("|cffffff00ConsolePort sigue activado.|r Desactívalo en la lista de addons (o /yag forever) y entra otra vez.") end
     return
   end
-  local ok, msg, n = self:Sweep()
-  if (n or 0) > 0 or not ok then YB.Tell("ConsolePort: " .. msg) end
+  local trace = 0
+  for k, v in pairs(YB.CP_PROFILE and YB.CP_PROFILE.binds or {}) do if GetBindingAction(k, false) == v then trace = trace + 1 end end
+  if not g.revertCP and trace < 5 then return end
+  local ok, msg = self:Restore()
+  YB.Tell((ok and "" or "|cffffff00") .. msg .. (ok and "" or "|r"))
 end
 
-function CPX:Slash(arg)
-  if arg == "cp" then self:Report() return true end
-  if arg == "cplimpiar" then local _, msg = self:Sweep(); YB.Tell(msg); return true end
+function REV:Slash(arg)
+  if arg == "forever" then local _, msg = self:Start(); YB.Tell(msg); return true end
   return false
 end

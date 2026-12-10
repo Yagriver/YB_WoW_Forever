@@ -67,8 +67,7 @@ local function page()
 end
 -- { id, texto, ancho, solo en este dispositivo }
 local tabDefs = { { "home", "Inicio", 78 }, { "weapons", "Armas", 70 }, { "device", "Dispositivo", 98 },
-  { "ec", "Easy Controller", 122 }, { "checks", "Comprobar", 94 }, { "deckmap", "Mapa de la Deck", 122, "deck" },
-  { "cp", "ConsolePort", 104 } }
+  { "ec", "Easy Controller", 122 }, { "checks", "Comprobar", 94 }, { "deckmap", "Mapa de la Deck", 122, "deck" } }
 for _, d in ipairs(tabDefs) do
   pages[d[1]] = page()
   tabs[d[1]] = button(f, d[2], d[3], 24)
@@ -372,35 +371,6 @@ buildEC = function()
   rl:SetScript("OnClick", function() if not YB.InCombat() then ReloadUI() end end)
 end
 
----------------------------------------------------------------- CONSOLEPORT
-local buildCP
-buildCP = function()
-  local p = pages.cp
-  local add = holder(p)
-  local y = 0
-  local cpx = YB.CPX
-  if not cpx.Loaded() then
-    y = section(add, p, "ConsolePort", y)
-    y = para(add, p, "ConsolePort no está cargado. Esta pestaña comprueba tu perfil de ConsolePort cuando lo tengas activado.", y)
-    return
-  end
-  y = section(add, p, "Estado", y)
-  local _, lines = cpx:Check()
-  for _, l in ipairs(lines) do y = para(add, p, l, y) end
-  y = section(add, p, "Cómo debe quedar", y)
-  for _, l in ipairs({
-    "IU para mandos (beta) APAGADA. Con ella encendida Blizzard pone sus teclas encima y salen los avisos de 'bloqueado'.",
-    "Al entrar, YB quita las teclas del modo mando de Blizzard que chocan (barra de mando, ZL/ZR de Blizzard...).",
-    "Si el perfil no está al 100 %, vuelve a importar consoleport_importar.txt en ConsolePort.",
-  }) do y = para(add, p, l, y) end
-  local go = add(button(p, "Comprobar otra vez", 170, 30)); go:SetPoint("BOTTOMLEFT", 0, 2)
-  tip(go, "También con /yag cp (lo escribe en el chat).")
-  go:SetScript("OnClick", function() cpx:Report(); buildCP() end)
-  local sw = add(button(p, "Quitar teclas de Blizzard", 200, 30)); sw:SetPoint("LEFT", go, "RIGHT", 10, 0)
-  tip(sw, "Quita del modo mando de Blizzard las teclas que chocan con ConsolePort.\nTambién con /yag cplimpiar")
-  sw:SetScript("OnClick", function() run(function() return cpx:Sweep() end, buildCP) end)
-end
-
 ---------------------------------------------------------------- COMPROBAR
 local function buildChecks()
   local p = pages.checks
@@ -438,7 +408,7 @@ local function buildDeckMap()
   YB:DeckMapBuild(pages.deckmap); YB:DeckMapShow()
 end
 local builders = { home = buildHome, weapons = function() buildWeapons() end, device = function() buildDevice() end,
-  ec = function() buildEC() end, checks = buildChecks, deckmap = buildDeckMap, cp = function() buildCP() end }
+  ec = function() buildEC() end, checks = buildChecks, deckmap = buildDeckMap }
 local current = "home"
 show = function(which)
   if (which == "deckmap" and YB:Device() ~= "deck") then which = "home" end

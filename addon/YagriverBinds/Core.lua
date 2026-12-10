@@ -5,7 +5,7 @@
 --     no las copia a la otra máquina. Las macros YB sí se comparten, a propósito.
 --   * Nada se cambia en combate.
 local ADDON, YB = ...
-YB.VERSION = "6.4"
+YB.VERSION = "6.5"
 
 ---------------------------------------------------------------- compatibilidad de API
 function YB.SpellName(id)
@@ -438,9 +438,9 @@ local function screenChanged()
   if want ~= YB:ModeKey() then YB:OfferMode(want) elseif pending then finishBanner(false) end
 end
 
--- ConsolePort: fuera las teclas del modo mando de Blizzard que chocan (ConsolePort.lua)
+-- Vuelta de ConsolePort: el mando como Forever de serie (ConsolePort.lua)
 function YB:ConsolePortLogin()
-  if not (YB.CPX and YB.CPX.Loaded()) then return end
+  if not YB.CPX then return end
   if YB.InCombat() then YB.pendingCP = true return end
   YB.CPX:OnLogin()
 end

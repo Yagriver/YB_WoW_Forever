@@ -1,5 +1,13 @@
 # Yagriver Binds 6 (un addon para PC y Steam Deck)
 
+## 6.5 — 2026-12-10
+- Adiós a ConsolePort: con ConsolePort desactivado, YB deja el mando como Forever de serie al entrar
+  (según el YBProbe del 22/11): ninguna tecla del mando en el contexto normal, las 128 teclas de serie
+  en el contexto de mando y los modificadores de serie (ZL Mayús, L Ctrl, toque 350 ms).
+  Tus teclas del teclado no se tocan. Solo actúa si queda rastro del perfil de ConsolePort.
+- /yag forever desactiva todos los módulos de ConsolePort, recarga y hace lo anterior.
+- Fuera la pestaña ConsolePort y la limpieza de la 6.4.
+
 ## 6.4 — 2026-12-10
 - ConsolePort en Forever (PC y Deck): fuera la prueba de quita y pon; nueva pestaña "ConsolePort".
 - Al entrar, con ConsolePort cargado y la IU para mandos apagada, YB quita las teclas del modo mando

@@ -1,14 +1,11 @@
-Yagriver Binds 6.4 (PC)
+Yagriver Binds 6.5 (PC)
 =======================
 
-CONSOLEPORT (6.4)
-  1. Esc > Opciones > Mando: "Habilitar IU para mandos (beta)" APAGADA. Siempre, con ConsolePort.
-  2. Instala esta version de YB (install_pc.bat) y entra. YB quita solo las teclas del modo mando de
-     Blizzard que chocan (eran las del aviso "ConsolePort se ha bloqueado de una accion").
-  3. ConsolePort > icono de importar (arriba a la derecha) > pega consoleport_importar.txt >
-     Cargar > Aplicar.
-  4. /yag cp (o la pestana "ConsolePort") tiene que decir OK en todo. Si no, manda captura.
-  Volver a Easy Controller: desactiva ConsolePort en la lista de addons y activa Easy Controller.
+VOLVER DE CONSOLEPORT (6.5)
+  1. Instala esta version (install_pc.bat).
+  2. Entra y escribe /yag forever. YB desactiva ConsolePort, recarga y deja el mando como Forever de
+     serie (botones, gatillos y modificadores como el 22/11). El teclado no se toca.
+  3. Esc > Opciones > Mando: "Habilitar IU para mandos (beta)" ENCENDIDA (en modo Moonlight YB ya la enciende).
 
 Un solo addon para el PC y la Steam Deck (la Deck tiene su propio paquete con install.sh).
 En el PC: modos PC y Moonlight, armas, y el boton "Preparar Easy Controller".
