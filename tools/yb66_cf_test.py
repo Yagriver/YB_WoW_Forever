@@ -144,7 +144,11 @@ L.eval('function(yb) yb:ConsolePortLogin() end')(YB)
 check(ev('CVARS.GamePadEmulateCtrl') == "none", "the ConsolePort revert never puts it back while Controller Forever is on")
 
 # with Controller Forever on, the gamepad UI stays on in every mode (PC desk included)
-check(L.eval('function(yb) return yb:StyleFor("pc") end')(YB) == "1", "CF on: PC mode keeps the gamepad UI on")
+ex('CVARS.InputDeviceInterfaceStyle = "1"')
+check(L.eval('function(yb) return yb:StyleFor("pc") end')(YB) == "1", "CF on: YB keeps whatever style you have (on)")
+ex('CVARS.InputDeviceInterfaceStyle = "0"')
+check(L.eval('function(yb) return yb:StyleFor("moonlight") end')(YB) == "0", "CF on: YB keeps whatever style you have (off)")
+ex('CVARS.InputDeviceInterfaceStyle = "1"')
 
 # the tab builds
 ex('LOG = {}'); L.eval('function(yb) yb:Toggle(true) end')(YB)

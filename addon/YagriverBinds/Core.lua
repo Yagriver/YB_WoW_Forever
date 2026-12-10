@@ -5,7 +5,7 @@
 --     no las copia a la otra máquina. Las macros YB sí se comparten, a propósito.
 --   * Nada se cambia en combate.
 local ADDON, YB = ...
-YB.VERSION = "6.7.2"
+YB.VERSION = "6.7.3"
 
 ---------------------------------------------------------------- compatibilidad de API
 function YB.SpellName(id)
@@ -137,8 +137,8 @@ function YB:StyleFor(m)
   -- Con ConsolePort la interfaz de mando de Forever choca (le prohíbe pulsar su propia barra):
   -- mientras ConsolePort esté activado, YB la deja siempre apagada.
   if YB.IsLoaded("ConsolePort") then return "0" end
-  -- Controller Forever solo funciona con la interfaz de mando: con él activado, siempre encendida.
-  if YB.IsLoaded("ControllerForever") then return "1" end
+  -- Con Controller Forever activado YB no toca la interfaz de mando: la enciendes o apagas tú.
+  if YB.IsLoaded("ControllerForever") then return self:InterfaceStyle() end
   local mode = self:Global().modes[m]
   return (mode and mode.style) or YB.MODE_STYLE[m]
 end
