@@ -143,6 +143,9 @@ ex('LOG = {}')
 L.eval('function(yb) yb:ConsolePortLogin() end')(YB)
 check(ev('CVARS.GamePadEmulateCtrl') == "none", "the ConsolePort revert never puts it back while Controller Forever is on")
 
+# with Controller Forever on, the gamepad UI stays on in every mode (PC desk included)
+check(L.eval('function(yb) return yb:StyleFor("pc") end')(YB) == "1", "CF on: PC mode keeps the gamepad UI on")
+
 # the tab builds
 ex('LOG = {}'); L.eval('function(yb) yb:Toggle(true) end')(YB)
 ex('local o = FIND("C. Forever"); o.scripts.OnClick(o)')

@@ -1,5 +1,9 @@
 # Yagriver Binds 6 (un addon para PC y Steam Deck)
 
+## 6.7.2 — 2026-12-11
+- Con Controller Forever activado, YB deja siempre encendida la interfaz de mando de Forever (también
+  en el modo PC del escritorio). Antes, al recargar en el modo PC, YB la apagaba.
+
 ## 6.7.1 — 2026-12-11
 - L mantenido abría el apuntado a aliados de Forever en vez de la página de Controller Forever:
   la vuelta de ConsolePort (6.5) devolvió a L el "Ctrl" del juego (GamePadEmulateCtrl), que
