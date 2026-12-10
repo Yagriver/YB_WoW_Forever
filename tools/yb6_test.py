@@ -141,16 +141,16 @@ check(g.YagriverBindsCharDB.ec is None and ec("Applied") == False, "nothing left
 ex('LOG = {}')
 for dev in ("pc", "deck", None):
     ex('YagriverBindsDB.device = %s' % (('"%s"' % dev) if dev else "nil"))
-    for t in ("Inicio", "Armas", "Dispositivo", "Easy Controller", "Comprobar", "Mapa de la Deck"):
+    for t in ("Inicio", "Armas", "Dispositivo", "Easy Controller", "Comprobar", "Mapa de la Deck", "ConsolePort"):
         ex('local o = FIND("%s"); if o and o.scripts.OnClick then o.scripts.OnClick(o) end' % t)
 check(not ev('LOGHAS("Error:")'), "every tab builds for PC, Deck and no device")
 ex('YagriverBindsDB.device = "pc"')
 
 # 12. never saves bindings, never deletes macros
-src = "".join(open(os.path.join(base, f), encoding="utf-8").read() for f in os.listdir(base) if f.endswith(".lua") and f not in ("Deck.lua", "ConsolePortTest.lua"))
+src = "".join(open(os.path.join(base, f), encoding="utf-8").read() for f in os.listdir(base) if f.endswith(".lua") and f not in ("Deck.lua", "ConsolePort.lua"))
 check(src.count("DeleteMacro(") == 1 and "OLD_MACROS" in src, "DeleteMacro only for YB's own old 6.0 macros")
 for bad in ["SaveBindings", "SetBinding(", "SetBindingClick(", "SetBindingSpell", "SetBindingMacro("]:
-    check(bad not in src, "never calls " + bad + " (outside the Deck cleanup and the ConsolePort test, which restores everything)")
+    check(bad not in src, "never calls " + bad + " (outside the Deck cleanup and the ConsolePort clean-up of Blizzard's gamepad-mode keys)")
 
 print("\n%d failures" % len(fails))
 sys.exit(1 if fails else 0)

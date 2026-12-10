@@ -81,3 +81,36 @@ YB.EC_PARTY = {
   { input = "R3", layer = "LTRT", spell = "rebirth" },
 }
 YB.EC_TESTED = { ["1.24"] = true, ["1.27"] = true }   -- versiones de Easy Controller cuyo código he leído
+
+-- Perfil de ConsolePort (6.4): lo mismo que trae el texto para importar (tools/cp_profile.py).
+-- '' solo · SHIFT- = ZL · CTRL- = ZR · CTRL-SHIFT- = ZL + ZR · ALT- = L (mantenido; un toque de L apunta)
+-- Los botones repiten tus teclas del teclado: A = Q, X = E, cruceta = 1-4, ZL + B = 5...
+do
+  local AB = function(i) return "ACTIONBUTTON" .. i end
+  local M1 = function(i) return "MULTIACTIONBAR1BUTTON" .. i end
+  local M2 = function(i) return "MULTIACTIONBAR2BUTTON" .. i end
+  local RING = function(n) return "CLICK ConsolePortUtilityToggle:" .. n end
+  local rows = {
+    PAD1      = { "JUMP",           AB(7),  M1(3),  RING("Emergencias"), M1(11) },
+    PAD3      = { "INTERACTTARGET", AB(8),  M1(4),  RING("Formas"),      M1(12) },
+    PAD4      = { AB(2),            AB(9),  M1(5),  RING("Utilidad"),    M2(1) },
+    PAD2      = { AB(1),            AB(10), M1(6),  RING("Habilidades"), M2(2) },
+    PADDUP    = { AB(3),            AB(11), M1(7),  RING("LeftButton"),  M2(3) },
+    PADDRIGHT = { AB(4),            AB(12), M1(8),  M2(7),               M2(4) },
+    PADDDOWN  = { AB(5),            M1(1),  M1(9),  M2(8),               M2(5) },
+    PADDLEFT  = { AB(6),            M1(2),  M1(10), M2(10),              M2(6) },
+  }
+  local pre = { "", "SHIFT-", "CTRL-", "CTRL-SHIFT-", "ALT-" }
+  local binds = {
+    PADLSHOULDER = "TARGETNEARESTFRIEND", PADRSHOULDER = "TARGETNEARESTENEMY",
+    PADLSTICK = "TOGGLEAUTORUN", PADRSTICK = "CLICK ConsolePortRaidCursorToggle:LeftButton",
+    PADFORWARD = "TOGGLEGAMEMENU", PADBACK = "CLICK ConsolePortCursor:LeftButton",
+  }
+  for btn, row in pairs(rows) do for i, p in ipairs(pre) do binds[p .. btn] = row[i] end end
+  YB.CP_PROFILE = {
+    binds = binds,
+    cvars = { GamePadEmulateShift = "PADLTRIGGER", GamePadEmulateCtrl = "PADRTRIGGER",
+      GamePadEmulateAlt = "PADLSHOULDER", GamePadEmulateTapWindowMs = "300", SoftTargetInteract = "3" },
+    rings = { "Emergencias", "Formas", "Utilidad", "Habilidades" },
+  }
+end

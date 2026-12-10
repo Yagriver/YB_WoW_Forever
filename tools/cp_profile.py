@@ -27,6 +27,7 @@ BINDINGS = {
     "PADLSTICK":    {"": "TOGGLEAUTORUN"},
     "PADRSTICK":    {"": "CLICK ConsolePortRaidCursorToggle:LeftButton"},
     "PADFORWARD":   {"": "TOGGLEGAMEMENU"},
+    "PADBACK":      {"": "CLICK ConsolePortCursor:LeftButton"},   # - = cursor de ConsolePort para menús
 }
 
 SP = lambda i: {"type": "spell", "spell": i}
@@ -41,7 +42,8 @@ RINGS = {
 DATA = {
     "ConsolePortCvars": {"Modifiers": {
         "GamePadEmulateShift": "PADLTRIGGER", "GamePadEmulateCtrl": "PADRTRIGGER",
-        "GamePadEmulateAlt": "PADLSHOULDER", "GamePadEmulateTapWindowMs": 300}},
+        "GamePadEmulateAlt": "PADLSHOULDER", "GamePadEmulateTapWindowMs": 300},
+        "Interact": {"SoftTargetInteract": 3}},   # A/Y "Interactuar" también sin la IU para mandos
     "ConsolePortSettings": {
         "radialPrimaryStick": "Camera", "ringPressAndHold": False, "ringStickySelect": True,
         "ringAcceptButton": "PADRSHOULDER", "ringRemoveButton": "PAD3", "ringHoldToEdit": False},

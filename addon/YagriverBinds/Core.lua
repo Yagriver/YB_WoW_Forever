@@ -5,7 +5,7 @@
 --     no las copia a la otra máquina. Las macros YB sí se comparten, a propósito.
 --   * Nada se cambia en combate.
 local ADDON, YB = ...
-YB.VERSION = "6.3.2"
+YB.VERSION = "6.4"
 
 ---------------------------------------------------------------- compatibilidad de API
 function YB.SpellName(id)
@@ -438,6 +438,13 @@ local function screenChanged()
   if want ~= YB:ModeKey() then YB:OfferMode(want) elseif pending then finishBanner(false) end
 end
 
+-- ConsolePort: fuera las teclas del modo mando de Blizzard que chocan (ConsolePort.lua)
+function YB:ConsolePortLogin()
+  if not (YB.CPX and YB.CPX.Loaded()) then return end
+  if YB.InCombat() then YB.pendingCP = true return end
+  YB.CPX:OnLogin()
+end
+
 ---------------------------------------------------------------- eventos
 local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_LOGIN")
@@ -451,8 +458,10 @@ ev:SetScript("OnEvent", function(_, event)
     YB:ApplyKeys()
     if C_Timer and C_Timer.After then
       C_Timer.After(1.5, function() YB:Startup(); YB.started = true end)
+      C_Timer.After(4, function() YB:ConsolePortLogin() end)
     else
       YB:Startup(); YB.started = true
+      YB:ConsolePortLogin()
     end
     for _, c in ipairs(YB:Conflicts()) do tell("|cffff5050" .. c .. "|r") end
   elseif event == "PLAYER_REGEN_ENABLED" then
@@ -460,6 +469,7 @@ ev:SetScript("OnEvent", function(_, event)
     if YB.pendingClean then YB.pendingClean = nil; YB:CleanSavedDeckKeys() end
     if YB.pendingStartup then YB.pendingStartup = nil; YB:Startup(); YB.started = true end
     if YB.pendingOffer then local m = YB.pendingOffer; YB.pendingOffer = nil; YB:OfferMode(m) end
+    if YB.pendingCP then YB.pendingCP = nil; YB:ConsolePortLogin() end
   elseif event == "PLAYER_REGEN_DISABLED" then
     if pending then YB.pendingOffer = pending; finishBanner(false) end
   elseif event == "SPELLS_CHANGED" then

@@ -68,7 +68,7 @@ end
 -- { id, texto, ancho, solo en este dispositivo }
 local tabDefs = { { "home", "Inicio", 78 }, { "weapons", "Armas", 70 }, { "device", "Dispositivo", 98 },
   { "ec", "Easy Controller", 122 }, { "checks", "Comprobar", 94 }, { "deckmap", "Mapa de la Deck", 122, "deck" },
-  { "cp", "Prueba CP", 96, "pc" } }
+  { "cp", "ConsolePort", 104 } }
 for _, d in ipairs(tabDefs) do
   pages[d[1]] = page()
   tabs[d[1]] = button(f, d[2], d[3], 24)
@@ -372,48 +372,33 @@ buildEC = function()
   rl:SetScript("OnClick", function() if not YB.InCombat() then ReloadUI() end end)
 end
 
----------------------------------------------------------------- PRUEBA DE CONSOLEPORT (solo PC)
-local cpConfirm, buildCP = 0, nil
+---------------------------------------------------------------- CONSOLEPORT
+local buildCP
 buildCP = function()
   local p = pages.cp
   local add = holder(p)
   local y = 0
-  local cpt = YB.CPT
-  y = section(add, p, "Qué es", y)
-  y = para(add, p, "Una prueba de quita y pon para ver si ConsolePort resuelve lo que Easy Controller no puede. " ..
-    "YB apunta antes todas tus teclas del mando y tus opciones, y \"Deshacer\" lo deja todo como estaba " ..
-    "(Easy Controller activado, ConsolePort desactivado). Mientras dura, tus teclas no viajan a la Deck.", y)
+  local cpx = YB.CPX
+  if not cpx.Loaded() then
+    y = section(add, p, "ConsolePort", y)
+    y = para(add, p, "ConsolePort no está cargado. Esta pestaña comprueba tu perfil de ConsolePort cuando lo tengas activado.", y)
+    return
+  end
   y = section(add, p, "Estado", y)
-  local state
-  if cpt.Active() then state = "|cff40ff40Prueba aplicada.|r"
-  elseif cpt.Prepared() and cpt.Loaded() then state = "|cffffff00Paso 1 hecho y ConsolePort cargado: listo para el paso 2.|r"
-  elseif cpt.Prepared() then state = "|cffffff00Paso 1 hecho. Sal del juego, instala ConsolePort y vuelve a entrar.|r"
-  elseif cpt.Installed() then state = "Sin empezar. |cffffff00ConsolePort ya está instalado|r: mejor hacer el paso 1 antes de instalarlo."
-  else state = "Sin empezar. ConsolePort aún no está instalado: bien, empieza por el paso 1." end
-  y = para(add, p, state, y, "GameFontHighlight")
-  y = section(add, p, "Qué comprobar", y)
+  local _, lines = cpx:Check()
+  for _, l in ipairs(lines) do y = para(add, p, l, y) end
+  y = section(add, p, "Cómo debe quedar", y)
   for _, l in ipairs({
-    "1. Toque de L1 = aliado más cercano. Toque de R1 = enemigo más cercano.",
-    "2. Mantén L1 + A = Fuego lunar (pruébalo también en gato). L1 + B = Rejuvenecimiento en ti.",
-    "3. Corre con el stick izquierdo. Toque de ZL + ZR + Y abre el anillo: apunta con el stick derecho SIN dejar de correr, confirma con R1.",
-    "4. ZL, ZR y ZL + ZR siguen siendo capas (con los botones de base de ConsolePort).",
+    "IU para mandos (beta) APAGADA. Con ella encendida Blizzard pone sus teclas encima y salen los avisos de 'bloqueado'.",
+    "Al entrar, YB quita las teclas del modo mando de Blizzard que chocan (barra de mando, ZL/ZR de Blizzard...).",
+    "Si el perfil no está al 100 %, vuelve a importar consoleport_importar.txt en ConsolePort.",
   }) do y = para(add, p, l, y) end
-
-  local s1 = add(button(p, "1. Preparar", 130, 30)); s1:SetPoint("BOTTOMLEFT", 0, 2)
-  tip(s1, "Antes de instalar ConsolePort: copia de tus teclas y opciones, y deja de sincronizar las teclas.")
-  if cpt.Active() then s1:Disable() else s1:Enable() end
-  s1:SetScript("OnClick", function() run(function() return cpt:Prepare() end, buildCP) end)
-  local armed = GetTime() < cpConfirm
-  local s2 = add(button(p, armed and "CONFIRMAR: aplicar" or "2. Aplicar prueba", 170, 30)); s2:SetPoint("LEFT", s1, "RIGHT", 10, 0)
-  if cpt.Prepared() and cpt.Loaded() and not cpt.Active() then s2:Enable() else s2:Disable() end
-  s2:SetScript("OnClick", function()
-    if GetTime() < cpConfirm then cpConfirm = 0; run(function() return cpt:Apply() end, buildCP)
-    else cpConfirm = GetTime() + 15; say("Pulsa CONFIRMAR antes de 15 s.", true); buildCP() end
-  end)
-  local un = add(button(p, "Deshacer prueba", 150, 30)); un:SetPoint("BOTTOMRIGHT", 0, 2)
-  tip(un, "Devuelve tus teclas y opciones, activa Easy Controller, desactiva ConsolePort y recarga.\nTambién con /yag sincp")
-  if cpt.Prepared() then un:Enable() else un:Disable() end
-  un:SetScript("OnClick", function() run(function() return cpt:Undo() end, buildCP) end)
+  local go = add(button(p, "Comprobar otra vez", 170, 30)); go:SetPoint("BOTTOMLEFT", 0, 2)
+  tip(go, "También con /yag cp (lo escribe en el chat).")
+  go:SetScript("OnClick", function() cpx:Report(); buildCP() end)
+  local sw = add(button(p, "Quitar teclas de Blizzard", 200, 30)); sw:SetPoint("LEFT", go, "RIGHT", 10, 0)
+  tip(sw, "Quita del modo mando de Blizzard las teclas que chocan con ConsolePort.\nTambién con /yag cplimpiar")
+  sw:SetScript("OnClick", function() run(function() return cpx:Sweep() end, buildCP) end)
 end
 
 ---------------------------------------------------------------- COMPROBAR
@@ -456,7 +441,7 @@ local builders = { home = buildHome, weapons = function() buildWeapons() end, de
   ec = function() buildEC() end, checks = buildChecks, deckmap = buildDeckMap, cp = function() buildCP() end }
 local current = "home"
 show = function(which)
-  if (which == "deckmap" and YB:Device() ~= "deck") or (which == "cp" and YB:Device() ~= "pc") then which = "home" end
+  if (which == "deckmap" and YB:Device() ~= "deck") then which = "home" end
   current = which
   placeTabs()
   if which == "deckmap" and YB.DeckMapSize then f:SetSize(YB.DeckMapSize[1], YB.DeckMapSize[2]) else f:SetSize(W, H) end
@@ -468,7 +453,7 @@ for k, b in pairs(tabs) do b:SetScript("OnClick", function() show(k) end) end
 
 function YB:Toggle(open)
   if f:IsShown() and not open then f:Hide() return end
-  say(""); confirmUntil = 0; cpConfirm = 0; f:Show()
+  say(""); confirmUntil = 0; f:Show()
   show(YB:Device() and current or "home")
 end
 
@@ -476,7 +461,7 @@ SLASH_YAGRIVERBINDS1 = "/yag"
 SLASH_YAGRIVERBINDS2 = "/yb"
 SlashCmdList["YAGRIVERBINDS"] = function(msg)
   local arg = (msg or ""):lower():match("^%s*(%S*)")
-  if arg ~= "" and YB.CPT and YB.CPT:Slash(arg) then return end
+  if arg ~= "" and YB.CPX and YB.CPX:Slash(arg) then return end
   YB:Toggle()
 end
 

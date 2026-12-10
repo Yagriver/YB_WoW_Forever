@@ -8,6 +8,7 @@ mkdir -p "$T/pc" "$T/deck"
 cp -r "$ROOT/addon/YagriverBinds" "$ROOT/addon/!YBTaint" "$ROOT/addon/install_pc.bat" "$ROOT/addon/LEEME.txt" "$T/pc/"
 cp -r "$ROOT/addon/YagriverBinds" "$ROOT/deck/install.sh" "$ROOT/deck/LEEME_DECK.txt" "$ROOT/deck/icons" \
       "$ROOT/deck/wow_forever_druid_neptune_v5.vdf" "$T/deck/"
+python3 "$ROOT/tools/cp_profile.py" "$T/pc" >/dev/null
 [ -n "$EC" ] && cp -r "$EC" "$T/deck/EasyController" && rm -rf "$T/deck/EasyController"/.git "$T/deck/EasyController"/.github
 rm -f "$OUT/YB_${V}_PC.zip" "$OUT/YB_${V}_SteamDeck.zip"
 (cd "$T/pc" && zip -qr "$OUT/YB_${V}_PC.zip" .)

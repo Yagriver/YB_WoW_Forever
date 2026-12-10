@@ -1,5 +1,17 @@
 # Yagriver Binds 6 (un addon para PC y Steam Deck)
 
+## 6.4 — 2026-12-10
+- ConsolePort en Forever (PC y Deck): fuera la prueba de quita y pon; nueva pestaña "ConsolePort".
+- Al entrar, con ConsolePort cargado y la IU para mandos apagada, YB quita las teclas del modo mando
+  de Blizzard que chocan: las que pulsan su barra de mando (GAMEPADACTIONBUTTON, ZL/ZR de Blizzard,
+  OPENRADIAL, TOGGLEUIFOCUS) y las que caen en una combinación tuya. Eran las que daban
+  "ConsolePort se ha bloqueado de una acción" (UseAction). Las demás (talentos en Home) se quedan.
+- Con la IU para mandos encendida no toca nada y avisa de que hay que apagarla.
+- /yag cp comprueba: IU para mandos, teclas de Blizzard, modificadores y las 46 combinaciones del
+  perfil importado. /yag cplimpiar quita las teclas de Blizzard a mano.
+- Texto para importar en ConsolePort (tools/cp_profile.py): − abre el cursor de ConsolePort para los
+  menús e "Interactuar" queda activado sin la IU para mandos.
+
 ## 6.3 — 2026-12-10
 - Prueba de ConsolePort (solo PC, pestaña "Prueba CP", /yag cpprep, /yag cp, /yag sincp):
   copia de todas las teclas del mando (contexto normal y de mando de Forever) y de las opciones antes
