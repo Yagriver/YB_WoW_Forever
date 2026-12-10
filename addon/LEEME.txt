@@ -1,11 +1,13 @@
-Yagriver Binds 6.6 (PC)
+Yagriver Binds 6.7 (PC)
 =======================
 
-VOCONTROLLER FOREVER (6.6)
+VOCONTROLLER FOREVER (6.7)
   1. Easy Controller desactivado, Controller Forever activado, IU para mandos encendida (modo Moonlight).
   2. /yag > pestana "C. Forever" > "Preparar Controller Forever" > "CONFIRMAR" (o /yag cf).
   3. ZL + ZR + A / X / Y / B abren Emergencias, Formas, Utilidad y Habilidades;
      ZL + ZR + cruceta: abajo consumibles, izquierda chat rapido, arriba rueda de ventanas.
+     R mantenido: ataque de cada forma (normal, gato, Acechar, oso). L mantenido: equilibrio y curas.
+     Lista entera en el chat: /yag cfver
   Deshacer: el boton de la pestana (o /yag sincf).
 
 LVER DE CONSOLEPORT (6.5)

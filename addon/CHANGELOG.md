@@ -1,5 +1,14 @@
 # Yagriver Binds 6 (un addon para PC y Steam Deck)
 
+## 6.7 — 2026-12-11
+- Controller Forever por formas, en sus páginas de mantener L / R (las barras del juego no se tocan):
+  R mantenido = ataque de cada forma (normal: Cólera, Fuego lunar, Fuego estelar, Raíces...; gato:
+  Garra, Arañazo, Destripar, Mordedura feroz...; Acechar: Devastar, Abalanzarse, Triturar, Carrera;
+  oso: Vapulear, Flagelo, Rugido desmoralizador, Gruñido...). L mantenido = equilibrio y curas en
+  todas las formas. Lista entera: /yag cfver.
+- Solo pone donde no hay nada tuyo. Los hechizos que aún no tienes entran solos al aprenderlos;
+  rangos nuevos al día. Deshacer devuelve también estas páginas.
+
 ## 6.6 — 2026-12-11
 - "Preparar Controller Forever" (pestaña "C. Forever", /yag cf, deshacer con /yag sincf): con las
   funciones del propio Controller Forever 3.9 monta la base de Easy Controller:

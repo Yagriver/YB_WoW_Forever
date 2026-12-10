@@ -40,15 +40,22 @@ ControllerForever = {
   Shoulders = {
     nativeComboAction = function(layer, label, normalBar) assert(layer == "ltrt" and normalBar) return LTRT[label] end,
     pickupEntry = function(e) assert(e.kind == "game") CURSOR = { "macro", e.game.macroName } return true end,
+    getFormAction = function(key, layer, form) local t = HOLD[layer] and HOLD[layer][form]; return t and t[key] end,
+    setFormAction = function(key, layer, form, action) assert(not COMBAT)
+      HOLD[layer] = HOLD[layer] or {}; HOLD[layer][form] = HOLD[layer][form] or {}; HOLD[layer][form][key] = action end,
     apply = function() end, refresh = function() end },
+  Forms = { PROWL = "prowl", list = function() return { { key = "forma de oso", spellID = 5487 }, { key = "forma acuática", spellID = 1066 },
+    { key = "forma felina", spellID = 768 }, { key = "prowl", spellID = 5215 } } end },
   RuleBar = { gameActions = games, applyBindings = function() end },
 }
+HOLD = { rbhold = { ["forma felina"] = { B = { actionType = "spell", spellID = 9999 } } } }
 ControllerForeverDB = { myWheel5 = { { label = "Mine", macro = "/say hi" } }, customWheelNames = { [5] = "Mía" } }
 '''
 L, YB, g, ex, ev, yb, ec = build(base, BEFORE)
 ex(r'''
-for id, n in pairs({ [2637] = "Hibernar", [2908] = "Calmar animal", [16914] = "Huracán", [437138] = "Revivir" }) do NAMES[id] = n end
-KNOWN[2637] = true
+for id, n in pairs({ [1082] = "Garra", [1822] = "Arañazo", [6785] = "Devastar", [9005] = "Abalanzarse", [6807] = "Vapulear",
+  [9999] = "Mío", [22568] = "Mordedura feroz", [5225] = "Rastrear humanoides", [2637] = "Hibernar", [2908] = "Calmar animal", [16914] = "Huracán", [437138] = "Revivir" }) do NAMES[id] = n end
+KNOWN[2637] = true; KNOWN[1082] = true; KNOWN[1822] = true; KNOWN[6785] = true; KNOWN[6807] = true; KNOWN[5225] = true; KNOWN[22568] = true
 for _, n in ipairs({ "YB Ping", "YB Regrowth Self", "YB Cat Prowl", "YB Cat Dash", "YB Bear Enrage", "YB Caster Set", "YB Feral Set", "YB Ajustes" }) do
   if GetMacroIndexByName(n) == 0 then CreateMacro(n, "icon", "/say " .. n, false) end
 end
@@ -67,7 +74,14 @@ lines = list(L.eval("function(yb) return yb.CF:Preview() end")(YB).values())
 check(any("Emergencias" in l and "Enervar" in l for l in lines) and any("consumibles" in l for l in lines), "preview lists the wheels")
 
 ok, msg = cf("Apply")
-check(ok and "4 ruedas y 7 botones" in str(msg), "apply: " + str(msg))
+check(ok and "4 ruedas, 7 botones de ZL + ZR" in str(msg) and "1 ya ten" in str(msg) and "entrar" in str(msg), "apply: " + str(msg))
+H = lambda layer, form, key: L.eval('function(l, f, k) local t = HOLD[l] and HOLD[l][f] and HOLD[l][f][k]; return t and t.spellID end')(layer, form, key)
+check(H("rbhold", "forma felina", "A") == 1082 and H("rbhold", "forma felina", "X") == 1822, "cat: R held + A Claw, + X Rake")
+check(H("rbhold", "forma felina", "B") == 9999, "cat: R held + B already yours: kept")
+check(H("rbhold", "prowl", "A") == 6785 and H("rbhold", "prowl", "X") is None, "Prowl: Ravage; Pounce not known yet: empty (falls back to Rake)")
+check(H("rbhold", "forma de oso", "A") == 6807 and H("rbhold", "none", "A") == 5176, "bear Maul, caster Wrath")
+check(H("lbhold", "none", "X") == 1058 and H("lbhold", "none", "B") == 22812, "L held: Rejuvenation (top rank), Barkskin (every form)")
+check(H("rbhold", "forma acuática", "A") is None, "aquatic untouched")
 w1 = ev('ControllerForeverDB.myWheel')
 check(ev('ControllerForeverDB.myWheel[1].macro') == "#showtooltip Enervar\n/cast Enervar", "wheel 1 slot 1: Innervate by name (top rank)")
 check(ev('ControllerForeverDB.myWheel[4].macro') == ev('MACROS["YB Ping"].body') and ev('ControllerForeverDB.myWheel[4].label') == "Ping", "macro slot: YB Ping's body")
@@ -88,6 +102,10 @@ ex('FIRE("SPELLS_CHANGED"); ADVANCE(3)')
 check(ev('ControllerForeverDB.myWheel3[3].label') == "Huracán", "Hurricane learned: on Utilidad")
 check(ev('ControllerForeverDB.myWheel[2].label') == "Mío", "a slot changed by hand is kept")
 
+# Pounce learned: goes on Prowl + X
+ex('KNOWN[9005] = true; FIRE("SPELLS_CHANGED"); ADVANCE(3)')
+check(H("rbhold", "prowl", "X") == 9005, "Pounce learned: on Prowl, R held + X")
+
 # YB macros rewritten (forms): the wheel copy follows
 ex('ControllerForeverDB.myWheel2[2].macro = "/cast old prowl"')
 L.eval('function(yb) yb:RefreshMacros() end')(YB)
@@ -104,6 +122,10 @@ check(ev('ControllerForeverDB.myWheel5[1].label') == "Mine" and ev('ControllerFo
 check(ev('ACTIONS[61][1]') == "spell" and ev('ACTIONS[61][2]') == 5185 and ev('ACTIONS[65][1]') == "item" and ev('ACTIONS[62]') is None
       and ev('ACTIONS[66]') is None, "bar slots back as before (Healing Touch, Hearthstone, empty ones empty)")
 check(ev('YagriverBindsCharDB.cf') is None, "backup forgotten")
+check(H("rbhold", "forma felina", "A") is None and H("rbhold", "prowl", "X") is None and H("rbhold", "forma felina", "B") == 9999,
+      "hold pages back as before (yours kept)")
+full = list(L.eval("function(yb) return yb.CF:Preview(true) end")(YB).values())
+check(any("Acechar" in l and "Devastar" in l for l in full), "/yag cfver lists the form pages")
 
 # refusals
 ex('LOADED.EasyController = true')

@@ -393,10 +393,9 @@ buildCF = function()
     (cf:Applied() and "  |cff40ff40Ya preparado por YB.|r" or ""), y, "GameFontHighlight")
   local warn = YB.IsLoaded("ControllerForever") and cf:VersionWarning()
   if warn then y = para(add, p, "|cffff9020" .. warn .. "|r", y) end
-  y = section(add, p, "Lo que YB pondrá (como lo tenías con Easy Controller)", y)
+  y = section(add, p, "Lo que YB pondrá", y)
   for _, line in ipairs(cf:Preview()) do y = para(add, p, line, y) end
-  y = para(add, p, "Botones A, B, X, Y como Xbox: A abajo, B derecha, X izquierda, Y arriba. " ..
-    "El resto, como viene Controller Forever: un toque de ZL o ZR apunta a aliado o enemigo.", y)
+  y = para(add, p, "A, B, X, Y como Xbox: A abajo, B derecha, X izquierda, Y arriba.", y)
   local armed = GetTime() < cfConfirm
   local go = add(button(p, armed and "CONFIRMAR: preparar" or (cf:Applied() and "Preparar de nuevo" or "Preparar Controller Forever"), 240, 30))
   go:SetPoint("BOTTOMLEFT", 0, 2)
@@ -482,6 +481,7 @@ SlashCmdList["YAGRIVERBINDS"] = function(msg)
   if arg ~= "" and YB.CPX and YB.CPX:Slash(arg) then return end
   if arg == "cf" then local ok, msg = YB.CF:Apply(); YB.Tell(msg or ""); return end
   if arg == "sincf" then local ok, msg = YB.CF:Undo(); YB.Tell(msg or ""); return end
+  if arg == "cfver" then YB.Tell("Controller Forever, lo que pone YB:"); for _, l in ipairs(YB.CF:Preview(true)) do print("   " .. l) end return end
   YB:Toggle()
 end
 

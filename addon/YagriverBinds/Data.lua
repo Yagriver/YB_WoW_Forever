@@ -23,6 +23,14 @@ YB.SPELL = {
   regrowth = { 8936 }, healingTouch = { 5185 },
   wrath = { 5176 }, moonfire = { 8921 }, roots = { 339 }, faerieFire = { 770 }, thorns = { 467 }, moonglade = { 18960 },
   hibernate = { 2637 }, soothe = { 2908 }, hurricane = { 16914 }, revive = { 437138 },
+  -- gato
+  claw = { 1082 }, rake = { 1822 }, shred = { 5221 }, rip = { 1079 }, bite = { 22568 }, tigersFury = { 5217 },
+  cower = { 8998 }, ravage = { 6785 }, pounce = { 9005 }, trackHumanoids = { 5225 }, faerieFeral = { 16857 },
+  -- oso
+  maul = { 6807 }, swipe = { 779 }, growl = { 6795 }, demoRoar = { 99 }, bash = { 5211 },
+  frenziedRegen = { 22842 }, challengingRoar = { 5209 }, feralCharge = { 16979 },
+  -- forma normal
+  starfire = { 2912 }, insectSwarm = { 5570 }, tranquility = { 740 },
 }
 -- Formas donde va el arma feral (Oso, Oso temible, Gato): para el aviso de arma
 YB.feralForms = { 5487, 9634, 768 }
@@ -114,3 +122,23 @@ do
     rings = { "Emergencias", "Formas", "Utilidad", "Habilidades" },
   }
 end
+
+-- Controller Forever (6.7): R mantenido = ataque de cada forma; L mantenido = equilibrio y curas en todas.
+-- Páginas de "mantener" de Controller Forever: botones A (abajo) B (derecha) X (izquierda) Y (arriba),
+-- cruceta Up / Right / Down / Left, L3, R3. "none" = forma normal, y lo que una forma deja vacío.
+-- Acechar (prowl) deja vacío lo que no pone: usa lo de gato.
+YB.CF_HOLD = {
+  rbhold = {
+    none  = { A = "wrath", X = "moonfire", Y = "starfire", B = "roots",
+              Up = "faerieFire", Right = "hibernate", Down = "insectSwarm", Left = "soothe" },
+    cat   = { A = "claw", X = "rake", Y = "rip", B = "bite",
+              Up = "shred", Right = "tigersFury", Down = "cower", Left = "faerieFeral", L3 = "dash", R3 = "trackHumanoids" },
+    prowl = { A = "ravage", X = "pounce", Y = "shred", B = "dash" },
+    bear  = { A = "maul", X = "swipe", Y = "demoRoar", B = "growl",
+              Up = "bash", Right = "enrage", Down = "frenziedRegen", Left = "challengingRoar", L3 = "feralCharge" },
+  },
+  lbhold = {
+    none  = { A = "healingTouch", X = "rejuv", Y = "regrowth", B = "barkskin",
+              Up = "moonfire", Right = "faerieFire", Left = "roots", Down = "innervate", L3 = "tranquility", R3 = "removeCurse" },
+  },
+}
