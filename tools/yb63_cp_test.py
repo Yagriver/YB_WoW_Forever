@@ -82,7 +82,7 @@ RINGADD = {}
 db.Rings = { AddUniqueAction = function(self, set, idx, info) table.insert(RINGADD, info) end }
 db.ActionMap = { spellID = function(id) return { type = "spell", spell = id } end, item = function(id) return { type = "item", item = id } end }
 ConsolePort = { GetData = function() return db end }
-CPAPI = { SetBinding = function(key, action) PADCTX[key] = nil; SAVED[key] = action; return true end }
+CPAPI = { SetBinding = function(key, action) PADCTX[key] = nil; SAVED[key] = action; return false end }  -- like the real one without saveAfter
 ''')
 ok, msg = call("Apply")
 check(ok, "apply: " + str(msg))

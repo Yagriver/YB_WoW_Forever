@@ -77,10 +77,16 @@ backup = function()
   return g.cpt
 end
 
+-- (CPAPI.SetBinding devuelve "falso" cuando no se le pide guardar aunque la tecla quede puesta:
+-- se comprueba mirando la tecla)
 local function setBind(key, action)
-  if CPAPI and CPAPI.SetBinding then return CPAPI.SetBinding(key, action, false) end
-  local c = action and C_KeyBindings and C_KeyBindings.GetBindingContextForAction and C_KeyBindings.GetBindingContextForAction(action)
-  return SetBinding(key, action, c)
+  if CPAPI and CPAPI.SetBinding then
+    pcall(CPAPI.SetBinding, key, action, false)
+  else
+    local c = action and C_KeyBindings and C_KeyBindings.GetBindingContextForAction and C_KeyBindings.GetBindingContextForAction(action)
+    SetBinding(key, action, c)
+  end
+  return (GetBindingAction(key, false) or "") == action
 end
 
 ---------------------------------------------------------------- aplicar
@@ -129,10 +135,7 @@ function CPT:Apply()
   SaveBindings(GetCurrentBindingSet())
   -- 5. ajustes de ConsolePort (en su tabla guardada; se leen al recargar)
   ConsolePortSettings = ConsolePortSettings or {}
-  for k, v in pairs(CP_SETTINGS) do
-    ConsolePortSettings[k] = v
-    pcall(cp, "Settings/" .. k, v)
-  end
+  for k, v in pairs(CP_SETTINGS) do ConsolePortSettings[k] = v end   -- solo la tabla: ConsolePort la lee al recargar
   -- 6. el anillo: Rejuvenecimiento y la piedra de hogar, para probar a lanzar andando
   local rings, map = cp.Rings, cp.ActionMap
   if rings and rings.AddUniqueAction and map then

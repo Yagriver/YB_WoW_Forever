@@ -1,7 +1,7 @@
 @echo off
 setlocal
 rem Instalador de Yagriver Binds 6 para el PC.
-rem Solo toca carpetas de este proyecto: reemplaza YagriverBinds y quita YagriverBindsPC y YBProbe.
+rem Solo toca carpetas de este proyecto: reemplaza YagriverBinds y !YBTaint, quita YagriverBindsPC y YBProbe.
 rem No toca Easy Controller ni ningun otro addon.
 set "ADDONS=E:\Archivos de programa\World of Warcraft\_forever_\Interface\AddOns"
 if not exist "%ADDONS%\" (
@@ -18,6 +18,9 @@ if errorlevel 1 (
   exit /b 1
 )
 echo OK: YagriverBinds 6 instalado.
+if exist "%ADDONS%\!YBTaint\" rmdir /s /q "%ADDONS%\!YBTaint"
+xcopy "%~dp0!YBTaint" "%ADDONS%\!YBTaint\" /e /i /y /q >nul
+echo OK: !YBTaint (registro de bloqueos) instalado.
 for %%D in (YagriverBindsPC YBProbe) do (
   if exist "%ADDONS%\%%D\" (
     rmdir /s /q "%ADDONS%\%%D"

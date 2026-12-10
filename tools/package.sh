@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"; OUT="$1"; EC="$2"
 V=$(grep "^## Version" "$ROOT/addon/YagriverBinds/YagriverBinds.toc" | sed 's/.*: *//')
 T=$(mktemp -d)
 mkdir -p "$T/pc" "$T/deck"
-cp -r "$ROOT/addon/YagriverBinds" "$ROOT/addon/install_pc.bat" "$ROOT/addon/LEEME.txt" "$T/pc/"
+cp -r "$ROOT/addon/YagriverBinds" "$ROOT/addon/!YBTaint" "$ROOT/addon/install_pc.bat" "$ROOT/addon/LEEME.txt" "$T/pc/"
 cp -r "$ROOT/addon/YagriverBinds" "$ROOT/deck/install.sh" "$ROOT/deck/LEEME_DECK.txt" "$ROOT/deck/icons" \
       "$ROOT/deck/wow_forever_druid_neptune_v5.vdf" "$T/deck/"
 [ -n "$EC" ] && cp -r "$EC" "$T/deck/EasyController" && rm -rf "$T/deck/EasyController"/.git "$T/deck/EasyController"/.github

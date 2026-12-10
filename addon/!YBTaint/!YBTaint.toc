@@ -1,0 +1,6 @@
+## Interface: 16001
+## Title: !YB Taint (registro de bloqueos)
+## Notes: Apunta qué addon y qué función bloquea WoW (y los errores Lua) para Yagriver Binds. /ybtaint
+## Version: 1.0
+## SavedVariables: YBTaintLog
+YBTaint.lua
