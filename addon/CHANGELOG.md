@@ -1,5 +1,9 @@
 # Yagriver Binds 6 (un addon para PC y Steam Deck)
 
+## 6.5.1 — 2026-12-10
+- Forever no deja que un addon ponga "Correr auto." en L3 dentro de su contexto de mando: YB la pone
+  en el contexto normal, que hace lo mismo, y ya no avisa de "8 cosas distintas".
+
 ## 6.5 — 2026-12-10
 - Adiós a ConsolePort: con ConsolePort desactivado, YB deja el mando como Forever de serie al entrar
   (según el YBProbe del 22/11): ninguna tecla del mando en el contexto normal, las 128 teclas de serie

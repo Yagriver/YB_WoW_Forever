@@ -33,18 +33,25 @@ local function getCVar(n) local ok, v = pcall(YB.GetCVar, n) return ok and v or 
 
 function REV.Loaded() return YB.IsLoaded("ConsolePort") and true or false end
 
--- Qué falta para estar como Forever de serie
+-- Qué falta para estar como Forever de serie. Forever no deja poner algunas acciones (Correr auto. en L3)
+-- en el contexto de mando desde un addon: entonces vale tenerla en el contexto normal, que hace lo mismo.
+local function keyOK(k, want, c)
+  local def = GetBindingAction(k, false) or ""
+  local pad = c and (GetBindingAction(k, false, c) or "") or ""
+  want = want or ""
+  if want == "" then return def == "" and pad == "", def, pad end
+  return (pad == want and def == "") or (pad == "" and def == want), def, pad
+end
+
 function REV.Differences()
   local c, out = ctx(), {}
   for _, key in ipairs(PAD_KEYS) do
     for _, pre in ipairs(PREFIXES) do
       local k = pre .. key
-      local mine = GetBindingAction(k, false) or ""
-      if mine ~= "" then out[#out + 1] = k .. " (normal) = " .. mine end
-      if c then
-        local want = YB.FOREVER_PAD[key] or ""
-        local have = GetBindingAction(k, false, c) or ""
-        if have ~= want then out[#out + 1] = k .. " (mando) = " .. (have == "" and "nada" or have) end
+      local want = c and YB.FOREVER_PAD[key] or nil
+      local ok, def, pad = keyOK(k, want, c)
+      if not ok then
+        out[#out + 1] = k .. " = " .. (pad ~= "" and pad or def ~= "" and def or "nada") .. (want and (" (de serie: " .. want .. ")") or "")
       end
     end
   end
@@ -62,11 +69,12 @@ function REV:Restore()
   for _, key in ipairs(PAD_KEYS) do
     for _, pre in ipairs(PREFIXES) do
       local k = pre .. key
-      if (GetBindingAction(k, false) or "") ~= "" then SetBinding(k, nil) end
-      if c then
-        local want = YB.FOREVER_PAD[key]
-        if (GetBindingAction(k, false, c) or "") ~= (want or "") then SetBinding(k, want, c) end
-      end
+      local want = c and YB.FOREVER_PAD[key] or nil
+      if c and (GetBindingAction(k, false, c) or "") ~= (want or "") then SetBinding(k, want, c) end
+      -- si Forever no la acepta en el contexto de mando, al normal
+      local inPad = c and want and GetBindingAction(k, false, c) == want
+      local normal = (want and not inPad) and want or nil
+      if (GetBindingAction(k, false) or "") ~= (normal or "") then SetBinding(k, normal) end
     end
   end
   for n, v in pairs(YB.FOREVER_CVARS) do if getCVar(n) ~= nil and getCVar(n) ~= v then pcall(YB.SetCVar, n, v) end end

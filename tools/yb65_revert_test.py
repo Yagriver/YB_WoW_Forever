@@ -32,6 +32,7 @@ L, YB, g, ex, ev, yb, ec = build(base, BEFORE)
 ex(r'''
 SAVES = 0
 function SetBinding(key, action, c) assert(not COMBAT)
+  if c == 9 and action == "TOGGLEAUTORUN" then return false end   -- Forever refuses this one in its gamepad context
   if c == 9 then PADCTX[key] = action else SAVED[key] = action end
   return true
 end
@@ -54,11 +55,14 @@ PRE = ["", "SHIFT-", "CTRL-", "ALT-", "CTRL-SHIFT-", "ALT-SHIFT-", "ALT-CTRL-", 
 
 # 1. ConsolePort off, trace of its import: restored at login
 ex('LOG = {}; FIRE("PLAYER_LOGIN"); ADVANCE(6)')
-pad_saved = L.eval('function() local n = 0 for k, v in pairs(SAVED) do if k:match("PAD") and v then n = n + 1 end end return n end')()
-check(pad_saved == 0, "no pad key left in the normal context (%d)" % pad_saved)
+pad_saved = L.eval('function() local n = 0 for k, v in pairs(SAVED) do if k:match("PAD") and v and v ~= "TOGGLEAUTORUN" then n = n + 1 end end return n end')()
+check(pad_saved == 0, "no ConsolePort pad key left in the normal context (%d)" % pad_saved)
+check(all(L.eval('function(k) return SAVED[k] end')(p + "PADLSTICK") == "TOGGLEAUTORUN" for p in ["", "SHIFT-", "CTRL-", "ALT-", "CTRL-SHIFT-", "ALT-SHIFT-", "ALT-CTRL-", "ALT-CTRL-SHIFT-"]),
+      "autorun on L3 falls back to the normal context when Forever refuses it")
 check(ev('SAVED.Q') == "ACTIONBUTTON1" and ev('SAVED["SHIFT-Q"]') == "MULTIACTIONBAR1BUTTON1", "keyboard keys untouched")
-bad = [p + k for k, v in STOCK.items() for p in PRE if L.eval('function(k) return PADCTX[k] end')(p + k) != v]
-check(not bad, "the 128 stock gamepad keys are back %s" % bad[:3])
+bad = [p + k for k, v in STOCK.items() for p in PRE if k != "PADLSTICK" and L.eval('function(k) return PADCTX[k] end')(p + k) != v]
+check(not bad, "the 120 other stock gamepad keys are back %s" % bad[:3])
+check(L.eval('function(yb) return #yb.CPX.Differences() end')(YB) == 0, "no differences left")
 check(ev('PADSOCIAL') is None and ev('PADCTX.PADSOCIAL') in (None, ""), "nothing extra in the gamepad context (as on 22/11)")
 check(ev('CVARS.GamePadEmulateShift') == "PADLTRIGGER" and ev('CVARS.GamePadEmulateCtrl') == "PADLSHOULDER"
       and ev('CVARS.GamePadEmulateAlt') == "none" and ev('CVARS.GamePadEmulateTapWindowMs') == "350", "stock modifiers")
