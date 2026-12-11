@@ -1,5 +1,16 @@
 # Yagriver Binds 6 (un addon para PC y Steam Deck)
 
+## 6.8 — 2026-12-11
+- Pestaña "Mando": "Usar Controller Forever" / "Volver a Easy Controller" (o /yag cf, /yag ec). Activa los
+  módulos de uno, desactiva el otro y recarga; los ajustes de los dos se quedan guardados. Si los dos
+  están activados a la vez, YB avisa al entrar y abre la pestaña.
+- YB ya no pone ni quita nada en Controller Forever: tu configuración vive en su propio archivo.
+  Fuera "Preparar Controller Forever" y su puesta al día (volvía a meter ataques en R1 mantenido).
+- Hechizos con todos sus rangos (de Controller Forever, leídos del cliente): Forever da por no
+  aprendido el rango 1 cuando ya tienes uno más alto, y YB no encontraba Garra, Cólera...
+- Steam Deck: install.sh instala Controller Forever 3.9.68 y tu configuración del PC (con copia de la
+  que hubiera), comprueba que WoW esté cerrado y deja Easy Controller de reserva.
+
 ## 6.7.3 — 2026-12-11
 - Con Controller Forever activado YB ya no toca la interfaz de mando (la 6.7.2 la forzaba y no dejaba
   activarla bien). La enciendes y apagas tú en las opciones del juego.

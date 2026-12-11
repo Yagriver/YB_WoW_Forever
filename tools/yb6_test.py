@@ -141,7 +141,7 @@ check(g.YagriverBindsCharDB.ec is None and ec("Applied") == False, "nothing left
 ex('LOG = {}')
 for dev in ("pc", "deck", None):
     ex('YagriverBindsDB.device = %s' % (('"%s"' % dev) if dev else "nil"))
-    for t in ("Inicio", "Armas", "Dispositivo", "Easy Controller", "Comprobar", "Mapa de la Deck"):
+    for t in ("Inicio", "Armas", "Dispositivo", "Easy Controller", "Comprobar", "Mapa de la Deck", "Mando"):
         ex('local o = FIND("%s"); if o and o.scripts.OnClick then o.scripts.OnClick(o) end' % t)
 check(not ev('LOGHAS("Error:")'), "every tab builds for PC, Deck and no device")
 ex('YagriverBindsDB.device = "pc"')

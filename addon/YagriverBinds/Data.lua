@@ -16,21 +16,23 @@ YB.HINT_DEFAULTS = {
 
 -- Hechizos (ids: mejor versión primero; el rango más alto que conozcas se busca por el nombre)
 YB.SPELL = {
+  -- (6.8: todos los rangos, del más alto al primero. Forever da por "no aprendido" un rango bajo cuando
+  -- ya tienes uno más alto, así que buscar solo el rango 1 fallaba. Rangos sacados de la tabla de
+  -- Controller Forever 3.9.68, leída del propio cliente.)
   cat = { 768 }, bear = { 9634, 5487 }, aquatic = { 1066 }, travel = { 783 },
-  prowl = { 5215 }, dash = { 1850 }, enrage = { 5229 },
-  innervate = { 29166 }, barkskin = { 22812 }, grasp = { 16689 }, rejuv = { 774 }, rebirth = { 20484 },
-  removeCurse = { 2782 }, poison = { 2893, 8946 }, motw = { 1126 },
-  regrowth = { 8936 }, healingTouch = { 5185 },
-  wrath = { 5176 }, moonfire = { 8921 }, roots = { 339 }, faerieFire = { 770 }, thorns = { 467 }, moonglade = { 18960 },
-  hibernate = { 2637 }, soothe = { 2908 }, hurricane = { 16914 }, revive = { 437138 },
-  -- gato
-  claw = { 1082 }, rake = { 1822 }, shred = { 5221 }, rip = { 1079 }, bite = { 22568 }, tigersFury = { 5217 },
-  cower = { 8998 }, ravage = { 6785 }, pounce = { 9005 }, trackHumanoids = { 5225 }, faerieFeral = { 16857 },
-  -- oso
-  maul = { 6807 }, swipe = { 779 }, growl = { 6795 }, demoRoar = { 99 }, bash = { 5211 },
-  frenziedRegen = { 22842 }, challengingRoar = { 5209 }, feralCharge = { 16979 },
-  -- forma normal
-  starfire = { 2912 }, insectSwarm = { 5570 }, tranquility = { 740 },
+  prowl = { 9913, 6783, 5215 }, dash = { 9821, 1850 }, enrage = { 5229 },
+  innervate = { 29166 }, barkskin = { 22812 }, grasp = { 17329, 16813, 16812, 16811, 16810, 16689 },
+  rejuv = { 25299, 9841, 9840, 9839, 8910, 3627, 2091, 2090, 1430, 1058, 774 },
+  rebirth = { 20748, 20747, 20742, 20739, 20484 },
+  removeCurse = { 2782 }, poison = { 2893, 8946 }, motw = { 9885, 9884, 8907, 6756, 5234, 5232, 1126 },
+  regrowth = { 9858, 9857, 9856, 9750, 8941, 8940, 8939, 8938, 8936 },
+  healingTouch = { 25297, 9889, 9888, 9758, 8903, 6778, 5189, 5188, 5187, 5186, 5185 },
+  wrath = { 9912, 8905, 6780, 5180, 5179, 5178, 5177, 5176 },
+  moonfire = { 9835, 9834, 9833, 8929, 8928, 8927, 8926, 8925, 8924, 8921 },
+  roots = { 9853, 9852, 5196, 5195, 1062, 339 }, faerieFire = { 9907, 9749, 778, 770 },
+  thorns = { 9910, 9756, 8914, 1075, 782, 467 }, moonglade = { 18960 },
+  hibernate = { 18658, 18657, 2637 }, soothe = { 9901, 8955, 2908 }, hurricane = { 17402, 17401, 16914 }, revive = { 437138 },
+  starfire = { 25298, 9876, 9875, 8951, 8950, 8949, 2912 }, tranquility = { 9863, 9862, 8918, 740 },
 }
 -- Formas donde va el arma feral (Oso, Oso temible, Gato): para el aviso de arma
 YB.feralForms = { 5487, 9634, 768 }
@@ -122,23 +124,3 @@ do
     rings = { "Emergencias", "Formas", "Utilidad", "Habilidades" },
   }
 end
-
--- Controller Forever (6.7): R mantenido = ataque de cada forma; L mantenido = equilibrio y curas en todas.
--- Páginas de "mantener" de Controller Forever: botones A (abajo) B (derecha) X (izquierda) Y (arriba),
--- cruceta Up / Right / Down / Left, L3, R3. "none" = forma normal, y lo que una forma deja vacío.
--- Acechar (prowl) deja vacío lo que no pone: usa lo de gato.
-YB.CF_HOLD = {
-  rbhold = {
-    none  = { A = "wrath", X = "moonfire", Y = "starfire", B = "roots",
-              Up = "faerieFire", Right = "hibernate", Down = "insectSwarm", Left = "soothe" },
-    cat   = { A = "claw", X = "rake", Y = "rip", B = "bite",
-              Up = "shred", Right = "tigersFury", Down = "cower", Left = "faerieFeral", L3 = "dash", R3 = "trackHumanoids" },
-    prowl = { A = "ravage", X = "pounce", Y = "shred", B = "dash" },
-    bear  = { A = "maul", X = "swipe", Y = "demoRoar", B = "growl",
-              Up = "bash", Right = "enrage", Down = "frenziedRegen", Left = "challengingRoar", L3 = "feralCharge" },
-  },
-  lbhold = {
-    none  = { A = "healingTouch", X = "rejuv", Y = "regrowth", B = "barkskin",
-              Up = "moonfire", Right = "faerieFire", Left = "roots", Down = "innervate", L3 = "tranquility", R3 = "removeCurse" },
-  },
-}

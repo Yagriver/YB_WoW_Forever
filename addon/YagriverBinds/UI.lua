@@ -68,7 +68,7 @@ end
 -- { id, texto, ancho, solo en este dispositivo }
 local tabDefs = { { "home", "Inicio", 78 }, { "weapons", "Armas", 70 }, { "device", "Dispositivo", 98 },
   { "ec", "Easy Controller", 122, function() return YB.IsLoaded("EasyController") or YB.EC:Applied() end },
-  { "cf", "C. Forever", 96, function() return YB.IsLoaded("ControllerForever") or YB.CF:Applied() end },
+  { "cf", "Mando", 70 },
   { "checks", "Comprobar", 94 }, { "deckmap", "Mapa de la Deck", 122, "deck" } }
 -- una pestaña con condición: dispositivo ("deck"/"pc") o una función
 local function tabVisible(d)
@@ -379,43 +379,35 @@ buildEC = function()
   rl:SetScript("OnClick", function() if not YB.InCombat() then ReloadUI() end end)
 end
 
----------------------------------------------------------------- CONTROLLER FOREVER
+---------------------------------------------------------------- MANDO: Controller Forever o Easy Controller
 local cfConfirm, buildCF = 0, nil
 buildCF = function()
   local p = pages.cf
   local add = holder(p)
   local y = 0
   local cf = YB.CF
-  y = section(add, p, "Estado", y)
-  local ready, why = cf:Ready()
-  y = para(add, p, (YB.IsLoaded("ControllerForever") and ("Controller Forever " .. tostring(cf:Version()) .. ". ") or "") ..
-    (ready and "|cff40ff40Listo para preparar.|r" or ("|cffffff00" .. tostring(why) .. "|r")) ..
-    (cf:Applied() and "  |cff40ff40Ya preparado por YB.|r" or ""), y, "GameFontHighlight")
-  local warn = YB.IsLoaded("ControllerForever") and cf:VersionWarning()
-  if warn then y = para(add, p, "|cffff9020" .. warn .. "|r", y) end
-  y = section(add, p, "Lo que YB pondrá", y)
-  for _, line in ipairs(cf:Preview()) do y = para(add, p, line, y) end
-  y = para(add, p, "A, B, X, Y como Xbox: A abajo, B derecha, X izquierda, Y arriba.", y)
-  local armed = GetTime() < cfConfirm
-  local go = add(button(p, armed and "CONFIRMAR: preparar" or (cf:Applied() and "Preparar de nuevo" or "Preparar Controller Forever"), 240, 30))
-  go:SetPoint("BOTTOMLEFT", 0, 2)
-  tip(go, "Dos clics. Apunta lo que había en cada botón para Deshacer.\nFuera de combate y con la interfaz de mando. También /yag cf")
-  if not ready then go:Disable() else go:Enable() end
-  go:SetScript("OnClick", function()
-    if GetTime() < cfConfirm then
-      cfConfirm = 0
-      run(function() return cf:Apply() end, buildCF)
-    else
-      cfConfirm = GetTime() + 15
-      say("Pulsa CONFIRMAR antes de 15 s para preparar Controller Forever.", true)
-      buildCF()
-    end
-  end)
-  local un = add(button(p, "Deshacer", 120, 30)); un:SetPoint("LEFT", go, "RIGHT", 10, 0)
-  if cf:Applied() then un:Enable() else un:Disable() end
-  un:SetScript("OnClick", function() run(function() return cf:Undo() end, buildCF) end)
-  local rl = add(button(p, "Recargar interfaz", 150, 30)); rl:SetPoint("BOTTOMRIGHT", 0, 2)
-  rl:SetScript("OnClick", function() if not YB.InCombat() then ReloadUI() end end)
+  local cur = cf.Current()
+  y = section(add, p, "Ahora", y)
+  local text = (cur == "cf" and "|cff40ff40Controller Forever|r " .. tostring(cf:Version() or ""))
+    or (cur == "ec" and "|cff40ff40Easy Controller|r")
+    or (cur == "both" and "|cffff5050Los dos a la vez: se pelean por los botones. Elige uno.|r")
+    or "|cffffff00Ninguno de los dos activado.|r"
+  y = para(add, p, text, y, "GameFontHighlight")
+  y = section(add, p, "Qué hace cada botón", y)
+  y = para(add, p, "Usar Controller Forever: activa todos sus módulos, desactiva Easy Controller y recarga. " ..
+    "Tu configuración de Controller Forever está en su propio archivo y no se toca.", y)
+  y = para(add, p, "Volver a Easy Controller: lo contrario, por si algo va mal. Las ruedas de Easy Controller " ..
+    "siguen como las dejaste. Puedes ir y volver las veces que quieras.", y)
+  if not cf.Installed() then y = para(add, p, "|cffffff00Controller Forever no está instalado.|r", y) end
+  if not cf.ECInstalled() then y = para(add, p, "|cffffff00Easy Controller no está instalado.|r", y) end
+  local go = add(button(p, "Usar Controller Forever", 220, 30)); go:SetPoint("BOTTOMLEFT", 0, 2)
+  tip(go, "También con /yag cf")
+  if cf.Installed() and cur ~= "cf" then go:Enable() else go:Disable() end
+  go:SetScript("OnClick", function() run(function() return cf:Use("cf") end, buildCF) end)
+  local back = add(button(p, "Volver a Easy Controller", 220, 30)); back:SetPoint("LEFT", go, "RIGHT", 10, 0)
+  tip(back, "También con /yag ec")
+  if cf.ECInstalled() and cur ~= "ec" then back:Enable() else back:Disable() end
+  back:SetScript("OnClick", function() run(function() return cf:Use("ec") end, buildCF) end)
 end
 
 ---------------------------------------------------------------- COMPROBAR
@@ -468,6 +460,12 @@ show = function(which)
 end
 for k, b in pairs(tabs) do b:SetScript("OnClick", function() show(k) end) end
 
+-- abrir YB en una pestaña (para el aviso de "los dos a la vez")
+function YB.ShowTab(which)
+  if YB.InCombat() then return end
+  f:Show(); show(which)
+end
+
 function YB:Toggle(open)
   if f:IsShown() and not open then f:Hide() return end
   say(""); confirmUntil = 0; cfConfirm = 0; f:Show()
@@ -479,9 +477,8 @@ SLASH_YAGRIVERBINDS2 = "/yb"
 SlashCmdList["YAGRIVERBINDS"] = function(msg)
   local arg = (msg or ""):lower():match("^%s*(%S*)")
   if arg ~= "" and YB.CPX and YB.CPX:Slash(arg) then return end
-  if arg == "cf" then local ok, msg = YB.CF:Apply(); YB.Tell(msg or ""); return end
-  if arg == "sincf" then local ok, msg = YB.CF:Undo(); YB.Tell(msg or ""); return end
-  if arg == "cfver" then YB.Tell("Controller Forever, lo que pone YB:"); for _, l in ipairs(YB.CF:Preview(true)) do print("   " .. l) end return end
+  if arg == "cf" then local ok, msg = YB.CF:Use("cf"); YB.Tell(msg or ""); return end
+  if arg == "ec" then local ok, msg = YB.CF:Use("ec"); YB.Tell(msg or ""); return end
   YB:Toggle()
 end
 
