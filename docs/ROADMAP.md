@@ -35,3 +35,16 @@ weapon swaps manual; mockups first; restart Steam after a Deck install.
   ping con `/aviso`, sin rojo fuera de alcance. La 5.5 queda en la etiqueta `deck-5.5`.
 - Pendiente: pestaña "Mapa del mando" (maqueta esperando visto bueno), comprobar A/B en Moonlight y la
   montura de la barra 5 botón 12, subir a GitHub (falta la app de Claude en el repositorio).
+
+## Pendiente: perfiles de pantalla (pedido 2026-12-11)
+Hoy YB guarda por modo (PC / Moonlight / Deck / Dock) la escala y el diseño de Edit Mode, con Auto según la
+pantalla. Falta:
+- Auto apagado de serie: Yago elige el perfil a mano en la pestaña Dispositivo.
+- Más perfiles: Switch 16:9 y tablet 16:10 (Tab S10+, 1920x1200) por separado; hoy los dos caen en "Moonlight".
+- Guardar y poner también lo que Edit Mode no mueve: tracker de Questie (TrackerLocation), ventana, barra y
+  flecha de Zygor, y qué perfil de Controller Forever ("Mis perfiles": aspecto y posiciones, sin binds;
+  cargarlo recarga la interfaz).
+- Botón "Guardar como está ahora" por perfil, y la pantalla detectada solo como sugerencia.
+- Estado visto en su WTF del 11-12: Moonlight apunta al diseño "Easy Controller" (debería ser "Switch 1080");
+  el tracker de Questie (x 2388) y la barra de Zygor (x 2395) están medidos desde la izquierda en el 21:9 y
+  en 16:9 quedan fuera de la pantalla.
