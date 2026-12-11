@@ -1,8 +1,8 @@
-Yagriver Binds 7.0 (Steam Deck)
+Yagriver Binds 7.0.1 (Steam Deck)
 ===============================
 
 Lo que trae este paquete
-  * Yagriver Binds 7.0: arregla los diseños de Edit Mode (YB pedía el de al lado y decía que estaba
+  * Yagriver Binds 7.0.1: arregla los diseños de Edit Mode (YB pedía el de al lado y decía que estaba
     puesto). Botones traseros, R5, trackpads y mapa de la Deck: igual que siempre.
   * Nada de Controller Forever: se quedan el addon y la configuración que ya tienes en la Deck.
     (El instalador solo los cambia cuando el paquete los trae.)
@@ -10,7 +10,7 @@ Lo que trae este paquete
 Pasos (en orden, sin saltarte ninguno)
   1. Cierra WoW del todo.
   2. Modo escritorio. Descomprime el zip, abre Konsole en esa carpeta y escribe:  bash install.sh
-     Tienen que salir 6 "OK" y al final "Hecho: YagriverBinds 7.0". Si sale FALLO, para y mándame una foto.
+     Tienen que salir 6 "OK" y al final "Hecho: YagriverBinds 7.0.1". Si sale FALLO, para y mándame una foto.
   3. REINICIA STEAM y vuelve al modo juego.
   4. Abre WoW y entra con Yagri.
   5. /yag > Dispositivo, en la Deck en la mano (modo Deck activo):

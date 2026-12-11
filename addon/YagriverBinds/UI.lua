@@ -1,4 +1,4 @@
--- Yagriver Binds 6 - ventana: Inicio, Armas, Dispositivo, Easy Controller, Comprobar y (en la Deck) Mapa de la Deck.
+-- Yagriver Binds 7 - ventana: Inicio, Armas, Dispositivo, (Easy Controller), Mando, Comprobar y (en la Deck) Mapa Deck.
 -- Se abre con la huella del minimapa, /yag o la rueda Utilidad de Easy Controller.
 local ADDON, YB = ...
 
@@ -67,9 +67,9 @@ local function page()
 end
 -- { id, texto, ancho, solo en este dispositivo }
 local tabDefs = { { "home", "Inicio", 78 }, { "weapons", "Armas", 70 }, { "device", "Dispositivo", 98 },
-  { "ec", "Easy Controller", 122, function() return YB.IsLoaded("EasyController") or YB.EC:Applied() end },
+  { "ec", "Easy Controller", 122, function() return YB.IsLoaded("EasyController") end },
   { "cf", "Mando", 70 },
-  { "checks", "Comprobar", 94 }, { "deckmap", "Mapa de la Deck", 122, "deck" } }
+  { "checks", "Comprobar", 94 }, { "deckmap", "Mapa Deck", 96, "deck" } }
 -- una pestaña con condición: dispositivo ("deck"/"pc") o una función
 local function tabVisible(d)
   if d[4] == nil then return true end
@@ -80,12 +80,18 @@ for _, d in ipairs(tabDefs) do
   pages[d[1]] = page()
   tabs[d[1]] = button(f, d[2], d[3], 24)
 end
+-- Las pestañas visibles se reparten el ancho de la ventana: si no caben, se encogen todas por igual
 local function placeTabs()
-  local x = 14
+  local vis, total = {}, 0
   for _, d in ipairs(tabDefs) do
-    local b = tabs[d[1]]
-    if not tabVisible(d) then b:Hide()
-    else b:Show(); b:ClearAllPoints(); b:SetPoint("TOPLEFT", x, -30); x = x + d[3] + 4 end
+    if tabVisible(d) then table.insert(vis, d); total = total + d[3] else tabs[d[1]]:Hide() end
+  end
+  local room = W - 28 - 4 * math.max(0, #vis - 1)
+  local k = (total > room) and (room / total) or 1
+  local x = 14
+  for _, d in ipairs(vis) do
+    local b, w = tabs[d[1]], math.floor(d[3] * k)
+    b:Show(); b:ClearAllPoints(); b:SetWidth(w); b:SetPoint("TOPLEFT", x, -30); x = x + w + 4
   end
 end
 local tabLine = rect(f, GOLD[1], GOLD[2], GOLD[3], 0.35, "ARTWORK")
@@ -163,8 +169,13 @@ local function buildHome()
   y = para(add, p, ("Modo |cffffffff%s|r, pantalla %s, escala %.2f."):format(YB.MODE_NAMES[m] or m,
     w and (w .. " x " .. h) or "?", YB:Scale()), y, "GameFontHighlight")
   local ecText
-  if not YB.IsLoaded("EasyController") then ecText = "|cffff9040Easy Controller no está activado.|r Instálalo y vuelve a la pestaña Easy Controller."
-  elseif YB.EC:Applied() then ecText = "|cff40ff40Easy Controller preparado por YB.|r"
+  local cur = YB.CF and YB.CF.Current and YB.CF.Current()
+  if cur == "cf" then
+    local v = YB.CF.Version and YB.CF:Version()
+    ecText = "|cff40ff40Mando: Controller Forever" .. (v and (" " .. v) or "") .. ".|r Para volver a Easy Controller: pestaña Mando."
+  elseif cur == "both" then ecText = "|cffff5050Controller Forever y Easy Controller están activados a la vez:|r pestaña Mando."
+  elseif not YB.IsLoaded("EasyController") then ecText = "|cffff9040Ningún addon de mando activado.|r Pestaña Mando."
+  elseif YB.EC:Applied() then ecText = "|cff40ff40Mando: Easy Controller, preparado por YB.|r"
   else ecText = "|cffffff00Easy Controller sin preparar:|r pestaña Easy Controller." end
   y = para(add, p, ecText, y, "GameFontHighlight")
   local cs = YB:Conflicts()

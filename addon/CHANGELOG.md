@@ -1,5 +1,12 @@
 # Yagriver Binds (un addon para PC y Steam Deck)
 
+## 7.0.1 — 2026-12-11
+- Ventana: las pestañas ya no se salen por la derecha. Se reparten el ancho y, si no caben, se encogen.
+  "Mapa de la Deck" pasa a "Mapa Deck", y la pestaña Easy Controller solo sale si Easy Controller está
+  activado (para volver a él: pestaña Mando).
+- Inicio dice qué addon de mando está funcionando (Controller Forever y su versión), en vez de
+  "Easy Controller no está activado".
+
 ## 7.0 — 2026-12-11
 Primera versión de la etapa Controller Forever. Desde la 6.5: fuera ConsolePort; Controller Forever lleva los
 botones con tu configuración (perfil principal y de sanador, formas en L1, ataques de cada forma en R2,

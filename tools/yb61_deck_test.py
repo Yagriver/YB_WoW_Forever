@@ -126,7 +126,7 @@ check(str(g.MACROS["YB Bear"].body) == "#showtooltip\n/cast Forma de oso temible
 
 # 7. window: Deck map tab and its views
 ex('LOG = {}')
-for t in ("Inicio", "Armas", "Dispositivo", "Easy Controller", "Comprobar", "Mapa de la Deck"):
+for t in ("Inicio", "Armas", "Dispositivo", "Easy Controller", "Comprobar", "Mapa Deck"):
     ex('local o = FIND("%s"); if o and o.scripts.OnClick then o.scripts.OnClick(o) end' % t)
 check(ev('FIND("Apuntar a aliado") ~= nil'), "Deck map: normal view labels")
 def view(v): ex('local o = FIND("%s"); if o and o.scripts.OnClick then o.scripts.OnClick(o) end' % v)
