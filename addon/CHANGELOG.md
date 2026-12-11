@@ -1,5 +1,17 @@
 # Yagriver Binds 6 (un addon para PC y Steam Deck)
 
+## 6.9 — 2026-12-11
+- Diseños de Edit Mode arreglados. YB suponía 2 diseños predefinidos delante de los tuyos, pero Forever
+  tiene más: pedía al juego el diseño de al lado y decía "hecho" aunque no lo estuviera. Ahora busca el
+  diseño por su nombre en la lista del propio Edit Mode y lo cambia igual que el desplegable del juego,
+  con lo que los marcos se mueven al momento.
+- YB comprueba después que el juego lo ha puesto. Si no, lo intenta otra vez y, si sigue sin ponerse, te
+  lo dice en el chat.
+- Al entrar, si el juego carga sus diseños tarde (y pondría el suyo encima), YB vuelve a poner el del modo.
+- Pestaña Dispositivo: un botón por diseño (más "No cambiar") en vez de ir pasándolos uno a uno, y
+  arriba a la derecha el diseño que el juego tiene puesto de verdad.
+- Con Edit Mode abierto o en combate YB no cambia el diseño: espera a que cierres o acabe el combate.
+
 ## 6.8 — 2026-12-11
 - Pestaña "Mando": "Usar Controller Forever" / "Volver a Easy Controller" (o /yag cf, /yag ec). Activa los
   módulos de uno, desactiva el otro y recarga; los ajustes de los dos se quedan guardados. Si los dos

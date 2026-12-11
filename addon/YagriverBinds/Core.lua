@@ -5,7 +5,7 @@
 --     no las copia a la otra máquina. Las macros YB sí se comparten, a propósito.
 --   * Nada se cambia en combate.
 local ADDON, YB = ...
-YB.VERSION = "6.8"
+YB.VERSION = "6.9"
 
 ---------------------------------------------------------------- compatibilidad de API
 function YB.SpellName(id)
@@ -202,39 +202,116 @@ function YB:SetStickCamera(on)
 end
 
 ---------------------------------------------------------------- diseños de Edit Mode (por modo, por nombre)
-function YB:Layouts()
-  local out, active = {}, nil
-  if not (C_EditMode and C_EditMode.GetLayouts) then return out end
-  local ok, info = pcall(C_EditMode.GetLayouts)
-  if not ok or type(info) ~= "table" then return out end
-  active = info.activeLayout
-  for i, l in ipairs(info.layouts or {}) do
-    table.insert(out, { name = l.layoutName, index = i + 2, active = (i + 2) == active })
+-- El juego numera los diseños con los predefinidos delante. Forever tiene más predefinidos que el WoW
+-- normal (la sonda del 22-11 vio el activo en el 5 con solo dos propios), así que YB no supone cuántos
+-- hay: usa la lista del propio Edit Mode (EditModeManagerFrame) y cambia con su SelectLayout, que además
+-- mueve los marcos al momento. Hasta la 6.8 YB suponía 2 predefinidos y pedía el diseño de al lado.
+local PRESET_TYPE = (Enum and Enum.EditModeLayoutType and Enum.EditModeLayoutType.Preset) or 0
+local function editFrame()
+  local f = rawget(_G, "EditModeManagerFrame")
+  if f and type(f.layoutInfo) == "table" and type(f.layoutInfo.layouts) == "table" and #f.layoutInfo.layouts > 0 then
+    return f
   end
-  return out, active
+end
+local function presetCount()
+  local m = rawget(_G, "EditModePresetLayoutManager")
+  if m and m.GetCopyOfPresetLayouts then
+    local ok, list = pcall(m.GetCopyOfPresetLayouts, m)
+    if ok and type(list) == "table" then return #list end
+  end
+end
+-- Tus diseños (sin los predefinidos), con el número que usa el juego; how = "frame", "api" o nil (aún no)
+function YB:Layouts()
+  local out = {}
+  local f = editFrame()
+  if f then
+    local info = f.layoutInfo
+    for i, l in ipairs(info.layouts) do
+      if l.layoutType ~= PRESET_TYPE then
+        table.insert(out, { name = l.layoutName, index = i, active = i == info.activeLayout })
+      end
+    end
+    return out, info.activeLayout, "frame"
+  end
+  if not (C_EditMode and C_EditMode.GetLayouts) then return out end
+  local n = presetCount()
+  if not n then return out end
+  local ok, raw = pcall(C_EditMode.GetLayouts)
+  if not ok or type(raw) ~= "table" or type(raw.layouts) ~= "table" or #raw.layouts == 0 then return out end
+  for i, l in ipairs(raw.layouts) do
+    table.insert(out, { name = l.layoutName, index = i + n, active = (i + n) == raw.activeLayout })
+  end
+  return out, raw.activeLayout, "api"
+end
+-- El nombre del diseño que el juego tiene puesto de verdad (también un predefinido)
+function YB:ActiveLayoutName()
+  local f = editFrame()
+  if f then
+    local l = f.layoutInfo.layouts[f.layoutInfo.activeLayout]
+    return l and l.layoutName
+  end
+  for _, l in ipairs((self:Layouts())) do if l.active then return l.name end end
+end
+function YB:SetModeLayout(name)
+  if YB.InCombat() then return false, "Sal del combate primero." end
+  self:Mode().layout = name or nil
+  if not name then return true, "Diseño: no cambiar (guardado para " .. YB.MODE_NAMES[self:ModeKey()] .. ")." end
+  return self:ApplyLayout()
 end
 function YB:CycleLayout()
-  local list = self:Layouts()
   local names = { false }
-  for _, l in ipairs(list) do table.insert(names, l.name) end
-  local cur = self:Mode().layout or false
-  local nextName = names[1]
-  for i, n in ipairs(names) do
-    if n == cur then nextName = names[(i % #names) + 1] end
-  end
-  self:Mode().layout = nextName or nil
-  local ok, msg = self:ApplyLayout()
-  if nextName then return ok, msg end
-  return true, "Diseño: no cambiar (guardado para " .. YB.MODE_NAMES[self:ModeKey()] .. ")."
+  for _, l in ipairs((self:Layouts())) do table.insert(names, l.name) end
+  local cur, nextName = self:Mode().layout or false, false
+  for i, n in ipairs(names) do if n == cur then nextName = names[(i % #names) + 1] end end
+  return self:SetModeLayout(nextName or nil)
 end
-function YB:ApplyLayout()
+-- Comprobar después que el juego lo ha puesto (antes YB decía "hecho" aunque no lo estuviera)
+local verifyTimer
+local function verify(want, tries)
+  if verifyTimer then verifyTimer:Cancel() end
+  if not (C_Timer and C_Timer.NewTimer) then return end
+  verifyTimer = C_Timer.NewTimer(1.5, function()
+    verifyTimer = nil
+    if YB:Mode().layout ~= want then return end
+    local now = YB:ActiveLayoutName()
+    if now == nil or now == want then return end
+    if tries > 0 and not YB.InCombat() then
+      YB:ApplyLayout(true, tries - 1)
+    else
+      tell(("|cffff5050el juego sigue con el diseño \"%s\", no con \"%s\". Ponlo a mano en Edit Mode y dímelo.|r")
+        :format(now, want))
+    end
+  end)
+end
+local waitTimer
+function YB:ApplyLayout(quiet, tries)
   local want = self:Mode().layout
   if not want then return true end
-  if YB.InCombat() then return false, "Sal del combate primero." end
-  local list, active = self:Layouts()
+  if YB.InCombat() then YB.pendingLayout = true return false, "Sal del combate primero." end
+  local f = rawget(_G, "EditModeManagerFrame")
+  if f and f.IsShown and f:IsShown() then return false, "Cierra Edit Mode primero: YB no cambia el diseño con él abierto." end
+  local list, active, how = self:Layouts()
+  if not how then
+    -- el juego aún no ha cargado los diseños: YB vuelve a mirar en un momento (y con EDIT_MODE_LAYOUTS_UPDATED)
+    YB.layoutWaiting = true
+    if C_Timer and C_Timer.NewTimer and not waitTimer then
+      waitTimer = C_Timer.NewTimer(3, function() waitTimer = nil; if YB.layoutWaiting then YB:ApplyLayout(true) end end)
+    end
+    return true, "Diseño \"" .. want .. "\": esperando a que el juego cargue los diseños."
+  end
+  YB.layoutWaiting = nil
   for _, l in ipairs(list) do
     if l.name == want then
-      if l.index ~= active and C_EditMode.SetActiveLayout then pcall(C_EditMode.SetActiveLayout, l.index) end
+      if l.index ~= active then
+        if how == "frame" and f.SelectLayout then
+          local ok = pcall(f.SelectLayout, f, l.index)
+          if not ok and C_EditMode.SetActiveLayout then pcall(C_EditMode.SetActiveLayout, l.index) end
+        elseif C_EditMode.SetActiveLayout then
+          pcall(C_EditMode.SetActiveLayout, l.index)
+        end
+        verify(want, tries or 1)
+      end
+      if quiet then return true end
       return true, "Diseño \"" .. want .. "\" (guardado para " .. YB.MODE_NAMES[self:ModeKey()] .. ")."
     end
   end
@@ -454,6 +531,7 @@ ev:RegisterEvent("PLAYER_REGEN_ENABLED")
 ev:RegisterEvent("PLAYER_REGEN_DISABLED")
 ev:RegisterEvent("DISPLAY_SIZE_CHANGED")
 ev:RegisterEvent("SPELLS_CHANGED")
+ev:RegisterEvent("EDIT_MODE_LAYOUTS_UPDATED")
 local spellTimer
 ev:SetScript("OnEvent", function(_, event)
   if event == "PLAYER_LOGIN" then
@@ -472,6 +550,7 @@ ev:SetScript("OnEvent", function(_, event)
     if YB.pendingStartup then YB.pendingStartup = nil; YB:Startup(); YB.started = true end
     if YB.pendingOffer then local m = YB.pendingOffer; YB.pendingOffer = nil; YB:OfferMode(m) end
     if YB.pendingCP then YB.pendingCP = nil; YB:ConsolePortLogin() end
+    if YB.pendingLayout then YB.pendingLayout = nil; YB:ApplyLayout(true) end
   elseif event == "PLAYER_REGEN_DISABLED" then
     if pending then YB.pendingOffer = pending; finishBanner(false) end
   elseif event == "SPELLS_CHANGED" then
@@ -480,6 +559,14 @@ ev:SetScript("OnEvent", function(_, event)
     if spellTimer then spellTimer:Cancel() end
     local function again() if YB.InCombat() then YB.pendingKeys = true else YB:ApplyKeys() end end
     if C_Timer and C_Timer.NewTimer then spellTimer = C_Timer.NewTimer(2, again) else again() end
+  elseif event == "EDIT_MODE_LAYOUTS_UPDATED" then
+    -- el juego acaba de cargar (o recargar) los diseños: si YB estaba esperando, o es la primera vez
+    -- tras entrar, pone el del modo (el juego pone el suyo al cargarlos y taparía el de YB)
+    if not YB.started or YB.layoutFirstDone and not YB.layoutWaiting then return end
+    YB.layoutFirstDone = true
+    if C_Timer and C_Timer.After then
+      C_Timer.After(0.5, function() if YB.InCombat() then YB.pendingLayout = true else YB:ApplyLayout(true) end end)
+    end
   elseif event == "DISPLAY_SIZE_CHANGED" then
     if screenTimer then screenTimer:Cancel() end
     if C_Timer and C_Timer.NewTimer then screenTimer = C_Timer.NewTimer(1.5, screenChanged) else screenChanged() end

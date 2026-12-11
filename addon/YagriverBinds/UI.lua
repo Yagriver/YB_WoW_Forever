@@ -300,12 +300,25 @@ buildDevice = function()
   reset:SetScript("OnClick", function() run(function() return YB:SetScale(1) end, buildDevice) end)
   y = y - 40
 
+  local yh = y
   y = section(add, p, "Diseño de Edit Mode  |cff888888(" .. YB.MODE_NAMES[m] .. ")|r", y)
-  local lb = add(button(p, "Diseño: " .. (mode.layout or "no cambiar"), 290, 26)); lb:SetPoint("TOPLEFT", 0, y)
-  tip(lb, "Pulsa para pasar por tus diseños de Edit Mode. YB lo activa cada vez que empieza este modo.\n" ..
-    "Los diseños se comparten con la Deck: dale uno propio a cada pantalla.")
-  lb:SetScript("OnClick", function() run(function() return YB:CycleLayout() end, buildDevice) end)
-  y = y - 34
+  local names = { false }
+  for _, l in ipairs((YB:Layouts())) do table.insert(names, l.name) end
+  local cols, bw = 4, 148
+  for i, n in ipairs(names) do
+    local b = add(button(p, n or "No cambiar", bw, 26))
+    b:SetPoint("TOPLEFT", ((i - 1) % cols) * (bw + 6), y - math.floor((i - 1) / cols) * 30)
+    if (mode.layout or false) == n then b:LockHighlight() else b:UnlockHighlight() end
+    tip(b, n and ("Usar \"" .. n .. "\" en el modo " .. YB.MODE_NAMES[m] .. ". YB lo pone al empezar este modo.")
+      or "YB no toca el diseño en este modo.")
+    b:SetScript("OnClick", function() run(function() return YB:SetModeLayout(n or nil) end, buildDevice) end)
+  end
+  y = y - math.ceil(#names / cols) * 30
+  local now = YB:ActiveLayoutName()
+  local st = add(label(p, "|cff888888ahora en el juego: " .. (now or "?") .. "|r"
+    .. ((#names == 1) and "  |cffff5050(diseños aún sin cargar)|r" or ""), "GameFontHighlightSmall", true))
+  st:SetPoint("TOPRIGHT", p, "TOPRIGHT", 0, yh - 4)
+  y = y - 6
 
   y = section(add, p, "Aviso de arma  |cff888888(" .. YB.MODE_NAMES[m] .. ")|r", y)
   local hm = add(button(p, "-", 44, 30)); hm:SetPoint("TOPLEFT", 0, y)

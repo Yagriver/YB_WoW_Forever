@@ -1,5 +1,11 @@
-Yagriver Binds 6.8 (PC)
+Yagriver Binds 6.9 (PC)
 =======================
+
+DISEÑOS DE EDIT MODE (6.9)
+  /yag > Dispositivo > "Diseño de Edit Mode": pulsa el diseño de cada modo (PC Rog en PC, Switch 1080 en
+  Moonlight; en la Deck: Deck y SteamDeck at dock 1080). Arriba a la derecha sale el que el juego tiene
+  puesto de verdad. Si el juego no lo cambia, YB lo dice en el chat.
+
 
 MANDO (6.8)
   /yag > Mando: "Usar Controller Forever" o "Volver a Easy Controller" (o /yag cf, /yag ec).
