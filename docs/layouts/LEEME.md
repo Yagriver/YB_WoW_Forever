@@ -5,7 +5,7 @@ Cadenas de exportar de Edit Mode, para volver a importarlas si el juego borra o 
 
 | Archivo | Diseño | Pantalla | Tipo |
 |---|---|---|---|
-| pc_rog.txt | PC Rog | PC 21:9 sin Moonlight | de personaje (Yagri) |
+| pc_rog.txt | PC Rog | PC 21:9 sin Moonlight | de cuenta (desde el 11-12) |
 | (falta) | Switch 1080 | PC con Moonlight, 16:9 | de cuenta |
 | (falta) | Deck | Deck en mano, 1280x800 | de cuenta |
 | (falta) | SteamDeck at dock 1080 | Deck en el dock | de cuenta |
