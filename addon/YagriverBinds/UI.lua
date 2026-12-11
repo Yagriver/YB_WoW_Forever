@@ -2,7 +2,7 @@
 -- Se abre con la huella del minimapa, /yag o la rueda Utilidad de Easy Controller.
 local ADDON, YB = ...
 
-local W, H = 640, 580
+local W, H = 640, 620
 local GOLD = { 1, 0.82, 0 }
 local MEDIA = "Interface\\AddOns\\YagriverBinds\\Media\\"
 
@@ -331,6 +331,29 @@ buildDevice = function()
   st:SetPoint("TOPRIGHT", p, "TOPRIGHT", 0, yh - 4)
   y = y - 6
 
+  -- Zygor y Questie: lo que Edit Mode no mueve
+  y = section(add, p, "Zygor y Questie  |cff888888(" .. YB.MODE_NAMES[m] .. ")|r", y)
+  local AL = YB.AL
+  local saved = AL.Saved()
+  local zs = AL.ZygorScale()
+  local info = add(label(p, (zs and ("Guía de Zygor al |cffffffff%d%%|r"):format(zs * 100 + 0.5) or "|cff888888Zygor no está cargado|r")
+    .. "   " .. (saved and "|cff40ff40guardado para este modo|r" or "|cff888888nada guardado para este modo|r"),
+    "GameFontHighlightSmall", true))
+  info:SetPoint("TOPLEFT", 0, y - 6)
+  local minus = add(button(p, "-", 30, 24)); minus:SetPoint("TOPLEFT", 300, y)
+  tip(minus, "Guía de Zygor más pequeña (se guarda para este modo).")
+  minus:SetScript("OnClick", function() run(function() return AL:ZygorStep(-1) end, buildDevice) end)
+  local plus = add(button(p, "+", 30, 24)); plus:SetPoint("LEFT", minus, "RIGHT", 4, 0)
+  tip(plus, "Guía de Zygor más grande (se guarda para este modo).")
+  plus:SetScript("OnClick", function() run(function() return AL:ZygorStep(1) end, buildDevice) end)
+  local save = add(button(p, "Guardar como está", 150, 24)); save:SetPoint("LEFT", plus, "RIGHT", 8, 0)
+  tip(save, "Coloca Zygor (guía, flecha, barra) y el rastreador de Questie donde quieras en esta pantalla y pulsa aquí: YB los pondrá así cada vez que empiece este modo.")
+  save:SetScript("OnClick", function() run(function() return AL:Save() end, buildDevice) end)
+  local forget = add(button(p, "Olvidar", 70, 24)); forget:SetPoint("LEFT", save, "RIGHT", 4, 0)
+  tip(forget, "YB deja de tocar Zygor y Questie en este modo.")
+  forget:SetScript("OnClick", function() run(function() return AL:Forget() end, buildDevice) end)
+  y = y - 32
+
   y = section(add, p, "Aviso de arma  |cff888888(" .. YB.MODE_NAMES[m] .. ")|r", y)
   local hm = add(button(p, "-", 44, 30)); hm:SetPoint("TOPLEFT", 0, y)
   local hv = add(label(p, ("%.1f"):format(mode.hint.scale), "GameFontNormalLarge")); hv:SetPoint("LEFT", hm, "RIGHT", 18, 0)
@@ -358,7 +381,9 @@ buildDevice = function()
       run(function() return YB:SetStickCamera(v) end, buildDevice)
     end))
     add(rs.text); rs:SetPoint("TOPLEFT", 0, y); rs:SetChecked(mode.stickCamera)
+    y = y - 28
   end
+  YB.deviceBottom = y   -- para las pruebas: lo que ocupa la pestaña
 end
 
 ---------------------------------------------------------------- EASY CONTROLLER

@@ -1,5 +1,15 @@
 # Yagriver Binds (un addon para PC y Steam Deck)
 
+## 7.1 — 2026-12-11
+- Zygor y Questie por pantalla. Edit Mode no los mueve y cada uno guarda un solo tamaño y un solo sitio:
+  con la escala del PC (0.64) Zygor salía pequeño y con la de la Switch (0.99), enorme. Ahora YB guarda
+  por modo el tamaño y el sitio de la guía de Zygor, su flecha y su barra de objetos, y el sitio y
+  tamaño del rastreador de Questie, y los pone al empezar ese modo, igual que la escala y el diseño.
+- Pestaña Dispositivo, sección "Zygor y Questie": botones − y + para el tamaño de la guía de Zygor
+  (se guarda solo), "Guardar como está" (colócalo todo a mano en esa pantalla y pulsa) y "Olvidar".
+- Si Zygor o Questie arrancan después que YB, YB espera hasta que tengan sus ventanas. Nunca en combate.
+- La ventana de YB es un poco más alta para que quepa todo en la Deck.
+
 ## 7.0.1 — 2026-12-11
 - Ventana: las pestañas ya no se salen por la derecha. Se reparten el ancho y, si no caben, se encogen.
   "Mapa de la Deck" pasa a "Mapa Deck", y la pestaña Easy Controller solo sale si Easy Controller está

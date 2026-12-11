@@ -50,3 +50,8 @@ pantalla. Falta:
   en 16:9 quedan fuera de la pantalla.
 - Estética: perfil Xaryu en BetterBlizzFrames/Plates; lo de druida (puntos de combo frente a DoTs y sangrados)
   con estilo clásico, nada de perfiles de streamers druidas. Zygor (principal) y Questie conviven, sin solaparse.
+
+### Estado 2026-12-11 (7.1)
+- Hecho: diseños de Edit Mode por nombre (7.0), Zygor y rastreador de Questie guardados por modo (7.1).
+- Falta: perfil de Controller Forever por pantalla, Auto apagado de serie, botón para borrar diseños,
+  y actualizar la pestaña Mapa Deck a los controles de Controller Forever.

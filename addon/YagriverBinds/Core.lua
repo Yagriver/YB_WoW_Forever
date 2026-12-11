@@ -5,7 +5,7 @@
 --     no las copia a la otra máquina. Las macros YB sí se comparten, a propósito.
 --   * Nada se cambia en combate.
 local ADDON, YB = ...
-YB.VERSION = "7.0.1"
+YB.VERSION = "7.1"
 
 ---------------------------------------------------------------- compatibilidad de API
 function YB.SpellName(id)
@@ -346,6 +346,7 @@ function YB:ApplyMode(m)
       style == "1" and "interfaz de mando" or "teclado y ratón")
   end
   local okL, msgL = self:ApplyLayout()
+  if YB.AL then YB.AL:Apply() end
   local msg = ("Modo %s: escala %.2f."):format(YB.MODE_NAMES[m], mode.scale)
   if mode.layout then msg = msg .. " " .. (msgL or "") end
   return okL ~= false, msg
@@ -551,6 +552,7 @@ ev:SetScript("OnEvent", function(_, event)
     if YB.pendingOffer then local m = YB.pendingOffer; YB.pendingOffer = nil; YB:OfferMode(m) end
     if YB.pendingCP then YB.pendingCP = nil; YB:ConsolePortLogin() end
     if YB.pendingLayout then YB.pendingLayout = nil; YB:ApplyLayout(true) end
+    if YB.pendingAddons then YB.pendingAddons = nil; if YB.AL then YB.AL:Apply() end end
   elseif event == "PLAYER_REGEN_DISABLED" then
     if pending then YB.pendingOffer = pending; finishBanner(false) end
   elseif event == "SPELLS_CHANGED" then

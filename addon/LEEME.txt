@@ -1,5 +1,10 @@
-Yagriver Binds 7.0.1 (PC)
+Yagriver Binds 7.1 (PC)
 =======================
+
+ZYGOR Y QUESTIE POR PANTALLA (7.1)
+  /yag > Dispositivo > "Zygor y Questie": en cada modo (PC y Moonlight), coloca la guía de Zygor, su
+  flecha y el rastreador de Questie como te gusten en esa pantalla (los botones - y + cambian el tamaño
+  de la guía) y pulsa "Guardar como está". YB lo pone así cada vez que empiece ese modo.
 
 La 7.0 abre la etapa Controller Forever: los botones del mando los lleva Controller Forever (con tu
 configuración guardada en su propio archivo) y YB se queda con lo suyo: modos y escala por pantalla,
