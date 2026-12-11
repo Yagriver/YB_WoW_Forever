@@ -1,7 +1,12 @@
-Yagriver Binds 6.9 (PC)
+Yagriver Binds 7.0 (PC)
 =======================
 
-DISEÑOS DE EDIT MODE (6.9)
+La 7.0 abre la etapa Controller Forever: los botones del mando los lleva Controller Forever (con tu
+configuración guardada en su propio archivo) y YB se queda con lo suyo: modos y escala por pantalla,
+diseños de Edit Mode, armas, la Deck, y el botón para volver a Easy Controller si algo se tuerce.
+
+
+DISEÑOS DE EDIT MODE (7.0)
   /yag > Dispositivo > "Diseño de Edit Mode": pulsa el diseño de cada modo (PC Rog en PC, Switch 1080 en
   Moonlight; en la Deck: Deck y SteamDeck at dock 1080). Arriba a la derecha sale el que el juego tiene
   puesto de verdad. Si el juego no lo cambia, YB lo dice en el chat.

@@ -1,6 +1,10 @@
-# Yagriver Binds 6 (un addon para PC y Steam Deck)
+# Yagriver Binds (un addon para PC y Steam Deck)
 
-## 6.9 — 2026-12-11
+## 7.0 — 2026-12-11
+Primera versión de la etapa Controller Forever. Desde la 6.5: fuera ConsolePort; Controller Forever lleva los
+botones con tu configuración (perfil principal y de sanador, formas en L1, ataques de cada forma en R2,
+rangos bajos fijados), YB deja de tocar la interfaz de mando y la pestaña "Mando" cambia entre Controller
+Forever y Easy Controller. Lo nuevo de esta versión:
 - Diseños de Edit Mode arreglados. YB suponía 2 diseños predefinidos delante de los tuyos, pero Forever
   tiene más: pedía al juego el diseño de al lado y decía "hecho" aunque no lo estuviera. Ahora busca el
   diseño por su nombre en la lista del propio Edit Mode y lo cambia igual que el desplegable del juego,

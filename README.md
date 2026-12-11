@@ -5,8 +5,8 @@ Two editions, one per machine. They never share settings.
 
 | Folder | What | Status |
 | --- | --- | --- |
-| `addon/` | **YagriverBinds 6**: one addon, device PC (PC / Moonlight) or Steam Deck (Deck / Dock), prepares Easy Controller | 6.0: PC device; Deck device in 6.1 |
-| `deck/` | Deck edition 5.5 and the Steam Input layout | 5.4 installed on the Deck |
+| `addon/` | **YagriverBinds 7**: one addon, device PC (PC / Moonlight) or Steam Deck (Deck / Dock); switches between Controller Forever and Easy Controller, Edit Mode layout and UI scale per screen | 7.0 |
+| `deck/` | Steam Deck package: install.sh, Steam Input layout v5, icons; installs YB, Controller Forever and your settings | 6.8 package; 7.0 package next |
 | `pc/` | PC edition 1.1 and YB Probe (superseded by 6.0) | history |
 
 ## Layout
@@ -27,5 +27,5 @@ docs/     Roadmap
 
 ## Releases
 
-Each version is tagged per edition (`deck-v6.0`, `pc-v1.0`) and published as a zip on the Releases page.
+Since 7.0 there is one tag per version (`v7.0`) with the PC zip on the Releases page; the Deck package comes as its own zip.
 Download the zip of your edition on that machine.
