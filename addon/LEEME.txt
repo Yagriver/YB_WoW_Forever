@@ -1,20 +1,12 @@
-Yagriver Binds 6.7 (PC)
+Yagriver Binds 6.8 (PC)
 =======================
 
-VOCONTROLLER FOREVER (6.7)
-  1. Easy Controller desactivado, Controller Forever activado, IU para mandos encendida (modo Moonlight).
-  2. /yag > pestana "C. Forever" > "Preparar Controller Forever" > "CONFIRMAR" (o /yag cf).
-  3. ZL + ZR + A / X / Y / B abren Emergencias, Formas, Utilidad y Habilidades;
-     ZL + ZR + cruceta: abajo consumibles, izquierda chat rapido, arriba rueda de ventanas.
-     R mantenido: ataque de cada forma (normal, gato, Acechar, oso). L mantenido: equilibrio y curas.
-     Lista entera en el chat: /yag cfver
-  Deshacer: el boton de la pestana (o /yag sincf).
-
-LVER DE CONSOLEPORT (6.5)
-  1. Instala esta version (install_pc.bat).
-  2. Entra y escribe /yag forever. YB desactiva ConsolePort, recarga y deja el mando como Forever de
-     serie (botones, gatillos y modificadores como el 22/11). El teclado no se toca.
-  3. Esc > Opciones > Mando: "Habilitar IU para mandos (beta)" ENCENDIDA (en modo Moonlight YB ya la enciende).
+MANDO (6.8)
+  /yag > Mando: "Usar Controller Forever" o "Volver a Easy Controller" (o /yag cf, /yag ec).
+  Activa uno, desactiva el otro y recarga. Tu configuración de Controller Forever la guarda el propio
+  Controller Forever (WTF/.../SavedVariables/ControllerForever.lua): YB no la toca.
+  Instalar sin el .bat: copia las carpetas YagriverBinds y !YBTaint en
+  _forever_\Interface\AddOns (sustituyendo las que haya).
 
 Un solo addon para el PC y la Steam Deck (la Deck tiene su propio paquete con install.sh).
 En el PC: modos PC y Moonlight, armas, y el boton "Preparar Easy Controller".
