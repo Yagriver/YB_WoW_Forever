@@ -40,7 +40,7 @@ weapon swaps manual; mockups first; restart Steam after a Deck install.
 Hoy YB guarda por modo (PC / Moonlight / Deck / Dock) la escala y el diseño de Edit Mode, con Auto según la
 pantalla. Falta:
 - Auto apagado de serie: Yago elige el perfil a mano en la pestaña Dispositivo.
-- Más perfiles: Switch 16:9 y tablet 16:10 (Tab S10+, 1920x1200) por separado; hoy los dos caen en "Moonlight".
+- Cuatro perfiles, uno por diseño de Edit Mode: PC 21:9, Switch 16:9, Deck en mano y Deck en el dock.
 - Guardar y poner también lo que Edit Mode no mueve: tracker de Questie (TrackerLocation), ventana, barra y
   flecha de Zygor, y qué perfil de Controller Forever ("Mis perfiles": aspecto y posiciones, sin binds;
   cargarlo recarga la interfaz).
@@ -48,3 +48,5 @@ pantalla. Falta:
 - Estado visto en su WTF del 11-12: Moonlight apunta al diseño "Easy Controller" (debería ser "Switch 1080");
   el tracker de Questie (x 2388) y la barra de Zygor (x 2395) están medidos desde la izquierda en el 21:9 y
   en 16:9 quedan fuera de la pantalla.
+- Estética: perfil Xaryu en BetterBlizzFrames/Plates; lo de druida (puntos de combo frente a DoTs y sangrados)
+  con estilo clásico, nada de perfiles de streamers druidas. Zygor (principal) y Questie conviven, sin solaparse.
