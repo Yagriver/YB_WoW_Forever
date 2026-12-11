@@ -1,6 +1,7 @@
 #!/bin/bash
 # Instalador de Yagriver Binds para la Steam Deck: iconos + plantilla de Steam + YB + Easy Controller
-# (de reserva) + Controller Forever con tu configuración del PC.
+# (de reserva) + Controller Forever y tu configuración del PC, solo si el paquete los trae (si no, se
+# quedan los que tienes).
 # Ejecuta con WoW CERRADO:  bash install.sh
 # Solo reemplaza cosas de este proyecto: YagriverBinds, ControllerForever*, wow_forever_druid*_neptune*.vdf,
 # yb_*.png y el archivo de ajustes de Controller Forever (del que antes guarda una copia).
@@ -48,47 +49,59 @@ else
   echo "   Aviso: no tienes Easy Controller y no viene en el paquete (solo hace falta para volver atrás)."
 fi
 
-echo "== 5/6 Controller Forever (la misma versión que en el PC)"
-N=0
-for d in "$HERE"/ControllerForever*/; do
-  name="$(basename "$d")"
-  rm -rf "$ADDONS/$name" && cp -r "$d" "$ADDONS/" && N=$((N+1)) || FAIL=1
-done
-CFV=$(grep -i "^## Version" "$ADDONS/ControllerForever/ControllerForever.toc" 2>/dev/null | sed 's/.*: *//' | tr -d '\r')
-if [ "$N" -gt 0 ] && [ -n "$CFV" ]; then echo "   OK: Controller Forever $CFV ($N carpetas)"; else echo "   FALLO"; FAIL=1; fi
-
-echo "== 6/6 Tu configuración de Controller Forever (la del PC)"
-ACC=""
-for a in "$WOW"/WTF/Account/*/; do
-  [ -d "$a" ] || continue
-  case "$(basename "$a")" in SavedVariables) continue;; esac
-  if [ -d "$a/Gruezimoon/Yagri" ] || [ -d "$a/Gruezimoon" ]; then ACC="$a"; break; fi
-done
-if [ -z "$ACC" ]; then
-  COUNT=$(find "$WOW/WTF/Account" -mindepth 1 -maxdepth 1 -type d ! -name SavedVariables 2>/dev/null | wc -l)
-  [ "$COUNT" -eq 1 ] && ACC="$(find "$WOW/WTF/Account" -mindepth 1 -maxdepth 1 -type d ! -name SavedVariables)/"
-fi
-if [ -z "$ACC" ]; then
-  echo "   FALLO: no encuentro tu cuenta en WTF/Account. Copia a mano ControllerForever.lua (de este paquete) en"
-  echo "     WTF/Account/<TU CUENTA>/SavedVariables/"
-  FAIL=1
+echo "== 5/6 Controller Forever"
+CFV_OLD=$(grep -i "^## Version" "$ADDONS/ControllerForever/ControllerForever.toc" 2>/dev/null | sed 's/.*: *//' | tr -d '\r')
+if ls -d "$HERE"/ControllerForever*/ >/dev/null 2>&1; then
+  N=0
+  for d in "$HERE"/ControllerForever*/; do
+    name="$(basename "$d")"
+    rm -rf "$ADDONS/$name" && cp -r "$d" "$ADDONS/" && N=$((N+1)) || FAIL=1
+  done
+  CFV=$(grep -i "^## Version" "$ADDONS/ControllerForever/ControllerForever.toc" 2>/dev/null | sed 's/.*: *//' | tr -d '\r')
+  if [ "$N" -gt 0 ] && [ -n "$CFV" ]; then echo "   OK: Controller Forever $CFV ($N carpetas)"; else echo "   FALLO"; FAIL=1; fi
+elif [ -n "$CFV_OLD" ]; then
+  echo "   OK: este paquete no trae Controller Forever: se queda el que tienes ($CFV_OLD)"
 else
-  SV="$ACC/SavedVariables"
-  mkdir -p "$SV"
-  if [ -f "$SV/ControllerForever.lua" ]; then
-    cp "$SV/ControllerForever.lua" "$SV/ControllerForever.lua.antes_YB_$(date +%Y%m%d_%H%M%S)"
-    echo "   Copia de la que había: ControllerForever.lua.antes_YB_..."
+  echo "   FALLO: no tienes Controller Forever y este paquete no lo trae"; FAIL=1
+fi
+
+echo "== 6/6 Tu configuración de Controller Forever"
+if [ ! -f "$HERE/ControllerForever.lua" ]; then
+  echo "   OK: este paquete no trae configuración: la tuya se queda como está"
+else
+  # Forever guarda los personajes en WTF/Account/<CUENTA>/<servidor>/<Nombre>-<Reino>: la cuenta es la que tiene a Yagri
+  ACC=""
+  for a in "$WOW"/WTF/Account/*/; do
+    [ -d "$a" ] || continue
+    case "$(basename "$a")" in SavedVariables) continue;; esac
+    if ls -d "$a"*/Yagri-* >/dev/null 2>&1 || [ -d "$a/Gruezimoon/Yagri" ]; then ACC="$a"; break; fi
+  done
+  if [ -z "$ACC" ]; then
+    COUNT=$(find "$WOW/WTF/Account" -mindepth 1 -maxdepth 1 -type d ! -name SavedVariables 2>/dev/null | wc -l)
+    [ "$COUNT" -eq 1 ] && ACC="$(find "$WOW/WTF/Account" -mindepth 1 -maxdepth 1 -type d ! -name SavedVariables)/"
   fi
-  if cp "$HERE/ControllerForever.lua" "$SV/ControllerForever.lua"; then
-    echo "   OK: configuración copiada en $(basename "$ACC")"
+  if [ -z "$ACC" ]; then
+    echo "   FALLO: no encuentro tu cuenta en WTF/Account. Copia a mano ControllerForever.lua (de este paquete) en"
+    echo "     WTF/Account/<TU CUENTA>/SavedVariables/"
+    FAIL=1
   else
-    echo "   FALLO"; FAIL=1
+    SV="$ACC/SavedVariables"
+    mkdir -p "$SV"
+    if [ -f "$SV/ControllerForever.lua" ]; then
+      cp "$SV/ControllerForever.lua" "$SV/ControllerForever.lua.antes_YB_$(date +%Y%m%d_%H%M%S)"
+      echo "   Copia de la que había: ControllerForever.lua.antes_YB_..."
+    fi
+    if cp "$HERE/ControllerForever.lua" "$SV/ControllerForever.lua"; then
+      echo "   OK: configuración copiada en $(basename "$ACC")"
+    else
+      echo "   FALLO"; FAIL=1
+    fi
   fi
 fi
 
 echo
 if [ "$FAIL" -eq 0 ]; then
-  echo "Hecho. REINICIA STEAM y vuelve al modo juego. Luego sigue LEEME_DECK.txt (paso 4 en adelante)."
+  echo "Hecho: YagriverBinds $YBV. REINICIA STEAM y vuelve al modo juego. Luego sigue LEEME_DECK.txt."
 else
   echo "Terminado CON ERRORES (mira arriba). Mándame una foto de esta pantalla."
 fi

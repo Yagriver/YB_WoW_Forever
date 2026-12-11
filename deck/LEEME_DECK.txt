@@ -1,34 +1,31 @@
-Yagriver Binds 6.8 (Steam Deck) - Controller Forever con tu configuración del PC
-==================================================================================
+Yagriver Binds 7.0 (Steam Deck)
+===============================
 
 Lo que trae este paquete
-  * Yagriver Binds 6.8 (botones traseros, R5, trackpads y mapa de la Deck: igual que siempre).
-  * Controller Forever 3.9.68, la misma versión que en el PC.
-  * ControllerForever.lua: tu configuración del PC (los dos loadouts, principal y sanador).
-  * Easy Controller, solo si no lo tuvieras (para volver atrás).
-  Tus barras y tus macros (Stun, Carga, Heal...) las guarda el servidor de Blizzard: ya están en la Deck.
+  * Yagriver Binds 7.0: arregla los diseños de Edit Mode (YB pedía el de al lado y decía que estaba
+    puesto). Botones traseros, R5, trackpads y mapa de la Deck: igual que siempre.
+  * Nada de Controller Forever: se quedan el addon y la configuración que ya tienes en la Deck.
+    (El instalador solo los cambia cuando el paquete los trae.)
 
 Pasos (en orden, sin saltarte ninguno)
   1. Cierra WoW del todo.
   2. Modo escritorio. Descomprime el zip, abre Konsole en esa carpeta y escribe:  bash install.sh
-     Tienen que salir 6 "OK" y al final "Hecho". Si sale FALLO, para y mándame una foto.
+     Tienen que salir 6 "OK" y al final "Hecho: YagriverBinds 7.0". Si sale FALLO, para y mándame una foto.
   3. REINICIA STEAM y vuelve al modo juego.
-  4. Abre WoW. En la pantalla de personajes, botón AddOns: comprueba que están marcados
-     "Controller Forever" (con todos sus módulos) y "Yagriver Binds". Easy Controller da igual.
-  5. Entra con Yagri. Si Easy Controller también está activado, YB te avisa y abre /yag > Mando:
-     pulsa "Usar Controller Forever". Se recarga sola.
-  6. Opciones > Mando: "Habilitar IU para mandos" tiene que estar ENCENDIDA (Controller Forever la necesita).
+  4. Abre WoW y entra con Yagri.
+  5. /yag > Dispositivo, en la Deck en la mano (modo Deck activo):
+     en "Diseño de Edit Mode" pulsa  Deck.
+     Arriba a la derecha de esa sección tiene que poner "ahora en el juego: Deck".
+  6. La próxima vez que la pongas en el dock (modo Dock activo): pulsa  SteamDeck at dock 1080.
+  Desde ahí YB pone cada diseño solo al empezar cada modo. Si el juego no lo cambia, YB lo dice en rojo
+  en el chat.
 
 Prueba rápida
-  [ ] L1 mantenido: A gato, B oso, X Acechar, Y viaje. Cruceta: curas y Fuego lunar.
-  [ ] En gato, R2 + A / X / Y / B: Zarpa, Mordedura feroz, Arañazo, Destripar.
-  [ ] L3 autocorrer, R3 ping. L2 + L3 Stun, L2 + R3 Carga.
-  [ ] Toque de L1 / R1: apuntar a aliado / enemigo.
+  [ ] Al entrar, el chat dice el diseño del modo y en Edit Mode está ese mismo.
+  [ ] L1 mantenido: A gato, B oso, X Acechar, Y viaje. En gato, R2 + A / X / Y / B: Zarpa, Mordedura,
+      Arañazo, Destripar. L3 autocorrer, R3 ping.
   [ ] Botones traseros (R4 gato, L5 oso, L4 viaje) y R5 + trackpads: como siempre.
-  [ ] Loadout sanador: L1 + R1 mantenidos y cruceta derecha (Next Loadout).
 
 Si algo va mal
-  /yag > Mando > "Volver a Easy Controller" (o escribe /yag ec). Desactiva Controller Forever, activa
-  Easy Controller y recarga. Para volver: "Usar Controller Forever" (o /yag cf).
-  Tu configuración de antes de Controller Forever en la Deck, si la había, quedó copiada como
-  ControllerForever.lua.antes_YB_<fecha> en WTF/Account/<CUENTA>/SavedVariables.
+  /yag > Mando > "Volver a Easy Controller" (o escribe /yag ec). Para volver: "Usar Controller Forever"
+  (o /yag cf).

@@ -15,6 +15,9 @@ Forever y Easy Controller. Lo nuevo de esta versión:
 - Pestaña Dispositivo: un botón por diseño (más "No cambiar") en vez de ir pasándolos uno a uno, y
   arriba a la derecha el diseño que el juego tiene puesto de verdad.
 - Con Edit Mode abierto o en combate YB no cambia el diseño: espera a que cierres o acabe el combate.
+- Steam Deck, install.sh: si el paquete no trae Controller Forever o su configuración, se quedan los que
+  tienes (antes daba FALLO). Encuentra tu cuenta con la carpeta de Forever (<servidor>/Yagri-<reino>),
+  también con dos cuentas en WTF.
 
 ## 6.8 — 2026-12-11
 - Pestaña "Mando": "Usar Controller Forever" / "Volver a Easy Controller" (o /yag cf, /yag ec). Activa los
