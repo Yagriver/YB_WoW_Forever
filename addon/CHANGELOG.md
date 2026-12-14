@@ -1,5 +1,21 @@
 # Yagriver Binds (un addon para PC y Steam Deck)
 
+## 7.2 — 2026-12-14
+Nivel 40 y equilibrio.
+- Steam Deck, L5: Forma de lechúcico lunar; con R2 + L5, Forma de oso nefasto (en la Deck R2 hace de Alt).
+  Sin Lechúcico aprendido, L5 sigue siendo Oso. Mantener L5: Enfurecer, como antes.
+- Steam Deck, R5 + pad derecho: rueda de emergencias (plantilla de Steam v6) con Estimular, Renacer,
+  Piel de corteza, Tranquilidad, Regeneración frenética (pasa a oso primero), Toque de sanación en ti,
+  Suprimir veneno, quitar maldición y Nature's Grasp. Fuera Rejuvenecimiento en ti. Estimular y
+  Renacer siguen sin mouseover.
+- Oso nefasto: al aprenderlo, la Forma de oso desaparece del libro de hechizos. YB cambia "Forma de oso" por
+  "Forma de oso nefasto" en tus macros (Bear, Carga, Heal, Stun...), solo ese texto, y te dice cuáles.
+- Controller Forever guarda los botones de cada forma con el nombre de la forma y solo reconoce el "Dire"
+  inglés: en español, el oso nefasto era otra forma, vacía. El paquete de la Deck trae tu configuración de
+  Controller Forever con los botones de oso copiados al oso nefasto, Bear Form cambiada por Dire Bear Form
+  en L1 + B y en las barras, y las macros que Controller Forever guarda por dentro corregidas
+  (herramienta: tools/cf_direbear.py).
+
 ## 7.1 — 2026-12-11
 - Zygor y Questie por pantalla. Edit Mode no los mueve y cada uno guarda un solo tamaño y un solo sitio:
   con la escala del PC (0.64) Zygor salía pequeño y con la de la Switch (0.99), enorme. Ahora YB guarda

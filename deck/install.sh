@@ -30,11 +30,11 @@ ICONS="$STEAM/tenfoot/resource/images/library/controller/binding_icons"
 mkdir -p "$ICONS" && rm -f "$ICONS"/yb_*.png
 if cp "$HERE"/icons/yb_*.png "$ICONS"/; then echo "   OK: $(ls "$HERE"/icons | wc -l) iconos"; else echo "   FALLO"; FAIL=1; fi
 
-echo "== 2/6 Plantilla de Steam (la misma v5 de siempre)"
+echo "== 2/6 Plantilla de Steam (v6: menú radial de emergencias, L5 Lechúcico)"
 TPL="$STEAM/controller_base/templates"
 mkdir -p "$TPL"
 rm -f "$TPL"/wow_forever_druida_neptune*.vdf "$TPL"/wow_forever_druid_neptune*.vdf
-if cp "$HERE"/wow_forever_druid_neptune_v5.vdf "$TPL"/; then echo "   OK: plantilla copiada"; else echo "   FALLO"; FAIL=1; fi
+if cp "$HERE"/wow_forever_druid_neptune_v6.vdf "$TPL"/; then echo "   OK: plantilla copiada"; else echo "   FALLO"; FAIL=1; fi
 
 echo "== 3/6 Addon Yagriver Binds"
 if rm -rf "$ADDONS/YagriverBinds" && cp -r "$HERE/YagriverBinds" "$ADDONS/"; then echo "   OK: YagriverBinds $YBV instalado"; else echo "   FALLO"; FAIL=1; fi

@@ -57,7 +57,7 @@ check(str(O["CTRL-SHIFT-F11"]) == "CLICK ControllerKeyboardPhrasesToggle:LeftBut
 check(str(O["CTRL-SHIFT-F5"]) == "MACRO YB Caster Set" and str(O["CTRL-F10"]) == "MACRO YB Hearth", "weapons and hearthstone")
 check(O["CTRL-F9"] is None, "mount key not touched")
 n = len([k for k in O.keys()])
-check(n == 24, "24 Steam layout keys (got %d)" % n)
+check(n == 27, "27 Steam layout keys (got %d)" % n)
 prowl = g.YBClickProwl
 check(str(prowl.attr["type"]) == "spell" and str(prowl.attr["spell"]) == "Acecho", "hidden Prowl button casts Acecho")
 
@@ -75,7 +75,7 @@ check(str(M["YB Caster Set"].body) == "#showtooltip\n/equipslot 16 item:200\n/eq
 # 2. login again: nothing more to clean
 ex('FIRE("PLAYER_LOGIN"); ADVANCE(3)')
 check(g.SAVES == 1, "second login saves nothing")
-check(len([k for k in g.OVERRIDES.keys()]) == 24, "keys back after login")
+check(len([k for k in g.OVERRIDES.keys()]) == 27, "keys back after login")
 
 # 3. weapon hint shows the Deck way
 ex('FORM = 3; EQUIP[16] = 200; YagriverBinds_dummy = 1')

@@ -19,7 +19,7 @@ YB.SPELL = {
   -- (6.8: todos los rangos, del más alto al primero. Forever da por "no aprendido" un rango bajo cuando
   -- ya tienes uno más alto, así que buscar solo el rango 1 fallaba. Rangos sacados de la tabla de
   -- Controller Forever 3.9.68, leída del propio cliente.)
-  cat = { 768 }, bear = { 9634, 5487 }, aquatic = { 1066 }, travel = { 783 },
+  cat = { 768 }, bear = { 9634, 5487 }, moonkin = { 24858 }, frenzied = { 22896, 22895, 22842 }, aquatic = { 1066 }, travel = { 783 },
   prowl = { 9913, 6783, 5215 }, dash = { 9821, 1850 }, enrage = { 5229 },
   innervate = { 29166 }, barkskin = { 22812 }, grasp = { 17329, 16813, 16812, 16811, 16810, 16689 },
   rejuv = { 25299, 9841, 9840, 9839, 8910, 3627, 2091, 2090, 1430, 1058, 774 },

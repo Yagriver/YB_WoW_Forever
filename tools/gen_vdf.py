@@ -30,7 +30,7 @@ def switches(gid, name, town):
       inp("right_bumper",[act(xi("SHOULDER_RIGHT"))]),
       inp("button_back_left",[act(keys(["F1"],"Travel / Aquatic"),settings=INT),
           act(keys(["LEFT_CONTROL"],"Ctrl (hold)") if town else keys(["LEFT_SHIFT","F1"],"Dash"),"Long_Press",LP(250))]),
-      inp("button_back_left_upper",[act(keys(["F2"],"Bear Form"),settings=INT),
+      inp("button_back_left_upper",[act(keys(["F2"],"Moonkin (R2: Bear)"),settings=INT),
           act(keys(["LEFT_SHIFT"],"Shift (hold)") if town else keys(["LEFT_SHIFT","F2"],"Enrage"),"Long_Press",LP(250))]),
       inp("button_back_right",[act(keys(["F3"],"Cat Form"),settings=INT),
           act(keys(["LEFT_SHIFT","F3"],"Prowl"),"Long_Press",LP(250))]),
@@ -69,11 +69,16 @@ G.append(group(11,"four_buttons","R5 + ABXY: druid utilities",[
     inp("button_B",[act(keys(["LEFT_CONTROL","F6"],"Remove Curse"))]),
     inp("button_X",[act(keys(["LEFT_CONTROL","F7"],"Abolish Poison"))]),
     inp("button_Y",[act(keys(["LEFT_CONTROL","F8"],"Mark of the Wild"))])]))
-G.append(menu(12,"touch_menu","R5 + right pad: emergencies",[
+G.append(menu(12,"radial_menu","R5 + right pad: emergencies",[
     (["LEFT_CONTROL","F1"],"Innervate","yb_innervate.png"),
+    (["LEFT_CONTROL","F5"],"Rebirth","yb_rebirth.png"),
     (["LEFT_CONTROL","F2"],"Barkskin","yb_barkskin.png"),
-    (["LEFT_CONTROL","F3"],"Nature's Grasp","yb_natures_grasp.png"),
-    (["LEFT_CONTROL","F4"],"Rejuv (me)","yb_rejuv_me.png")],{"touch_menu_button_count":"4"}))
+    (["LEFT_CONTROL","F4"],"Tranquility","yb_tranquility.png"),
+    (["LEFT_CONTROL","F11"],"Frenzied Regen","yb_frenzied.png"),
+    (["LEFT_CONTROL","F12"],"Heal me","yb_heal_me.png"),
+    (["LEFT_CONTROL","F7"],"Abolish Poison","yb_poison.png"),
+    (["LEFT_CONTROL","F6"],"Remove Curse","yb_curse.png"),
+    (["LEFT_CONTROL","F3"],"Nature's Grasp","yb_natures_grasp.png")]))
 G.append(menu(14,"radial_menu","R5 + left pad: windows",[
     (["M"],"Map","yb_map.png"),
     (["LEFT_SHIFT","B"],"Bags","yb_bags.png"),
@@ -101,8 +106,8 @@ layer=[(11,"button_diamond active"),(14,"left_trackpad active"),(12,"right_track
 P=preset(0,"Default",base(1))+preset(1,"Preset_1000001",base(17))+preset(2,"Preset_1000002",layer)+preset(3,"Preset_1000003",layer)
 
 def aset(key,title,extra=""): return block(key,kv("title",title,3)+kv("legacy_set","1",3)+extra,2)
-head=(kv("version","3",1)+kv("revision","1",1)+kv("title","WoW Forever - Druid (Yagriver) v5.3",1)
- +kv("description","Native gamepad + back buttons = forms, R5 layer (emergencies, windows, utilities), L2 + left pad = party picker, Town set (hold Select).",1)
+head=(kv("version","3",1)+kv("revision","1",1)+kv("title","WoW Forever - Druid (Yagriver) v6",1)
+ +kv("description","Native gamepad + back buttons = forms (L5 Moonkin, R2 + L5 Bear), R5 layer (emergency radial, windows, utilities), L2 + left pad = party picker, Town set (hold Select).",1)
  +kv("creator","Yagriver",1)+kv("progenitor","",1)+kv("url","",1)+kv("export_type","personal_local",1)
  +kv("controller_type","controller_neptune",1)+kv("major_revision","0",1)+kv("minor_revision","0",1)+kv("Timestamp","1763337600",1))
 actions=block("actions",aset("Default","Combat")+aset("Preset_1000001","Town"),1)

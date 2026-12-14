@@ -2,8 +2,8 @@
 {
 	"version"		"3"
 	"revision"		"1"
-	"title"		"WoW Forever - Druid (Yagriver) v5.3"
-	"description"		"Native gamepad + back buttons = forms, R5 layer (emergencies, windows, utilities), L2 + left pad = party picker, Town set (hold Select)."
+	"title"		"WoW Forever - Druid (Yagriver) v6"
+	"description"		"Native gamepad + back buttons = forms (L5 Moonkin, R2 + L5 Bear), R5 layer (emergency radial, windows, utilities), L2 + left pad = party picker, Town set (hold Select)."
 	"creator"		"Yagriver"
 	"progenitor"		""
 	"url"		""
@@ -216,7 +216,7 @@
 					{
 						"bindings"
 						{
-							"binding"		"key_press F2, Bear Form, , "
+							"binding"		"key_press F2, Moonkin (R2: Bear), , "
 						}
 						"settings"
 						{
@@ -679,7 +679,7 @@
 	"group"
 	{
 		"id"		"12"
-		"mode"		"touch_menu"
+		"mode"		"radial_menu"
 		"name"		"R5 + right pad: emergencies"
 		"description"		""
 		"inputs"
@@ -706,13 +706,97 @@
 					{
 						"bindings"
 						{
+							"binding"		"key_press LEFT_CONTROL, Rebirth, yb_rebirth.png, "
+							"binding"		"key_press F5, Rebirth, yb_rebirth.png, "
+						}
+					}
+				}
+			}
+			"touch_menu_button_2"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
 							"binding"		"key_press LEFT_CONTROL, Barkskin, yb_barkskin.png, "
 							"binding"		"key_press F2, Barkskin, yb_barkskin.png, "
 						}
 					}
 				}
 			}
-			"touch_menu_button_2"
+			"touch_menu_button_3"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"key_press LEFT_CONTROL, Tranquility, yb_tranquility.png, "
+							"binding"		"key_press F4, Tranquility, yb_tranquility.png, "
+						}
+					}
+				}
+			}
+			"touch_menu_button_4"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"key_press LEFT_CONTROL, Frenzied Regen, yb_frenzied.png, "
+							"binding"		"key_press F11, Frenzied Regen, yb_frenzied.png, "
+						}
+					}
+				}
+			}
+			"touch_menu_button_5"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"key_press LEFT_CONTROL, Heal me, yb_heal_me.png, "
+							"binding"		"key_press F12, Heal me, yb_heal_me.png, "
+						}
+					}
+				}
+			}
+			"touch_menu_button_6"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"key_press LEFT_CONTROL, Abolish Poison, yb_poison.png, "
+							"binding"		"key_press F7, Abolish Poison, yb_poison.png, "
+						}
+					}
+				}
+			}
+			"touch_menu_button_7"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"key_press LEFT_CONTROL, Remove Curse, yb_curse.png, "
+							"binding"		"key_press F6, Remove Curse, yb_curse.png, "
+						}
+					}
+				}
+			}
+			"touch_menu_button_8"
 			{
 				"activators"
 				{
@@ -726,27 +810,12 @@
 					}
 				}
 			}
-			"touch_menu_button_3"
-			{
-				"activators"
-				{
-					"Full_Press"
-					{
-						"bindings"
-						{
-							"binding"		"key_press LEFT_CONTROL, Rejuv (me), yb_rejuv_me.png, "
-							"binding"		"key_press F4, Rejuv (me), yb_rejuv_me.png, "
-						}
-					}
-				}
-			}
 		}
 		"settings"
 		{
 			"touchmenu_button_fire_type"		"0"
 			"touch_menu_show_labels"		"1"
 			"touch_menu_haptic"		"1"
-			"touch_menu_button_count"		"4"
 		}
 	}
 	"group"
@@ -1080,7 +1149,7 @@
 					{
 						"bindings"
 						{
-							"binding"		"key_press F2, Bear Form, , "
+							"binding"		"key_press F2, Moonkin (R2: Bear), , "
 						}
 						"settings"
 						{

@@ -12,7 +12,8 @@ local ADDON, YB = ...
 --   cmd: comando de WoW
 YB.DECK_BINDS = {
   { "F1", "macro", "YB Travel", "L4: Viaje / Acuática" },
-  { "F2", "macro", "YB Bear", "L5: Oso" },
+  { "F2", "macro", "YB Lechu Oso", "L5: Lechúcico lunar (con R2: Oso)" },
+  { "ALT-F2", "macro", "YB Lechu Oso", "R2 + L5: Oso" },
   { "F3", "macro", "YB Cat", "R4: Gato" },
   { "SHIFT-F1", "hold", "dash", "L4 mantener: Carrera" },
   { "SHIFT-F2", "hold", "enrage", "L5 mantener: Enfurecer" },
@@ -20,12 +21,14 @@ YB.DECK_BINDS = {
   { "CTRL-F1", "spell", "innervate", "R5 + pad der.: Enervar" },
   { "CTRL-F2", "spell", "barkskin", "R5 + pad der.: Pielcorteza" },
   { "CTRL-F3", "spell", "grasp", "R5 + pad der.: Gracia de la naturaleza" },
-  { "CTRL-F4", "macro", "YB Rejuv Self", "R5 + pad der.: Rejuvenecimiento en ti" },
+  { "CTRL-F4", "spell", "tranquility", "R5 + pad der.: Tranquilidad" },
   { "CTRL-F5", "spell", "rebirth", "R5 + A: Renacer" },
   { "CTRL-F6", "spell", "removeCurse", "R5 + B: Deshacer maldición" },
   { "CTRL-F7", "spell", "poison", "R5 + X: Suprimir / Curar veneno" },
   { "CTRL-F8", "spell", "motw", "R5 + Y: Marca de lo salvaje" },
   { "CTRL-F10", "macro", "YB Hearth", "R5 + cruceta arriba: Piedra de hogar" },
+  { "CTRL-F11", "macro", "YB Frenzied", "R5 + pad der.: Regeneración frenética" },
+  { "CTRL-F12", "macro", "YB Heal Me", "R5 + pad der.: Toque de sanación en ti" },
   { "CTRL-SHIFT-F5", "macro", "YB Caster Set", "R5 + cruceta izq.: arma de lanzador" },
   { "CTRL-SHIFT-F6", "macro", "YB Feral Set", "R5 + cruceta der.: arma feral" },
   { "CTRL-SHIFT-F11", "click", "ControllerKeyboardPhrasesToggle", "R5 + pad izq.: frases (Easy Controller)" },
@@ -44,6 +47,16 @@ YB.DECK_MACROS = {
   { "YB Cat",  function() return "#showtooltip\n/cast " .. spellName("cat") end, true, true },
   { "YB Bear", function() return "#showtooltip\n/cast " .. spellName("bear") end, true, true },
   { "YB Hearth", function() return "#showtooltip\n/use item:6948" end, false, true },
+  -- L5: Lechúcico lunar; con R2 (que en la Deck hace de Alt): Oso. Sin Lechúcico, Oso siempre.
+  { "YB Lechu Oso", function()
+      local moon = select(3, YB:Spell("moonkin")) and spellName("moonkin")
+      if not moon then return "#showtooltip\n/cast " .. spellName("bear") end
+      return "#showtooltip\n/cast [mod:alt] " .. spellName("bear") .. "; " .. moon
+    end, false, true },
+  { "YB Frenzied", function()
+      return "#showtooltip " .. spellName("frenzied") .. "\n/cast [noform:1] " .. spellName("bear") .. "; " .. spellName("frenzied")
+    end, false, true },
+  { "YB Heal Me", function() return "#showtooltip\n/cast [@player] " .. spellName("healingTouch") end, false, true },
 }
 
 ---------------------------------------------------------------- botones ocultos (mantener)

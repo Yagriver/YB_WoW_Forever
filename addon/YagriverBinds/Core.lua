@@ -5,7 +5,7 @@
 --     no las copia a la otra máquina. Las macros YB sí se comparten, a propósito.
 --   * Nada se cambia en combate.
 local ADDON, YB = ...
-YB.VERSION = "7.1"
+YB.VERSION = "7.2"
 
 ---------------------------------------------------------------- compatibilidad de API
 function YB.SpellName(id)
@@ -370,6 +370,7 @@ function YB:Startup()
     local n = self:CleanSavedDeckKeys()
     if n > 0 then tell(("quitadas %d teclas guardadas de la 5.x: ahora YB las pone sin guardarlas, y el PC deja de recibirlas."):format(n)) end
   end
+  if YB.MacrosReady() then self:FixBearMacros() end
   local want = g.auto and self:DetectMode() or self:ModeKey()
   local styleOK = self:InterfaceStyle() == self:StyleFor(want)
   if not styleOK and g.styleChange and g.styleChange.mode == want and (time() - (g.styleChange.at or 0)) < 60 then
@@ -552,12 +553,18 @@ ev:SetScript("OnEvent", function(_, event)
     if YB.pendingOffer then local m = YB.pendingOffer; YB.pendingOffer = nil; YB:OfferMode(m) end
     if YB.pendingCP then YB.pendingCP = nil; YB:ConsolePortLogin() end
     if YB.pendingLayout then YB.pendingLayout = nil; YB:ApplyLayout(true) end
+    if YB.pendingBearFix then YB.pendingBearFix = nil; YB:FixBearMacros() end
     if YB.pendingAddons then YB.pendingAddons = nil; if YB.AL then YB.AL:Apply() end end
   elseif event == "PLAYER_REGEN_DISABLED" then
     if pending then YB.pendingOffer = pending; finishBanner(false) end
   elseif event == "SPELLS_CHANGED" then
-    -- la Deck: rangos y hechizos nuevos (Oso temible, Suprimir veneno...) en sus teclas
-    if YB:Device() ~= "deck" or not YB.started then return end
+    if not YB.started then return end
+    -- Oso nefasto recién aprendido: las macros que nombran la Forma de oso (todas las máquinas)
+    if C_Timer and C_Timer.After then
+      C_Timer.After(2, function() if YB.MacrosReady() then YB:FixBearMacros() end end)
+    end
+    -- la Deck: rangos y hechizos nuevos (Oso nefasto, Lechúcico, Suprimir veneno...) en sus teclas
+    if YB:Device() ~= "deck" then return end
     if spellTimer then spellTimer:Cancel() end
     local function again() if YB.InCombat() then YB.pendingKeys = true else YB:ApplyKeys() end end
     if C_Timer and C_Timer.NewTimer then spellTimer = C_Timer.NewTimer(2, again) else again() end

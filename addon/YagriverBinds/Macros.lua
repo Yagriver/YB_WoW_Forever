@@ -135,3 +135,43 @@ ev:SetScript("OnEvent", function(_, event)
     YB:RefreshMacros()
   end
 end)
+
+---------------------------------------------------------------- Oso nefasto (nivel 40)
+-- Al aprender la Forma de oso nefasto, la Forma de oso desaparece del libro de hechizos y las macros
+-- que la nombran dejan de funcionar (Bear, Carga, Heal, Stun...). YB cambia el nombre en tus macros,
+-- solo ese texto, y te dice cuáles. Se hace una vez y ya no queda nada que cambiar.
+function YB:FixBearMacros()
+  if YB.InCombat() then YB.pendingBearFix = true return 0 end
+  if not (GetMacroInfo and EditMacro and YB.IsKnown and YB.IsKnown(9634)) then return 0 end
+  local bear, dire = YB.SpellName(5487), YB.SpellName(9634)
+  if not (bear and dire) or bear == dire or dire:sub(1, #bear) ~= bear then return 0 end
+  local suffix = dire:sub(#bear + 1)           -- " nefasto"
+  local fixed = {}
+  local function swap(body)
+    local out, i, changed = {}, 1, false
+    while true do
+      local a, b = body:find(bear, i, true)
+      if not a then table.insert(out, body:sub(i)); break end
+      table.insert(out, body:sub(i, b))
+      if body:sub(b + 1, b + #suffix) ~= suffix then table.insert(out, suffix); changed = true end
+      i = b + 1
+    end
+    return table.concat(out), changed
+  end
+  local function each(first, last)
+    for i = first, last do
+      local name, _, body = GetMacroInfo(i)
+      if name and body then
+        local nb, changed = swap(body)
+        if changed and #nb <= 255 and pcall(EditMacro, i, nil, nil, nb) then table.insert(fixed, name) end
+      end
+    end
+  end
+  local acc, chr = GetNumMacros()
+  each(1, acc or 0)
+  each(121, 120 + (chr or 0))
+  if #fixed > 0 then
+    YB.Tell(("macros pasadas a %s: %s."):format(dire, table.concat(fixed, ", ")))
+  end
+  return #fixed
+end

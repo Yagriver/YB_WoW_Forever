@@ -21,7 +21,7 @@ local LABELS = {
   R1 = { "R1", "Apuntar a enemigo" }, R2 = { "R2", "Modificador" }, ST = { "Menú (Start)", "Menú del juego" },
   AB = { "A B X Y", "Habilidades" }, RST = { "Stick derecho", "Cámara", "Clic = ping" },
   RP = { "Pad derecho", "Ratón", "Clic = clic izquierdo" },
-  L4 = { "L4", "Viaje / Acuática", "Mantener = Carrera" }, L5 = { "L5", "Oso", "Mantener = Enfurecer" },
+  L4 = { "L4", "Viaje / Acuática", "Mantener = Carrera" }, L5 = { "L5", "Lechúcico (R2 + L5: Oso)", "Mantener = Enfurecer" },
   R4 = { "R4", "Gato", "Mantener = Acecho" }, R5 = { "R5", "Mantener = capa R5" },
 }
 -- Con Easy Controller preparado, R3 es el modo sanador
@@ -32,7 +32,7 @@ local VIEWS = {
   { id = "r5", button = "Mantener R5", caption = "Mientras mantienes R5", change = {
     AB = { "A B X Y", "A = Renacer", "B = Deshacer maldición", "X = Suprimir veneno", "Y = Marca de lo salvaje" },
     DP = { "Cruceta", "Arriba = Piedra de hogar", "Abajo = escribir en el chat", "Izq. = arma de lanzador", "Der. = arma feral" },
-    LP = { "Pad izquierdo", "Menú de ventanas", "(ver pantalla)" }, RP = { "Pad derecho", "Menú de emergencias", "(ver pantalla)" },
+    LP = { "Pad izquierdo", "Menú de ventanas", "(ver pantalla)" }, RP = { "Pad derecho", "Rueda de emergencias", "(ver pantalla)" },
     R5 = { "R5", "Mantenido" } } },
   { id = "ec", button = "L2 + R2", caption = "Easy Controller: mantén L2 + R2 y pulsa", change = {
     AB = { "A B X Y", "A = Emergencias", "B = Habilidades", "X = Formas", "Y = Utilidad" },
@@ -40,7 +40,7 @@ local VIEWS = {
     DP = { "Cruceta", "Arriba = utilizables", "Abajo = consumibles", "Izq. = frases típicas" },
     L2 = { "L2", "Mantenido" }, R2 = { "R2", "Mantenido" } } },
   { id = "town", button = "Juego Ciudad", caption = "Juego Ciudad: solo lo que cambia", change = {
-    L4 = { "L4", "Viaje / Acuática", "Mantener = Ctrl" }, L5 = { "L5", "Oso", "Mantener = Mayús" },
+    L4 = { "L4", "Viaje / Acuática", "Mantener = Ctrl" }, L5 = { "L5", "Lechúcico (R2 + L5: Oso)", "Mantener = Mayús" },
     SE = { "Vista (Select)", "Menú de foco", "Mantener = vuelve a Combate" } } },
 }
 local LEFT_COL  = { "L2", "L1", "SE", "DP", "LST", "LP" }
@@ -51,7 +51,8 @@ local SCREEN = {   -- lo que sale en la pantalla de la Deck en cada vista
                       "L2 + R2 + botón: ruedas de Easy Controller." } },
   r5 = { icons = { { "Menú del pad izquierdo", { "yb_map", "yb_bags", "yb_char", "yb_spells", "yb_talents", "yb_social",
                      "yb_prof", "yb_mount", "yb_panel", "yb_ybmenu" }, 4, 38 },
-                   { "Menú del pad derecho", { "yb_innervate", "yb_barkskin", "yb_natures_grasp", "yb_rejuv_me" }, 2, 38 } },
+                   { "Rueda del pad derecho", { "yb_innervate", "yb_rebirth", "yb_barkskin", "yb_tranquility", "yb_frenzied",
+                     "yb_heal_me", "yb_poison", "yb_curse", "yb_natures_grasp" }, 5, 38 } },
          text = { "\"Chat + Prof.\" abre ahora las frases de Easy Controller." } },
   ec = { title = "Ruedas de Easy Controller", text = { "Mantén L2 + R2 y pulsa A, X, Y o B.",
          "Apunta con el stick y suelta.", "Cruceta: arriba utilizables, abajo consumibles,", "izquierda frases típicas.",
