@@ -57,7 +57,9 @@ G.append(group(6,"dpad","D-pad (native)",[inp(f"dpad_{d}",[act(xi(x))]) for d,x 
 # L2 stays the native analog trigger; pulling it (soft or full) also turns the left pad into the party picker
 MS=["mode_shift left_trackpad 10, Party picker, , "]
 G.append(group(7,"trigger","L2 (native) + party picker on left pad",[inp("click",[act(MS)]),inp("edge",[act(MS)])],{"output_trigger":"1"}))
-G.append(group(8,"trigger","R2 (native) + R2 layer",[inp("edge",[act(["controller_action hold_layer 5 0 0, R2 layer, , "])])],{"output_trigger":"2"}))
+# R2 holds the R2 layer like L2 holds its mode shift (that one works): full pull and soft pull both
+R2L=["controller_action hold_layer 5 0 0, R2 layer, , "]
+G.append(group(8,"trigger","R2 (native) + R2 layer",[inp("click",[act(R2L)]),inp("edge",[act(R2L)])],{"output_trigger":"2"}))
 G.append(menu(10,"radial_menu","L2 + left pad: party picker",[
     (["LEFT_CONTROL","LEFT_SHIFT","1"],"Me","yb_me.png"),
     (["LEFT_CONTROL","LEFT_SHIFT","2"],"Party 1","yb_p1.png"),
@@ -110,7 +112,7 @@ P=(preset(0,"Default",base(1))+preset(1,"Preset_1000001",town)+preset(2,"Preset_
    +preset(4,"Preset_1000004",[(18,"switch active")]))
 
 def aset(key,title,extra=""): return block(key,kv("title",title,3)+kv("legacy_set","1",3)+extra,2)
-head=(kv("version","3",1)+kv("revision","1",1)+kv("title","WoW Forever - Druid (Yagriver) v6.1",1)
+head=(kv("version","3",1)+kv("revision","1",1)+kv("title","WoW Forever - Druid (Yagriver) v6.2",1)
  +kv("description","Native gamepad + back buttons = forms (L5 Moonkin, R2 + L5 Bear), R5 layer (emergency radial, windows, utilities), L2 + left pad = party picker, Town set (hold Select).",1)
  +kv("creator","Yagriver",1)+kv("progenitor","",1)+kv("url","",1)+kv("export_type","personal_local",1)
  +kv("controller_type","controller_neptune",1)+kv("major_revision","0",1)+kv("minor_revision","0",1)+kv("Timestamp","1763337600",1))

@@ -1,22 +1,22 @@
-Yagriver Binds 7.2.1 (Steam Deck)
+Yagriver Binds 7.2.2 (Steam Deck)
 =================================
 
 Lo que trae este paquete
-  * Plantilla de Steam v6.1:
+  * Plantilla de Steam v6.2:
       - R2 + L5 = Oso nefasto (ahora lo hace Steam: con R2 apretado, L5 manda Alt+F2).
       - Stick derecho arreglado: cámara, no ratón, y R3 funcionando.
       - Igual que la v6: L5 = Lechúcico, rueda de emergencias en R5 + pad derecho.
-  * Yagriver Binds 7.2.1 (lo mismo que la 7.2).
+  * Yagriver Binds 7.2.2: R2 + L5 va directo a la macro del Oso.
   * NO trae configuración de Controller Forever: la tuya se queda como está.
 
 Pasos (en orden, sin saltarte ninguno)
   1. Cierra WoW del todo.
   2. Modo escritorio. Descomprime el zip, abre Konsole en esa carpeta y escribe:  bash install.sh
-     Tienen que salir 6 "OK" y al final "Hecho: YagriverBinds 7.2.1".
+     Tienen que salir 6 "OK" y al final "Hecho: YagriverBinds 7.2.2".
   3. REINICIA STEAM y vuelve al modo juego.
   4. Pon la plantilla nueva en WoW:
      Biblioteca > WoW > icono del mando > pulsa en la configuración actual > Plantillas >
-     "WoW Forever - Druid (Yagriver) v6.1" > Aplicar configuración.
+     "WoW Forever - Druid (Yagriver) v6.2" > Aplicar configuración.
      No toques el stick derecho después: ya viene bien.
   5. Abre WoW y entra con Yagri.
 

@@ -40,7 +40,7 @@ O = g.OVERRIDES
 M = lambda n: ev('MACROS["%s"] and MACROS["%s"].body' % (n, n))
 
 # 1. L5 before Moonkin is learned: Dire Bear always
-check(str(O["F2"]) == "MACRO YB Lechu Oso" and str(O["ALT-F2"]) == "MACRO YB Lechu Oso", "L5 and R2 + L5 both on the YB Lechu Oso macro")
+check(str(O["F2"]) == "MACRO YB Lechu Oso" and str(O["ALT-F2"]) == "MACRO YB Bear" and ev('MACROS["YB Bear"].body') == "#showtooltip\n/cast Forma de oso nefasto", "L5 on YB Lechu Oso, R2 + L5 straight on YB Bear (Dire Bear)")
 check(M("YB Lechu Oso") == "#showtooltip\n/cast Forma de oso nefasto", "without Moonkin: Dire Bear (got %r)" % M("YB Lechu Oso"))
 # 2. Moonkin learned: L5 Moonkin, with Alt (R2) Dire Bear
 ex('KNOWN[24858] = true; FIRE("SPELLS_CHANGED"); ADVANCE(3)')

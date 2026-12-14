@@ -2,7 +2,7 @@
 {
 	"version"		"3"
 	"revision"		"1"
-	"title"		"WoW Forever - Druid (Yagriver) v6.1"
+	"title"		"WoW Forever - Druid (Yagriver) v6.2"
 	"description"		"Native gamepad + back buttons = forms (L5 Moonkin, R2 + L5 Bear), R5 layer (emergency radial, windows, utilities), L2 + left pad = party picker, Town set (hold Select)."
 	"creator"		"Yagriver"
 	"progenitor"		""
@@ -516,6 +516,19 @@
 		"description"		""
 		"inputs"
 		{
+			"click"
+			{
+				"activators"
+				{
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"controller_action hold_layer 5 0 0, R2 layer, , "
+						}
+					}
+				}
+			}
 			"edge"
 			{
 				"activators"

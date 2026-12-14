@@ -1,5 +1,11 @@
 # Yagriver Binds (un addon para PC y Steam Deck)
 
+## 7.2.2 — 2026-12-14
+- R2 + L5 seguía poniendo Lechúcico: la capa R2 de la plantilla no se activaba. Plantilla v6.2: R2 activa la
+  capa igual que L2 activa la del grupo (que sí funciona), al apretar a medias y a fondo.
+- Y por si el juego ya pone Alt solo con R2: Alt+F2 va directo a la macro del Oso (YB Bear), sin depender
+  de que la macro de L5 vea el Alt.
+
 ## 7.2.1 — 2026-12-14
 - Steam Deck, plantilla v6.1: R2 + L5 no ponía el Oso (el Alt que hace R2 dentro del juego no llega a las
   teclas de la plantilla). Ahora R2 a medio apretar activa en Steam una capa "R2" donde L5 manda Alt+F2 de

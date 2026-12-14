@@ -13,7 +13,7 @@ local ADDON, YB = ...
 YB.DECK_BINDS = {
   { "F1", "macro", "YB Travel", "L4: Viaje / Acuática" },
   { "F2", "macro", "YB Lechu Oso", "L5: Lechúcico lunar (con R2: Oso)" },
-  { "ALT-F2", "macro", "YB Lechu Oso", "R2 + L5: Oso" },
+  { "ALT-F2", "macro", "YB Bear", "R2 + L5: Oso" },
   { "F3", "macro", "YB Cat", "R4: Gato" },
   { "SHIFT-F1", "hold", "dash", "L4 mantener: Carrera" },
   { "SHIFT-F2", "hold", "enrage", "L5 mantener: Enfurecer" },
