@@ -1,5 +1,12 @@
 # Yagriver Binds (un addon para PC y Steam Deck)
 
+## 7.2.1 — 2026-12-14
+- Steam Deck, plantilla v6.1: R2 + L5 no ponía el Oso (el Alt que hace R2 dentro del juego no llega a las
+  teclas de la plantilla). Ahora R2 a medio apretar activa en Steam una capa "R2" donde L5 manda Alt+F2 de
+  verdad. R2 sigue llegando al juego igual (capa R2 de Controller Forever).
+- Stick derecho: la plantilla le decía a Steam que saliera por otra salida y movía el ratón. Ahora va
+  igual que en la plantilla de mando de Steam: stick derecho de verdad, con R3.
+
 ## 7.2 — 2026-12-14
 Nivel 40 y equilibrio.
 - Steam Deck, L5: Forma de lechúcico lunar; con R2 + L5, Forma de oso nefasto (en la Deck R2 hace de Alt).

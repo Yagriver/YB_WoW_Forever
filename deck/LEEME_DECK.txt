@@ -1,41 +1,32 @@
-Yagriver Binds 7.2 (Steam Deck)
-===============================
+Yagriver Binds 7.2.1 (Steam Deck)
+=================================
 
 Lo que trae este paquete
-  * Yagriver Binds 7.2:
-      - L5 = Lechúcico lunar. R2 + L5 = Oso nefasto. Mantener L5 = Enfurecer (como siempre).
-      - R5 + pad derecho = rueda de emergencias: Estimular, Renacer, Piel de corteza, Tranquilidad,
-        Regeneración frenética, Toque de sanación en ti, Suprimir veneno, quitar maldición y Nature's Grasp.
-      - Tus macros con "Forma de oso" pasan a "Forma de oso nefasto" (YB te dice en el chat cuáles).
-  * Plantilla de Steam v6 (la rueda de emergencias y L5) y 6 iconos nuevos.
-  * Tu configuración de Controller Forever (la de la Deck del 14-12, 01:25) arreglada para el oso nefasto:
-    tus botones de oso copiados al oso nefasto, L1 + B = Oso nefasto, y sus macros corregidas.
-    El instalador guarda una copia de la que tengas (ControllerForever.lua.antes_YB_...).
-  * Controller Forever (el addon) no se toca: se queda tu 3.9.70.
-
-IMPORTANTE: no juegues en la Deck antes de instalar. Si cambias algo de Controller Forever antes, la
-configuración de este paquete lo pisaría.
+  * Plantilla de Steam v6.1:
+      - R2 + L5 = Oso nefasto (ahora lo hace Steam: con R2 apretado, L5 manda Alt+F2).
+      - Stick derecho arreglado: cámara, no ratón, y R3 funcionando.
+      - Igual que la v6: L5 = Lechúcico, rueda de emergencias en R5 + pad derecho.
+  * Yagriver Binds 7.2.1 (lo mismo que la 7.2).
+  * NO trae configuración de Controller Forever: la tuya se queda como está.
 
 Pasos (en orden, sin saltarte ninguno)
   1. Cierra WoW del todo.
   2. Modo escritorio. Descomprime el zip, abre Konsole en esa carpeta y escribe:  bash install.sh
-     Tienen que salir 6 "OK" y al final "Hecho: YagriverBinds 7.2". Si sale FALLO, para y mándame una foto.
+     Tienen que salir 6 "OK" y al final "Hecho: YagriverBinds 7.2.1".
   3. REINICIA STEAM y vuelve al modo juego.
-  4. Pon la plantilla nueva en WoW (solo esta vez):
+  4. Pon la plantilla nueva en WoW:
      Biblioteca > WoW > icono del mando > pulsa en la configuración actual > Plantillas >
-     "WoW Forever - Druid (Yagriver) v6" > Aplicar configuración.
+     "WoW Forever - Druid (Yagriver) v6.1" > Aplicar configuración.
+     No toques el stick derecho después: ya viene bien.
   5. Abre WoW y entra con Yagri.
 
 Prueba rápida
-  [ ] En el chat: "macros pasadas a Forma de oso nefasto: ..." (la primera vez).
-  [ ] L5 = Lechúcico. R2 mantenido + L5 = Oso nefasto. Mantener L5 = Enfurecer.
-  [ ] En oso nefasto: R2 + A / X / Y / B y la cruceta = tus ataques de oso (los mismos que en oso normal).
+  [ ] Stick derecho = cámara. R3 = lo que tengas en Controller Forever (ping).
+  [ ] L5 = Lechúcico. R2 (aunque sea un poco) + L5 = Oso nefasto. Mantener L5 = Enfurecer.
+  [ ] En oso nefasto: R2 + A / X / Y / B y la cruceta = tus ataques de oso.
   [ ] L1 + B = Oso nefasto.
-  [ ] R5 + pad derecho: sale la rueda con 9 iconos; prueba Toque de sanación en ti y Tranquilidad.
-  [ ] Tus macros Stun / Carga / Heal funcionan en forma normal y en oso.
-  Si R2 + L5 te pone Lechúcico en vez de Oso, dímelo: entonces lo hago desde la plantilla de Steam.
+  [ ] R5 + pad derecho: rueda con 9 iconos.
 
 Si algo va mal
   /yag > Mando > "Volver a Easy Controller" (o escribe /yag ec). Para volver: "Usar Controller Forever"
-  (o /yag cf). Tu configuración anterior de Controller Forever está en
-  WTF/Account/<cuenta>/SavedVariables/ControllerForever.lua.antes_YB_<fecha>.
+  (o /yag cf).

@@ -19,7 +19,7 @@ def xi(b,label=""): return [f"xinput_button {b}, {label}, , "]
 INT={"interruptable":"1"}
 def LP(ms): return {"long_press_time":str(ms)}
 
-def switches(gid, name, town):
+def switches(gid, name, town, r2=False):
     layer = 4 if town else 3
     other = 1 if town else 2
     return group(gid,"switches",name,[
@@ -30,7 +30,7 @@ def switches(gid, name, town):
       inp("right_bumper",[act(xi("SHOULDER_RIGHT"))]),
       inp("button_back_left",[act(keys(["F1"],"Travel / Aquatic"),settings=INT),
           act(keys(["LEFT_CONTROL"],"Ctrl (hold)") if town else keys(["LEFT_SHIFT","F1"],"Dash"),"Long_Press",LP(250))]),
-      inp("button_back_left_upper",[act(keys(["F2"],"Moonkin (R2: Bear)"),settings=INT),
+      inp("button_back_left_upper",[act(keys(["LEFT_ALT","F2"],"Dire Bear") if r2 else keys(["F2"],"Moonkin (R2: Bear)"),settings=INT),
           act(keys(["LEFT_SHIFT"],"Shift (hold)") if town else keys(["LEFT_SHIFT","F2"],"Enrage"),"Long_Press",LP(250))]),
       inp("button_back_right",[act(keys(["F3"],"Cat Form"),settings=INT),
           act(keys(["LEFT_SHIFT","F3"],"Prowl"),"Long_Press",LP(250))]),
@@ -51,13 +51,13 @@ G.append(group(2,"scrollwheel","Left pad: scroll, click = right mouse",[
     inp("click",[act(["mouse_button RIGHT, Right click, , "])])]))
 G.append(group(3,"absolute_mouse","Right pad: mouse, click = left mouse",[inp("click",[act(["mouse_button LEFT, Left click, , "])])]))
 G.append(group(4,"joystick_move","Left stick (native)",[inp("click",[act(xi("JOYSTICK_LEFT"))])]))
-G.append(group(5,"joystick_move","Right stick (native camera)",[inp("click",[act(xi("JOYSTICK_RIGHT"))])],{"output_joystick":"2"}))
+G.append(group(5,"joystick_move","Right stick (native camera)",[inp("click",[act(xi("JOYSTICK_RIGHT"))])]))
 G.append(group(6,"dpad","D-pad (native)",[inp(f"dpad_{d}",[act(xi(x))]) for d,x in
     [("north","DPAD_UP"),("south","DPAD_DOWN"),("east","DPAD_RIGHT"),("west","DPAD_LEFT")]]))
 # L2 stays the native analog trigger; pulling it (soft or full) also turns the left pad into the party picker
 MS=["mode_shift left_trackpad 10, Party picker, , "]
 G.append(group(7,"trigger","L2 (native) + party picker on left pad",[inp("click",[act(MS)]),inp("edge",[act(MS)])],{"output_trigger":"1"}))
-G.append(group(8,"trigger","R2 (native)",[],{"output_trigger":"2"}))
+G.append(group(8,"trigger","R2 (native) + R2 layer",[inp("edge",[act(["controller_action hold_layer 5 0 0, R2 layer, , "])])],{"output_trigger":"2"}))
 G.append(menu(10,"radial_menu","L2 + left pad: party picker",[
     (["LEFT_CONTROL","LEFT_SHIFT","1"],"Me","yb_me.png"),
     (["LEFT_CONTROL","LEFT_SHIFT","2"],"Party 1","yb_p1.png"),
@@ -97,21 +97,26 @@ G.append(group(15,"dpad","R5 + D-pad",[
     inp("dpad_east",[act(keys(["LEFT_CONTROL","LEFT_SHIFT","F6"],"Feral weapons"))]),
     inp("dpad_west",[act(keys(["LEFT_CONTROL","LEFT_SHIFT","F5"],"Caster weapons"))])]))
 G.append(switches(17,"Buttons - Town set",True))
+G.append(switches(18,"Buttons - R2 layer (L5 = Dire Bear)",False,r2=True))
+G.append(group(19,"trigger","R2 (native, Town)",[],{"output_trigger":"2"}))
 
 def preset(pid,name,binds): return block("preset",kv("id",pid,2)+kv("name",name,2)+block("group_source_bindings","".join(kv(g,s,3) for g,s in binds),2),1)
 base=lambda sw:[(0,"button_diamond active"),(sw,"switch active"),(2,"left_trackpad active"),(3,"right_trackpad active"),
     (4,"joystick active"),(5,"right_joystick active"),(6,"dpad active"),(7,"left_trigger active"),(8,"right_trigger active"),
     (10,"left_trackpad active modeshift")]
 layer=[(11,"button_diamond active"),(14,"left_trackpad active"),(12,"right_trackpad active"),(15,"dpad active")]
-P=preset(0,"Default",base(1))+preset(1,"Preset_1000001",base(17))+preset(2,"Preset_1000002",layer)+preset(3,"Preset_1000003",layer)
+town=[(g,("right_trigger active" if g == 19 else s)) for g,s in base(17) if g != 8]+[(19,"right_trigger active")]
+P=(preset(0,"Default",base(1))+preset(1,"Preset_1000001",town)+preset(2,"Preset_1000002",layer)+preset(3,"Preset_1000003",layer)
+   +preset(4,"Preset_1000004",[(18,"switch active")]))
 
 def aset(key,title,extra=""): return block(key,kv("title",title,3)+kv("legacy_set","1",3)+extra,2)
-head=(kv("version","3",1)+kv("revision","1",1)+kv("title","WoW Forever - Druid (Yagriver) v6",1)
+head=(kv("version","3",1)+kv("revision","1",1)+kv("title","WoW Forever - Druid (Yagriver) v6.1",1)
  +kv("description","Native gamepad + back buttons = forms (L5 Moonkin, R2 + L5 Bear), R5 layer (emergency radial, windows, utilities), L2 + left pad = party picker, Town set (hold Select).",1)
  +kv("creator","Yagriver",1)+kv("progenitor","",1)+kv("url","",1)+kv("export_type","personal_local",1)
  +kv("controller_type","controller_neptune",1)+kv("major_revision","0",1)+kv("minor_revision","0",1)+kv("Timestamp","1763337600",1))
 actions=block("actions",aset("Default","Combat")+aset("Preset_1000001","Town"),1)
 lay=lambda p:kv("set_layer","1",3)+kv("parent_set_name",p,3)
-layers=block("action_layers",aset("Preset_1000002","R5 layer",lay("Default"))+aset("Preset_1000003","R5 layer (Town)",lay("Preset_1000001")),1)
+layers=block("action_layers",aset("Preset_1000002","R5 layer",lay("Default"))+aset("Preset_1000003","R5 layer (Town)",lay("Preset_1000001"))
+  +aset("Preset_1000004","R2 layer",lay("Default")),1)
 tail=block("settings",kv("left_trackpad_mode","0",2)+kv("right_trackpad_mode","0",2),1)
 open(sys.argv[1],"w").write(block("controller_mappings",head+actions+layers+"".join(G)+P+tail,0))
