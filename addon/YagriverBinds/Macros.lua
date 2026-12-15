@@ -25,6 +25,7 @@ local function formExtra(form, extra)
   end
   return "#showtooltip " .. name(extra) .. "\n/cast " .. name(form)
 end
+YB.FormExtra = formExtra   -- (8.0: también para la pulsación larga de los botones traseros)
 -- El comando de ping va traducido: en el cliente en español es /aviso, no /ping
 function YB.PingCommand()
   for i = 1, 4 do

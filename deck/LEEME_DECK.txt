@@ -1,32 +1,48 @@
-Yagriver Binds 7.2.2 (Steam Deck)
-=================================
+Yagriver Binds 8.0 (Steam Deck)
+===============================
 
 Lo que trae este paquete
-  * Plantilla de Steam v6.2:
-      - R2 + L5 = Oso nefasto (ahora lo hace Steam: con R2 apretado, L5 manda Alt+F2).
-      - Stick derecho arreglado: cámara, no ratón, y R3 funcionando.
-      - Igual que la v6: L5 = Lechúcico, rueda de emergencias en R5 + pad derecho.
-  * Yagriver Binds 7.2.2: R2 + L5 va directo a la macro del Oso.
-  * NO trae configuración de Controller Forever: la tuya se queda como está.
+  * Plantilla de Steam v7: cada botón trasero manda una tecla y Controller Forever hace el resto
+    (sus capas con L2, R2, L1 y R1, y su pulsación larga). Ya no hay capa R5 ni capa R2 de Steam.
+      L4 (arriba izq.) = F9 · R4 (arriba der.) = F10 · L5 (abajo izq.) = F11 · R5 (abajo der.) = F8
+      R2 + tocar el pad derecho = rueda de emergencias (como L2 + pad izquierdo = elegir del grupo).
+  * Yagriver Binds 8.0: prepara los botones traseros en tu Controller Forever (una vez, con copia
+    para deshacer) y pone Pielcorteza en la cruceta izquierda del lanzador.
+  * La plantilla v6.2 de antes se queda en Plantillas, de reserva.
+  * NO trae Controller Forever ni su configuración: los tuyos se quedan como están.
 
 Pasos (en orden, sin saltarte ninguno)
   1. Cierra WoW del todo.
   2. Modo escritorio. Descomprime el zip, abre Konsole en esa carpeta y escribe:  bash install.sh
-     Tienen que salir 6 "OK" y al final "Hecho: YagriverBinds 7.2.2".
+     Tienen que salir 6 "OK" y al final "Hecho: YagriverBinds 8.0".
   3. REINICIA STEAM y vuelve al modo juego.
   4. Pon la plantilla nueva en WoW:
      Biblioteca > WoW > icono del mando > pulsa en la configuración actual > Plantillas >
-     "WoW Forever - Druid (Yagriver) v6.2" > Aplicar configuración.
+     "WoW Forever - Druid (Yagriver) v7" > Aplicar configuración.
      No toques el stick derecho después: ya viene bien.
-  5. Abre WoW y entra con Yagri.
+  5. Abre WoW y entra con Yagri, fuera de combate. A los pocos segundos sale una ventana:
+     "¿Preparo los botones traseros de la Deck en Controller Forever?"  ->  "Preparar y recargar".
+     (Si no sale o le diste a "Ahora no": /yag > Mando > "Preparar botones traseros".)
 
 Prueba rápida
-  [ ] Stick derecho = cámara. R3 = lo que tengas en Controller Forever (ping).
-  [ ] L5 = Lechúcico. R2 (aunque sea un poco) + L5 = Oso nefasto. Mantener L5 = Enfurecer.
-  [ ] En oso nefasto: R2 + A / X / Y / B y la cruceta = tus ataques de oso.
-  [ ] L1 + B = Oso nefasto.
-  [ ] R5 + pad derecho: rueda con 9 iconos.
+  [ ] L4 = Lechúcico. L5 = Viaje / Acuática. R4 = Oso nefasto. R5 = Gato.
+  [ ] Mantener L5 = Diligencia, mantener R4 = Enfurecer, mantener R5 = Acechar
+      (desde forma humana también: primero te pasa a la forma).
+  [ ] L2 + L5 = Regeneración frenética. L2 + L4 = Enervar.
+  [ ] R2 + L4 = Huracán. En oso: R2 + L4 = Carga feral. En gato: R2 + R4 = Triturar.
+  [ ] Mantener L1 + L4 = Renacer. Mantener R1 + R4 = comer (si llevas comida).
+  [ ] R2 + tocar el pad derecho: rueda con 9 iconos.
+  [ ] En forma humana, cruceta izquierda = Pielcorteza.
+  [ ] Stick derecho = cámara.
+  [ ] /yag > Comprobar: línea verde "Botones traseros en Controller Forever ... 37 de 37".
+  Todo lo que hace cada botón trasero: /yag > Mapa Deck (botones L2, R2, L2 + R2, L1, R1).
+
+Si los botones traseros salen dibujados en pantalla y te molestan
+  Menú de Controller Forever > Back Paddles > "On (hidden)": siguen funcionando, sin dibujo.
 
 Si algo va mal
-  /yag > Mando > "Volver a Easy Controller" (o escribe /yag ec). Para volver: "Usar Controller Forever"
-  (o /yag cf).
+  * Los traseros no hacen nada: mira /yag > Comprobar y mándame una foto de esa pestaña.
+  * Volver a como estaba ayer: /yag > Mando > "Deshacer" (recarga) y aplica la plantilla
+    "WoW Forever - Druid (Yagriver) v6.2".
+  * Easy Controller de reserva: /yag > Mando > "Volver a Easy Controller" (o /yag ec). Con la v7, los
+    traseros siguen cambiando de forma. Para volver: "Usar Controller Forever" (o /yag cf).

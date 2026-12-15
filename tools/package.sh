@@ -8,7 +8,7 @@ T=$(mktemp -d)
 mkdir -p "$T/pc" "$T/deck"
 cp -r "$ROOT/addon/YagriverBinds" "$ROOT/addon/!YBTaint" "$ROOT/addon/install_pc.bat" "$ROOT/addon/LEEME.txt" "$T/pc/"
 cp -r "$ROOT/addon/YagriverBinds" "$ROOT/deck/install.sh" "$ROOT/deck/LEEME_DECK.txt" "$ROOT/deck/icons" \
-      "$ROOT/deck/wow_forever_druid_neptune_v6.vdf" "$T/deck/"
+      "$ROOT/deck/wow_forever_druid_neptune_v6.vdf" "$ROOT/deck/wow_forever_druid_neptune_v7.vdf" "$T/deck/"
 [ -n "$CFDIR" ] && cp -r "$CFDIR"/ControllerForever* "$T/deck/"
 [ -n "$CFSV" ] && cp "$CFSV" "$T/deck/ControllerForever.lua"
 [ -n "$EC" ] && cp -r "$EC" "$T/deck/EasyController" && rm -rf "$T/deck/EasyController"/.git "$T/deck/EasyController"/.github

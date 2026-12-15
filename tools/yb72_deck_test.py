@@ -47,7 +47,7 @@ ex('KNOWN[24858] = true; FIRE("SPELLS_CHANGED"); ADVANCE(3)')
 check(M("YB Lechu Oso") == "#showtooltip\n/cast [mod:alt] Forma de oso nefasto; Forma de lechúcico lunar", "with Moonkin: [mod:alt] bear; moonkin (got %r)" % M("YB Lechu Oso"))
 # 3. emergency radial keys
 check(str(O["CTRL-F4"]) == "SPELL Tranquilidad", "R5 radial: Tranquility on Ctrl+F4 (was Rejuv on me)")
-check(str(O["CTRL-F11"]) == "MACRO YB Frenzied" and M("YB Frenzied") == "#showtooltip Regeneración frenética\n/cast [noform:1] Forma de oso nefasto; Regeneración frenética", "R5 radial: Frenzied Regeneration (bear first)")
+check(str(O["CTRL-SHIFT-F1"]) == "MACRO YB Frenzied" and O["CTRL-F11"] is None and M("YB Frenzied") == "#showtooltip Regeneración frenética\n/cast [noform:1] Forma de oso nefasto; Regeneración frenética", "R5 radial: Frenzied Regeneration (bear first)")
 check(str(O["CTRL-F12"]) == "MACRO YB Heal Me" and M("YB Heal Me") == "#showtooltip\n/cast [@player] Toque de sanación", "R5 radial: Healing Touch on me, no /cancelform")
 check(str(O["CTRL-F1"]) == "SPELL Enervar" and str(O["CTRL-F5"]) == "SPELL Renacer", "Innervate and Rebirth stay plain spells (no mouseover)")
 check(not ev('MACROS["YB Lechu Oso"].perChar') and not ev('MACROS["YB Heal Me"].perChar'), "new macros are account macros (character slots are nearly full)")

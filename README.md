@@ -5,8 +5,8 @@ Two editions, one per machine. They never share settings.
 
 | Folder | What | Status |
 | --- | --- | --- |
-| `addon/` | **YagriverBinds 7**: one addon, device PC (PC / Moonlight) or Steam Deck (Deck / Dock); switches between Controller Forever and Easy Controller, Edit Mode layout and UI scale per screen | 7.2 |
-| `deck/` | Steam Deck package: install.sh, Steam Input layout v6, icons; installs YB, and Controller Forever and your settings when the package brings them | 7.2 |
+| `addon/` | **YagriverBinds 8**: one addon, device PC (PC / Moonlight) or Steam Deck (Deck / Dock); switches between Controller Forever and Easy Controller, Edit Mode layout and UI scale per screen; on the Deck, sets up the back buttons in Controller Forever | 8.0 |
+| `deck/` | Steam Deck package: install.sh, Steam Input layout v7 (back buttons = keys for Controller Forever; v6.2 kept as a fallback), icons; installs YB, and Controller Forever and your settings when the package brings them | 8.0 |
 | `pc/` | PC edition 1.1 and YB Probe (superseded by 6.0) | history |
 
 ## Layout

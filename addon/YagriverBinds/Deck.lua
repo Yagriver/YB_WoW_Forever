@@ -1,4 +1,4 @@
--- Yagriver Binds 6 - Steam Deck: las teclas que manda la plantilla de Steam (v5).
+-- Yagriver Binds 8 - Steam Deck: las teclas que manda la plantilla de Steam (v7; también las de la v6.2).
 -- Son "override bindings": existen solo mientras YB funciona en la Deck. WoW no las guarda y el
 -- servidor de Blizzard no las copia al PC.
 -- La 5.x las guardaba con SetBinding. En la Deck, y solo en la Deck, YB quita esas teclas guardadas
@@ -6,40 +6,66 @@
 -- Así desaparecen también del PC.
 local ADDON, YB = ...
 
--- { tecla, tipo, valor, texto }
+-- { tecla, tipo, valor, texto, cuándo }
 --   macro: nombre de macro YB | spell: clave de YB.SPELL | hold: clave de YB.SPELL (botón oculto) |
 --   click: botón de otro addon (las frases de Easy Controller, como su propio atajo) |
 --   cmd: comando de WoW
+--   cuándo: nil siempre | "noCF" solo sin Controller Forever (de reserva, con Easy Controller)
+-- 8.0, plantilla v7: los cuatro botones traseros los lleva Controller Forever, con sus capas (solo, L2,
+-- R2, L2 + R2, L1 y R1 mantenidos) y su pulsación larga. Steam manda una tecla por botón:
+--   L4 (arriba izq.) F9 · R4 (arriba der.) F10 · L5 (abajo izq.) F11 · R5 (abajo der.) F8
+-- Controller Forever se queda esas cuatro teclas con TODOS los modificadores (Ctrl-F11, Alt-F9...):
+-- YB no usa ninguna. Por eso Regeneración frenética de la rueda pasa de Ctrl+F11 a Ctrl+Mayús+F1.
+YB.BACK_KEYS = { L4 = "F9", R4 = "F10", L5 = "F11", R5 = "F8" }
 YB.DECK_BINDS = {
-  { "F1", "macro", "YB Travel", "L4: Viaje / Acuática" },
-  { "F2", "macro", "YB Lechu Oso", "L5: Lechúcico lunar (con R2: Oso)" },
-  { "ALT-F2", "macro", "YB Bear", "R2 + L5: Oso" },
-  { "F3", "macro", "YB Cat", "R4: Gato" },
-  { "SHIFT-F1", "hold", "dash", "L4 mantener: Carrera" },
-  { "SHIFT-F2", "hold", "enrage", "L5 mantener: Enfurecer" },
-  { "SHIFT-F3", "hold", "prowl", "R4 mantener: Acecho" },
-  { "CTRL-F1", "spell", "innervate", "R5 + pad der.: Enervar" },
-  { "CTRL-F2", "spell", "barkskin", "R5 + pad der.: Pielcorteza" },
-  { "CTRL-F3", "spell", "grasp", "R5 + pad der.: Gracia de la naturaleza" },
-  { "CTRL-F4", "spell", "tranquility", "R5 + pad der.: Tranquilidad" },
-  { "CTRL-F5", "spell", "rebirth", "R5 + A: Renacer" },
-  { "CTRL-F6", "spell", "removeCurse", "R5 + B: Deshacer maldición" },
-  { "CTRL-F7", "spell", "poison", "R5 + X: Suprimir / Curar veneno" },
-  { "CTRL-F8", "spell", "motw", "R5 + Y: Marca de lo salvaje" },
-  { "CTRL-F10", "macro", "YB Hearth", "R5 + cruceta arriba: Piedra de hogar" },
-  { "CTRL-F11", "macro", "YB Frenzied", "R5 + pad der.: Regeneración frenética" },
-  { "CTRL-F12", "macro", "YB Heal Me", "R5 + pad der.: Toque de sanación en ti" },
-  { "CTRL-SHIFT-F5", "macro", "YB Caster Set", "R5 + cruceta izq.: arma de lanzador" },
-  { "CTRL-SHIFT-F6", "macro", "YB Feral Set", "R5 + cruceta der.: arma feral" },
-  { "CTRL-SHIFT-F11", "click", "ControllerKeyboardPhrasesToggle", "R5 + pad izq.: frases (Easy Controller)" },
-  { "CTRL-SHIFT-F12", "macro", "YB Ajustes", "R5 + pad izq.: menú YB" },
+  -- R2 + pad derecho: rueda de emergencias (plantilla v7). También con Alt delante, por si el juego
+  -- añade el Alt de R2 a las teclas de Steam.
+  { "CTRL-F1", "spell", "innervate", "R2 + pad der.: Enervar" },
+  { "CTRL-F2", "spell", "barkskin", "R2 + pad der.: Pielcorteza" },
+  { "CTRL-F3", "spell", "grasp", "R2 + pad der.: Gracia de la naturaleza" },
+  { "CTRL-F4", "spell", "tranquility", "R2 + pad der.: Tranquilidad" },
+  { "CTRL-F5", "spell", "rebirth", "R2 + pad der.: Renacer" },
+  { "CTRL-F6", "spell", "removeCurse", "R2 + pad der.: Deshacer maldición" },
+  { "CTRL-F7", "spell", "poison", "R2 + pad der.: Suprimir veneno" },
+  { "CTRL-SHIFT-F1", "macro", "YB Frenzied", "R2 + pad der.: Regeneración frenética" },
+  { "CTRL-F12", "macro", "YB Heal Me", "R2 + pad der.: Toque de sanación en ti" },
+  -- L2 + pad izquierdo: elegir del grupo
   { "CTRL-SHIFT-1", "cmd", "TARGETSELF", "L2 + pad izq.: yo" },
   { "CTRL-SHIFT-2", "cmd", "TARGETPARTYMEMBER1", "L2 + pad izq.: grupo 1" },
   { "CTRL-SHIFT-3", "cmd", "TARGETPARTYMEMBER2", "L2 + pad izq.: grupo 2" },
   { "CTRL-SHIFT-4", "cmd", "TARGETPARTYMEMBER3", "L2 + pad izq.: grupo 3" },
   { "CTRL-SHIFT-5", "cmd", "TARGETPARTYMEMBER4", "L2 + pad izq.: grupo 4" },
+  -- Sin Controller Forever (de vuelta en Easy Controller): los traseros de la v7 siguen cambiando de forma
+  { "F9", "macro", "YB Lechu Oso", "L4: Lechúcico (sin Controller Forever)", "noCF" },
+  { "F10", "macro", "YB Bear", "R4: Oso (sin Controller Forever)", "noCF" },
+  { "F11", "macro", "YB Travel", "L5: Viaje / Acuática (sin Controller Forever)", "noCF" },
+  { "F8", "macro", "YB Cat", "R5: Gato (sin Controller Forever)", "noCF" },
+  -- Plantilla v6.2 (la anterior), por si vuelves a ella: lo que mandaba, como en la 7.2.2. Menos lo que
+  -- usaba F8, F10 u F11 (Ctrl+F8 Marca, Ctrl+F10 Piedra, Ctrl+Mayús+F11 frases): ahora son de Controller Forever.
+  { "F1", "macro", "YB Travel", "v6.2 L5: Viaje / Acuática" },
+  { "F2", "macro", "YB Lechu Oso", "v6.2 L4: Lechúcico lunar" },
+  { "ALT-F2", "macro", "YB Bear", "v6.2 R2 + L4: Oso" },
+  { "F3", "macro", "YB Cat", "v6.2 R5: Gato" },
+  { "SHIFT-F1", "hold", "dash", "v6.2 L5 mantener: Carrera" },
+  { "SHIFT-F2", "hold", "enrage", "v6.2 L4 mantener: Enfurecer" },
+  { "SHIFT-F3", "hold", "prowl", "v6.2 R5 mantener: Acecho" },
+  { "CTRL-SHIFT-F5", "macro", "YB Caster Set", "v6.2 R4 + cruceta izq.: arma de lanzador" },
+  { "CTRL-SHIFT-F6", "macro", "YB Feral Set", "v6.2 R4 + cruceta der.: arma feral" },
+  { "CTRL-SHIFT-F12", "macro", "YB Ajustes", "v6.2 R4 + pad izq.: menú YB" },
 }
--- Ctrl+F9 (montura) es tuyo: lo pusiste con Quick Keybind en tu barra. YB no lo toca.
+-- La rueda de emergencias, también con Alt (ALT-CTRL-F1...): R2 la abre y en la Deck R2 hace de Alt
+do
+  local extra = {}
+  for _, d in ipairs(YB.DECK_BINDS) do
+    if d[4]:find("^R2 %+ pad der") then
+      extra[#extra + 1] = { "ALT-" .. d[1], d[2], d[3], d[4] .. " (con Alt)", d[5], alt = true }
+    end
+  end
+  for _, d in ipairs(extra) do table.insert(YB.DECK_BINDS, d) end
+end
+-- Ctrl+F9 (montura) es tuyo: lo pusiste con Quick Keybind en tu barra. YB no lo toca. (En la Deck, con los
+-- traseros de la v7, Controller Forever se queda F9 con todos los modificadores; la montura la tienes en
+-- Controller Forever: cruceta arriba mantenida.)
 
 -- Macros de las teclas. Las que la 5.x ya creó se dejan como estén (si no faltan).
 local function spellName(key) local _, n = YB:Spell(key); return n or "?" end
@@ -95,9 +121,12 @@ function YB:ApplyDeckKeys(owner)
     YB.macrosLater = true
   end
   local n = 0
+  local cf = YB.IsLoaded("ControllerForever")
   for _, d in ipairs(YB.DECK_BINDS) do
     local key, kind, value = d[1], d[2], d[3]
-    if kind == "macro" then
+    if d[5] == "noCF" and cf then
+      -- (Controller Forever lleva esta tecla)
+    elseif kind == "macro" then
       pcall(SetOverrideBindingMacro, owner, false, key, value)
     elseif kind == "spell" then
       SetOverrideBindingSpell(owner, false, key, spellName(value))
@@ -109,7 +138,7 @@ function YB:ApplyDeckKeys(owner)
     elseif kind == "cmd" then
       SetOverrideBinding(owner, false, key, value)
     end
-    n = n + 1
+    if not (d[5] == "noCF" and cf) then n = n + 1 end
   end
   YB.deckKeyCount = n
   return n
@@ -151,8 +180,12 @@ function YB:CleanSavedDeckKeys()
   if YB.InCombat() then YB.pendingClean = true return 0 end
   local backup = (YagriverBindsCharDB and YagriverBindsCharDB.backup) or {}
   local n = 0
-  for _, d in ipairs(YB.DECK_BINDS) do
-    local key = d[1]
+  local keys, seen = {}, {}
+  for _, d in ipairs(YB.DECK_BINDS) do if not seen[d[1]] then seen[d[1]] = true; keys[#keys + 1] = d[1] end end
+  for k in pairs(OLD) do if not seen[k] then seen[k] = true; keys[#keys + 1] = k end end
+  for k in pairs(OLD_SPELL) do if not seen[k] then seen[k] = true; keys[#keys + 1] = k end end
+  table.sort(keys)
+  for _, key in ipairs(keys) do
     local saved = GetBindingAction(key, false) or ""
     if saved ~= "" and isOld(key, saved) then
       local prev = backup[key]

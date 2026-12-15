@@ -19,23 +19,28 @@ def xi(b,label=""): return [f"xinput_button {b}, {label}, , "]
 INT={"interruptable":"1"}
 def LP(ms): return {"long_press_time":str(ms)}
 
-def switches(gid, name, town, r2=False):
-    layer = 4 if town else 3
-    other = 1 if town else 2
-    return group(gid,"switches",name,[
+# v7: the four back buttons send one plain key each and Controller Forever does the rest (its own
+# layers with L2 / R2 / L1 / R1 and its own long press). Steam's names: *_upper = L4 / R4, the others L5 / R5.
+BACK = {"button_back_left_upper": ("F9", "L4"), "button_back_right_upper": ("F10", "R4"),
+        "button_back_left": ("F11", "L5"), "button_back_right": ("F8", "R5")}
+def switches(gid, name, town):
+    other = 1 if town else 2      # change_preset counts from 1: 1 = Combat (Default), 2 = Town
+    ins = [
       inp("button_escape",[act(xi("START"))]),
       inp("button_menu",[act(xi("SELECT"),settings=INT),
           act([f"controller_action change_preset {other} 0 1, {'Combat set' if town else 'Town set'}, , "],"Long_Press",LP(600))]),
       inp("left_bumper",[act(xi("SHOULDER_LEFT"))]),
       inp("right_bumper",[act(xi("SHOULDER_RIGHT"))]),
-      inp("button_back_left",[act(keys(["F1"],"Travel / Aquatic"),settings=INT),
-          act(keys(["LEFT_CONTROL"],"Ctrl (hold)") if town else keys(["LEFT_SHIFT","F1"],"Dash"),"Long_Press",LP(250))]),
-      inp("button_back_left_upper",[act(keys(["LEFT_ALT","F2"],"Dire Bear") if r2 else keys(["F2"],"Moonkin (R2: Bear)"),settings=INT),
-          act(keys(["LEFT_SHIFT"],"Shift (hold)") if town else keys(["LEFT_SHIFT","F2"],"Enrage"),"Long_Press",LP(250))]),
-      inp("button_back_right",[act(keys(["F3"],"Cat Form"),settings=INT),
-          act(keys(["LEFT_SHIFT","F3"],"Prowl"),"Long_Press",LP(250))]),
-      inp("button_back_right_upper",[act([f"controller_action hold_layer {layer} 0 0, R5 layer, , "])]),
-    ])
+    ]
+    for src, (k, nm) in BACK.items():
+        if town and src in ("button_back_left_upper", "button_back_left"):
+            # Town: holding L4 / L5 is Shift / Ctrl (for Shift / Ctrl + click); a tap still sends its key
+            mod = "LEFT_SHIFT" if src == "button_back_left_upper" else "LEFT_CONTROL"
+            ins.append(inp(src,[act(keys([k],f"{nm} (Controller Forever)"),settings=INT),
+                act(keys([mod],f"{'Shift' if mod == 'LEFT_SHIFT' else 'Ctrl'} (hold)"),"Long_Press",LP(250))]))
+        else:
+            ins.append(inp(src,[act(keys([k],f"{nm} (Controller Forever)"))]))
+    return group(gid,"switches",name,ins)
 
 def menu(gid, mode, name, items, extra=None):
     st={"touchmenu_button_fire_type":"0","touch_menu_show_labels":"1","touch_menu_haptic":"1"}
@@ -57,68 +62,39 @@ G.append(group(6,"dpad","D-pad (native)",[inp(f"dpad_{d}",[act(xi(x))]) for d,x 
 # L2 stays the native analog trigger; pulling it (soft or full) also turns the left pad into the party picker
 MS=["mode_shift left_trackpad 10, Party picker, , "]
 G.append(group(7,"trigger","L2 (native) + party picker on left pad",[inp("click",[act(MS)]),inp("edge",[act(MS)])],{"output_trigger":"1"}))
-# R2 holds the R2 layer like L2 holds its mode shift (that one works): full pull and soft pull both
-R2L=["controller_action hold_layer 5 0 0, R2 layer, , "]
-G.append(group(8,"trigger","R2 (native) + R2 layer",[inp("click",[act(R2L)]),inp("edge",[act(R2L)])],{"output_trigger":"2"}))
+# R2 the same way: the native analog trigger, and while pulled the right pad is the emergency wheel
+MS2=["mode_shift right_trackpad 12, Emergencies, , "]
+G.append(group(8,"trigger","R2 (native) + emergencies on right pad",[inp("click",[act(MS2)]),inp("edge",[act(MS2)])],{"output_trigger":"2"}))
 G.append(menu(10,"radial_menu","L2 + left pad: party picker",[
     (["LEFT_CONTROL","LEFT_SHIFT","1"],"Me","yb_me.png"),
     (["LEFT_CONTROL","LEFT_SHIFT","2"],"Party 1","yb_p1.png"),
     (["LEFT_CONTROL","LEFT_SHIFT","3"],"Party 2","yb_p2.png"),
     (["LEFT_CONTROL","LEFT_SHIFT","4"],"Party 3","yb_p3.png"),
     (["LEFT_CONTROL","LEFT_SHIFT","5"],"Party 4","yb_p4.png")]))
-G.append(group(11,"four_buttons","R5 + ABXY: druid utilities",[
-    inp("button_A",[act(keys(["LEFT_CONTROL","F5"],"Rebirth"))]),
-    inp("button_B",[act(keys(["LEFT_CONTROL","F6"],"Remove Curse"))]),
-    inp("button_X",[act(keys(["LEFT_CONTROL","F7"],"Abolish Poison"))]),
-    inp("button_Y",[act(keys(["LEFT_CONTROL","F8"],"Mark of the Wild"))])]))
-G.append(menu(12,"radial_menu","R5 + right pad: emergencies",[
+# Never F8-F11 here, with any modifier: those keys are the back buttons' (Controller Forever takes them all)
+G.append(menu(12,"radial_menu","R2 + right pad: emergencies",[
     (["LEFT_CONTROL","F1"],"Innervate","yb_innervate.png"),
     (["LEFT_CONTROL","F5"],"Rebirth","yb_rebirth.png"),
     (["LEFT_CONTROL","F2"],"Barkskin","yb_barkskin.png"),
     (["LEFT_CONTROL","F4"],"Tranquility","yb_tranquility.png"),
-    (["LEFT_CONTROL","F11"],"Frenzied Regen","yb_frenzied.png"),
+    (["LEFT_CONTROL","LEFT_SHIFT","F1"],"Frenzied Regen","yb_frenzied.png"),
     (["LEFT_CONTROL","F12"],"Heal me","yb_heal_me.png"),
     (["LEFT_CONTROL","F7"],"Abolish Poison","yb_poison.png"),
     (["LEFT_CONTROL","F6"],"Remove Curse","yb_curse.png"),
     (["LEFT_CONTROL","F3"],"Nature's Grasp","yb_natures_grasp.png")]))
-G.append(menu(14,"radial_menu","R5 + left pad: windows",[
-    (["M"],"Map","yb_map.png"),
-    (["LEFT_SHIFT","B"],"Bags","yb_bags.png"),
-    (["J"],"Character","yb_char.png"),
-    (["P"],"Spells","yb_spells.png"),
-    (["N"],"Talents","yb_talents.png"),
-    (["O"],"Social","yb_social.png"),
-    (["K"],"Professions","yb_prof.png"),
-    (["LEFT_CONTROL","F9"],"Mount","yb_mount.png"),
-    (["LEFT_CONTROL","LEFT_SHIFT","F11"],"Chat + Prof.","yb_panel.png"),
-    (["LEFT_CONTROL","LEFT_SHIFT","F12"],"YB menu","yb_ybmenu.png")]))
-KB="controller_action SHOW_KEYBOARD, Show Keyboard, , "
-G.append(group(15,"dpad","R5 + D-pad",[
-    inp("dpad_north",[act(keys(["LEFT_CONTROL","F10"],"Hearthstone"))]),
-    inp("dpad_south",[act(keys(["RETURN"],"Chat + keyboard")+[KB])]),
-    inp("dpad_east",[act(keys(["LEFT_CONTROL","LEFT_SHIFT","F6"],"Feral weapons"))]),
-    inp("dpad_west",[act(keys(["LEFT_CONTROL","LEFT_SHIFT","F5"],"Caster weapons"))])]))
 G.append(switches(17,"Buttons - Town set",True))
-G.append(switches(18,"Buttons - R2 layer (L5 = Dire Bear)",False,r2=True))
-G.append(group(19,"trigger","R2 (native, Town)",[],{"output_trigger":"2"}))
 
 def preset(pid,name,binds): return block("preset",kv("id",pid,2)+kv("name",name,2)+block("group_source_bindings","".join(kv(g,s,3) for g,s in binds),2),1)
 base=lambda sw:[(0,"button_diamond active"),(sw,"switch active"),(2,"left_trackpad active"),(3,"right_trackpad active"),
     (4,"joystick active"),(5,"right_joystick active"),(6,"dpad active"),(7,"left_trigger active"),(8,"right_trigger active"),
-    (10,"left_trackpad active modeshift")]
-layer=[(11,"button_diamond active"),(14,"left_trackpad active"),(12,"right_trackpad active"),(15,"dpad active")]
-town=[(g,("right_trigger active" if g == 19 else s)) for g,s in base(17) if g != 8]+[(19,"right_trigger active")]
-P=(preset(0,"Default",base(1))+preset(1,"Preset_1000001",town)+preset(2,"Preset_1000002",layer)+preset(3,"Preset_1000003",layer)
-   +preset(4,"Preset_1000004",[(18,"switch active")]))
+    (10,"left_trackpad active modeshift"),(12,"right_trackpad active modeshift")]
+P=preset(0,"Default",base(1))+preset(1,"Preset_1000001",base(17))
 
 def aset(key,title,extra=""): return block(key,kv("title",title,3)+kv("legacy_set","1",3)+extra,2)
-head=(kv("version","3",1)+kv("revision","1",1)+kv("title","WoW Forever - Druid (Yagriver) v6.2",1)
- +kv("description","Native gamepad + back buttons = forms (L5 Moonkin, R2 + L5 Bear), R5 layer (emergency radial, windows, utilities), L2 + left pad = party picker, Town set (hold Select).",1)
+head=(kv("version","3",1)+kv("revision","1",1)+kv("title","WoW Forever - Druid (Yagriver) v7",1)
+ +kv("description","Native gamepad. Back buttons = keys for Controller Forever (L4 F9, R4 F10, L5 F11, R5 F8): forms, long press and its L2 / R2 / L1 / R1 layers. L2 + left pad = party picker, R2 + right pad = emergency wheel, Town set (hold Select).",1)
  +kv("creator","Yagriver",1)+kv("progenitor","",1)+kv("url","",1)+kv("export_type","personal_local",1)
- +kv("controller_type","controller_neptune",1)+kv("major_revision","0",1)+kv("minor_revision","0",1)+kv("Timestamp","1763337600",1))
+ +kv("controller_type","controller_neptune",1)+kv("major_revision","0",1)+kv("minor_revision","0",1)+kv("Timestamp","1765843200",1))
 actions=block("actions",aset("Default","Combat")+aset("Preset_1000001","Town"),1)
-lay=lambda p:kv("set_layer","1",3)+kv("parent_set_name",p,3)
-layers=block("action_layers",aset("Preset_1000002","R5 layer",lay("Default"))+aset("Preset_1000003","R5 layer (Town)",lay("Preset_1000001"))
-  +aset("Preset_1000004","R2 layer",lay("Default")),1)
 tail=block("settings",kv("left_trackpad_mode","0",2)+kv("right_trackpad_mode","0",2),1)
-open(sys.argv[1],"w").write(block("controller_mappings",head+actions+layers+"".join(G)+P+tail,0))
+open(sys.argv[1],"w").write(block("controller_mappings",head+actions+"".join(G)+P+tail,0))

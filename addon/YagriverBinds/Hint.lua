@@ -35,7 +35,8 @@ end
 -- segunda fila: cómo cambiar en el modo actual
 local function how(kind)
   if YB:Device() == "deck" then
-    return kind == "feral" and "R5 + cruceta derecha" or "R5 + cruceta izquierda"
+    -- (8.0: en Controller Forever, cruceta mantenida; la capa R5 de la plantilla ya no existe)
+    return kind == "feral" and "mantén cruceta derecha" or "mantén cruceta izquierda"
   end
   if YB:StyleFor(YB:ModeKey()) == "1" then
     return (YB.EC and YB.EC:Applied()) and "ZL + ZR + X: Formas" or "/yag > Armas"

@@ -1,5 +1,33 @@
 # Yagriver Binds (un addon para PC y Steam Deck)
 
+## 8.0 — 2026-12-15
+Steam Deck: los cuatro botones traseros pasan a Controller Forever, con sus capas.
+- Plantilla de Steam v7: cada trasero manda una tecla y nada más (L4 F9, R4 F10, L5 F11, R5 F8). Fuera la capa
+  R5 y la capa R2 de Steam: Controller Forever lee él mismo L2, R2, L1 y R1, y hace la pulsación larga. Así se
+  acaba el problema de R2 + trasero. R2 + tocar el pad derecho = rueda de emergencias (como L2 + pad
+  izquierdo = grupo). Regeneración frenética de la rueda pasa de Ctrl+F11 a Ctrl+Mayús+F1 (F8-F11 son de
+  Controller Forever con cualquier modificador).
+- YB lo prepara en tu Controller Forever una sola vez (ventana al entrar en la Deck, o /yag > Mando >
+  Preparar botones traseros), guarda copia y recarga. Deshacer lo deja todo como estaba. Solo toca los
+  traseros: tus otros botones, formas, ruedas y pulsaciones largas se quedan igual.
+  · Solo: L4 Lechúcico, L5 Viaje / Acuática, R4 Oso nefasto, R5 Gato. Mantener: L5 Diligencia, R4
+    Enfurecer, R5 Acechar (te pasa a la forma si no estás en ella).
+  · L2: Enervar, Regeneración frenética, Suprimir veneno, Deshacer maldición.
+  · R2: lanzador y Lechúcico Huracán, Fuego feérico, Raíces, Hibernar; oso Carga feral, Rugido desafiante,
+    Azote, Rugido desmoralizador; gato (y acechando) Carga feral (felino), Furia del tigre, Triturar, Agazapar.
+  · L2 + R2: Toque de sanación, Recrecimiento, Rejuvenecimiento y Suprimir veneno al foco (sin foco, a tu
+    objetivo o a ti). Sin mouseover ni /cancelform.
+  · L1 mantenido: Renacer, Revivir, mejor poción de vida, mejor poción de maná.
+  · R1 mantenido: abalorio 1, abalorio 2, mejor comida (mantener: mejor venda), mejor bebida (mantener:
+    Claro de la Luna). Las "mejores" son las de Controller Forever: cogen lo mejor que lleves.
+  · Hechizos que aún no tienes: ya en su sitio, como macro con su nombre; funcionan al aprenderlos.
+- Pielcorteza en la cruceta izquierda del lanzador, sin modificador (y Gracia de la naturaleza en otra
+  flecha si no la tenías en la cruceta). Solo en huecos vacíos.
+- Mapa Deck: una vista por capa de los traseros (Normal, L2, R2, L2 + R2, L1, R1, Ciudad). Comprobar dice si
+  los traseros están listos en Controller Forever (37 de 37).
+- Las teclas de la plantilla v6.2 siguen funcionando (por si vuelves a ella), menos las que usaban F8, F10 u
+  F11. Sin Controller Forever (Easy Controller de reserva), los traseros de la v7 siguen cambiando de forma.
+
 ## 7.2.2 — 2026-12-14
 - R2 + L5 seguía poniendo Lechúcico: la capa R2 de la plantilla no se activaba. Plantilla v6.2: R2 activa la
   capa igual que L2 activa la del grupo (que sí funciona), al apretar a medias y a fondo.

@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 8.0
+
+- Steam Input layout v7: back buttons send F9 (L4), F10 (R4), F11 (L5), F8 (R5) for Controller Forever's back
+  buttons; no Steam layers. R2 mode-shifts the right pad into the emergency wheel. v6.2 shipped alongside.
+
 ## 6.0 (planned)
 
 - Override bindings instead of saved ones, with a one-time clean-up of the saved binds (they were copied

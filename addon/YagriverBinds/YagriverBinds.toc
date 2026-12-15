@@ -2,7 +2,7 @@
 ## Title: Yagriver Binds
 ## Notes: Un solo addon para Steam Deck y PC: modos por dispositivo, armas, y la preparación de Easy Controller.
 ## Author: Yagriver
-## Version: 7.2.2
+## Version: 8.0
 ## OptionalDeps: EasyController, ConsolePort, ControllerForever
 ## SavedVariables: YagriverBindsDB
 ## SavedVariablesPerCharacter: YagriverBindsCharDB
@@ -13,6 +13,7 @@ Macros.lua
 Deck.lua
 EasyController.lua
 ControllerForever.lua
+BackButtons.lua
 AddonLayouts.lua
 ConsolePort.lua
 Hint.lua

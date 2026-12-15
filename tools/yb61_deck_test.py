@@ -53,11 +53,16 @@ check(str(O["F3"]) == "MACRO YB Cat" and str(O["F1"]) == "MACRO YB Travel", "bac
 check(str(O["SHIFT-F3"]) == "CLICK YBClickProwl:LeftButton", "R4 hold: Prowl button")
 check(str(O["CTRL-F1"]) == "SPELL Enervar" and str(O["CTRL-F7"]) == "SPELL Curar veneno", "R5 spells by name")
 check(str(O["CTRL-SHIFT-1"]) == "TARGETSELF" and str(O["CTRL-SHIFT-5"]) == "TARGETPARTYMEMBER4", "party targets")
-check(str(O["CTRL-SHIFT-F11"]) == "CLICK ControllerKeyboardPhrasesToggle:LeftButton" and str(O["CTRL-SHIFT-F12"]) == "MACRO YB Ajustes", "old panel key opens EC phrases, YB menu key opens YB")
-check(str(O["CTRL-SHIFT-F5"]) == "MACRO YB Caster Set" and str(O["CTRL-F10"]) == "MACRO YB Hearth", "weapons and hearthstone")
+check(O["CTRL-SHIFT-F11"] is None and str(O["CTRL-SHIFT-F12"]) == "MACRO YB Ajustes", "8.0: no key on F11 any more (Controller Forever's L5); YB menu key opens YB")
+check(str(O["CTRL-SHIFT-F5"]) == "MACRO YB Caster Set" and O["CTRL-F10"] is None and O["CTRL-F8"] is None, "weapons stay (v6.2); nothing on F8 / F10")
+for k in ("F8", "F9", "F10", "F11"):
+    for m in ("", "SHIFT-", "CTRL-", "ALT-", "CTRL-SHIFT-", "ALT-CTRL-", "ALT-SHIFT-", "ALT-CTRL-SHIFT-"):
+        if m: check(O[m + k] is None, "8.0: %s%s left to Controller Forever" % (m, k))
+check(str(O["F9"]) == "MACRO YB Lechu Oso" and str(O["F8"]) == "MACRO YB Cat", "without Controller Forever: the v7 back keys still change form")
+check(str(O["ALT-CTRL-F1"]) == "SPELL Enervar" and str(O["CTRL-SHIFT-F1"]) == "MACRO YB Frenzied", "emergency wheel also with Alt; Frenzied on Ctrl+Shift+F1")
 check(O["CTRL-F9"] is None, "mount key not touched")
 n = len([k for k in O.keys()])
-check(n == 27, "27 Steam layout keys (got %d)" % n)
+check(n == 37, "37 Steam layout keys (got %d)" % n)
 prowl = g.YBClickProwl
 check(str(prowl.attr["type"]) == "spell" and str(prowl.attr["spell"]) == "Acecho", "hidden Prowl button casts Acecho")
 
@@ -75,13 +80,13 @@ check(str(M["YB Caster Set"].body) == "#showtooltip\n/equipslot 16 item:200\n/eq
 # 2. login again: nothing more to clean
 ex('FIRE("PLAYER_LOGIN"); ADVANCE(3)')
 check(g.SAVES == 1, "second login saves nothing")
-check(len([k for k in g.OVERRIDES.keys()]) == 27, "keys back after login")
+check(len([k for k in g.OVERRIDES.keys()]) == 37, "keys back after login")
 
 # 3. weapon hint shows the Deck way
 ex('FORM = 3; EQUIP[16] = 200; YagriverBinds_dummy = 1')
 ex('local YBt = ...', ) if False else None
 L.eval('function(yb) yb.UpdateWeaponHint() end')(YB)
-check(ev('FIND("R5 + cruceta derecha") ~= nil'), "hint: R5 + D-pad right for the feral set")
+check(ev('FIND("mantén cruceta derecha") ~= nil'), "hint: hold D-pad right (Controller Forever) for the feral set")
 ex('FORM = 0')
 
 # 4. Easy Controller: ready in Deck mode
@@ -130,10 +135,12 @@ for t in ("Inicio", "Armas", "Dispositivo", "Easy Controller", "Comprobar", "Map
     ex('local o = FIND("%s"); if o and o.scripts.OnClick then o.scripts.OnClick(o) end' % t)
 check(ev('FIND("Apuntar a aliado") ~= nil'), "Deck map: normal view labels")
 def view(v): ex('local o = FIND("%s"); if o and o.scripts.OnClick then o.scripts.OnClick(o) end' % v)
-view("Mantener R5")
-check(ev('FIND("A = Renacer") ~= nil'), "Deck map: R5 view")
+view("L1")
+check(ev('FIND("Revivir") ~= nil and FIND("L1 + L5") ~= nil'), "Deck map: L1 view (back buttons with L1 held)")
 view("L2 + R2")
-check(ev('FIND("A = Emergencias") ~= nil'), "Deck map: L2 + R2 view shows the wheels")
+check(ev('FIND("al foco") ~= nil'), "Deck map: L2 + R2 view: heals on focus")
+view("R2")
+check(ev('FIND("R2 + pad derecho") ~= nil'), "Deck map: R2 view shows the emergency wheel")
 view("Juego Ciudad"); view("Normal")
 check(ev('FIND("Clic = modo sanador") ~= nil'), "Deck map: R3 = healer once EC is prepared")
 check(not ev('LOGHAS("Error:")'), "every tab and view builds on the Deck")

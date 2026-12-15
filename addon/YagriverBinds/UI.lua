@@ -1,4 +1,4 @@
--- Yagriver Binds 7 - ventana: Inicio, Armas, Dispositivo, (Easy Controller), Mando, Comprobar y (en la Deck) Mapa Deck.
+-- Yagriver Binds 8 - ventana: Inicio, Armas, Dispositivo, (Easy Controller), Mando, Comprobar y (en la Deck) Mapa Deck.
 -- Se abre con la huella del minimapa, /yag o la rueda Utilidad de Easy Controller.
 local ADDON, YB = ...
 
@@ -252,8 +252,8 @@ buildWeapons = function()
   end
   y = section(add, p, "Con el mando", y)
   if YB:Device() == "deck" then
-    y = para(add, p, "|cff888888R5 + cruceta izquierda = lanzador, R5 + cruceta derecha = feral (plantilla de Steam).|r", y)
-    para(add, p, "|cff888888También en la rueda Formas de Easy Controller (L2 + R2 + X).|r", y)
+    y = para(add, p, "|cff888888Controller Forever: mantén cruceta izquierda = lanzador, mantén cruceta derecha = feral.|r", y)
+    para(add, p, "|cff888888También en tu rueda Formas de Controller Forever.|r", y)
   else
     para(add, p, "|cff888888Los dos conjuntos están en la rueda Formas de Easy Controller (ZL + ZR + izquierda).|r", y)
   end
@@ -449,6 +449,39 @@ buildCF = function()
     "siguen como las dejaste. Puedes ir y volver las veces que quieras.", y)
   if not cf.Installed() then y = para(add, p, "|cffffff00Controller Forever no está instalado.|r", y) end
   if not cf.ECInstalled() then y = para(add, p, "|cffffff00Easy Controller no está instalado.|r", y) end
+  if YB:Device() == "deck" and YB.BB then
+    local bb = YB.BB
+    y = section(add, p, "Botones traseros de la Deck (plantilla de Steam v7)", y)
+    local st = bb:Status()
+    local okAll = st.paddles and st.keys and st.long and st.binds == st.total
+    y = para(add, p, (okAll and "|cff40ff40Preparados en Controller Forever|r" or
+      (bb:Applied() and "|cffffff00Preparados, falta recargar o algo cambió|r" or "|cffffff00Sin preparar|r")) ..
+      ("  ·  traseros %s · teclas %s · pulsación larga %s · binds %d/%d"):format(
+        st.paddles and "sí" or "no", st.keys and "F9 F10 F11 F8" or "no", st.long and "sí" or "no", st.binds, st.total), y)
+    y = para(add, p, "Solo: formas (mantener: Diligencia, Enfurecer, Acechar). L2: defensa. R2: ataque de cada forma. " ..
+      "L2 + R2: curas al foco. L1 mantenido: Renacer, Revivir, pociones. R1 mantenido: abalorios, comida, bebida. " ..
+      "Todo en Mapa Deck.", y)
+    local why = bb:Problem()
+    if why and not YB.InCombat() then y = para(add, p, "|cffffff00" .. why .. "|r", y) end
+    local prep = add(button(p, bb:Applied() and "Preparar otra vez" or "Preparar botones traseros", 220, 26))
+    prep:SetPoint("TOPLEFT", 0, y)
+    tip(prep, "Escribe en Controller Forever lo de los botones traseros (y Pielcorteza en la cruceta), guarda copia y recarga.")
+    if why then prep:Disable() else prep:Enable() end
+    prep:SetScript("OnClick", function()
+      local ok, msg = bb:Apply()
+      say(msg, not ok)
+      if ok then C_Timer.After(1.5, function() if not YB.InCombat() then ReloadUI() end end) end
+    end)
+    local un = add(button(p, "Deshacer", 120, 26)); un:SetPoint("LEFT", prep, "RIGHT", 10, 0)
+    tip(un, "Deja los botones traseros de Controller Forever como estaban antes de YB y recarga.")
+    if bb:Saved() and not why then un:Enable() else un:Disable() end
+    un:SetScript("OnClick", function()
+      local ok, msg = bb:Undo()
+      say(msg, not ok)
+      if ok then C_Timer.After(1.5, function() if not YB.InCombat() then ReloadUI() end end) end
+    end)
+    y = y - 32
+  end
   local go = add(button(p, "Usar Controller Forever", 220, 30)); go:SetPoint("BOTTOMLEFT", 0, 2)
   tip(go, "También con /yag cf")
   if cf.Installed() and cur ~= "cf" then go:Enable() else go:Disable() end
@@ -471,10 +504,23 @@ local function buildChecks()
     y = section(add, p, "Teclas de la plantilla de Steam", y)
     y = para(add, p, ("|cffffffff%d|r teclas puestas por YB mientras funciona (no se guardan, no viajan al PC)."):format(YB.deckKeyCount or 0) ..
       ((YB:Global().cleaned or 0) > 0 and ("  Teclas guardadas de la 5.x quitadas: %d."):format(YB:Global().cleaned) or ""), y)
+    if YB.BB and YB.IsLoaded("ControllerForever") then
+      local st = YB.BB:Status()
+      local good = st.paddles and st.keys and st.long and st.binds == st.total
+      y = para(add, p, (good and "|cff40ff40" or "|cffff5050") .. ("Botones traseros en Controller Forever: encendidos %s, teclas %s, " ..
+        "pulsación larga %s, binds %d de %d.|r"):format(st.paddles and "sí" or "NO", st.keys and "F9 F10 F11 F8" or "NO",
+        st.long and "sí" or "NO", st.binds, st.total) .. (good and "" or "  Pestaña Mando > Preparar botones traseros."), y)
+    end
+    local cfOn = YB.IsLoaded("ControllerForever")
+    local col = 0
     for _, d in ipairs(YB.DECK_BINDS) do
-      local now = GetBindingAction(d[1], true) or ""
-      local l = add(label(p, "|cffaad4ff" .. d[1] .. "|r  " .. d[4] .. (now == "" and "  |cffff5050(sin tecla)|r" or ""), "GameFontHighlightSmall", true))
-      l:SetWidth(W - 44); l:SetPoint("TOPLEFT", 4, y); y = y - 14
+      if not d.alt and not (d[5] == "noCF" and cfOn) then
+        local now = GetBindingAction(d[1], true) or ""
+        local l = add(label(p, "|cffaad4ff" .. d[1] .. "|r  " .. d[4] .. (now == "" and "  |cffff5050(sin tecla)|r" or ""), "GameFontHighlightSmall", true))
+        l:SetWidth(290); l:SetPoint("TOPLEFT", 4 + col * 305, y)
+        if col == 1 then y = y - 14 end
+        col = 1 - col
+      end
     end
     return
   end

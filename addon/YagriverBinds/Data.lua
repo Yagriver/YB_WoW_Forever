@@ -33,6 +33,10 @@ YB.SPELL = {
   thorns = { 9910, 9756, 8914, 1075, 782, 467 }, moonglade = { 18960 },
   hibernate = { 18658, 18657, 2637 }, soothe = { 9901, 8955, 2908 }, hurricane = { 17402, 17401, 16914 }, revive = { 437138 },
   starfire = { 25298, 9876, 9875, 8951, 8950, 8949, 2912 }, tranquility = { 9863, 9862, 8918, 740 },
+  -- (8.0: R2 + botones traseros en oso y gato)
+  feralCharge = { 16979 }, challengingRoar = { 5209 }, bash = { 8983, 6798, 5211 },
+  demoRoar = { 9898, 9747, 9490, 1735, 99 }, tigersFury = { 9846, 9845, 6793, 5217 },
+  shred = { 9830, 9829, 8992, 6800, 5221 }, cower = { 9892, 9000, 8998 },
 }
 -- Formas donde va el arma feral (Oso, Oso temible, Gato): para el aviso de arma
 YB.feralForms = { 5487, 9634, 768 }

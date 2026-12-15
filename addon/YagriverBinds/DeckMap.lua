@@ -1,4 +1,4 @@
--- Yagriver Binds 6 - pestaña "Mapa de la Deck": qué hace cada control de la Steam Deck, en cuatro vistas.
+-- Yagriver Binds 8 - pestaña "Mapa Deck": qué hace cada control de la Steam Deck, una vista por capa.
 -- Fotos en Media\ (frente y espalda de la Deck, iconos de los menús). Los textos están en LABELS / VIEWS.
 local ADDON, YB = ...
 
@@ -14,51 +14,76 @@ local BACK = { L4 = { 248, 275 }, L5 = { 260, 433 }, R4 = { 1473, 274 }, R5 = { 
 local FRONT_W, FRONT_H, BACK_W, BACK_H = 1729, 674, 1720, 657
 
 -- Vista normal (juego Combate, nada mantenido). Las líneas que empiezan por "Mantener" van en su color.
+-- 8.0: los botones traseros los lleva Controller Forever (plantilla v7). L4 / R4 arriba, L5 / R5 abajo.
 local LABELS = {
-  L1 = { "L1", "Apuntar a aliado" }, L2 = { "L2", "Modificador", "Mantener + pad izq.: grupo" },
+  L1 = { "L1", "Apuntar a aliado", "Mantener + trasero: más" }, L2 = { "L2", "Modificador", "Mantener + pad izq.: grupo" },
   SE = { "Vista (Select)", "Menú de foco", "Mantener = juego Ciudad" }, DP = { "Cruceta", "Habilidades" },
   LST = { "Stick izquierdo", "Moverse", "Clic = autocorrer" }, LP = { "Pad izquierdo", "Desplazar", "Clic = clic derecho" },
-  R1 = { "R1", "Apuntar a enemigo" }, R2 = { "R2", "Modificador" }, ST = { "Menú (Start)", "Menú del juego" },
+  R1 = { "R1", "Apuntar a enemigo", "Mantener + trasero: más" }, R2 = { "R2", "Modificador", "Mantener + pad der.: emergencias" },
+  ST = { "Menú (Start)", "Menú del juego" },
   AB = { "A B X Y", "Habilidades" }, RST = { "Stick derecho", "Cámara", "Clic = ping" },
   RP = { "Pad derecho", "Ratón", "Clic = clic izquierdo" },
-  L4 = { "L4", "Viaje / Acuática", "Mantener = Carrera" }, L5 = { "L5", "Lechúcico (R2 + L5: Oso)", "Mantener = Enfurecer" },
-  R4 = { "R4", "Gato", "Mantener = Acecho" }, R5 = { "R5", "Mantener = capa R5" },
 }
+-- Los traseros en cada vista: { L4, L5, R4, R5 }, con los nombres de hechizo de tu cliente
+local function n(key, fallback) local _, name = YB:Spell(key); return name or fallback end
+local function back(viewId)
+  if viewId == "l2" then
+    return { L4 = { "L2 + L4", n("innervate", "Enervar") }, L5 = { "L2 + L5", "Regeneración", "frenética" },
+      R4 = { "L2 + R4", n("poison", "Suprimir veneno") }, R5 = { "L2 + R5", n("removeCurse", "Deshacer maldición") } }
+  elseif viewId == "r2" then
+    return { L4 = { "R2 + L4", n("hurricane", "Huracán"), "Oso: " .. n("feralCharge", "Carga feral"), "Gato: Carga feral" },
+      L5 = { "R2 + L5", n("faerieFire", "Fuego feérico"), "Oso: " .. n("challengingRoar", "Rugido desafiante"), "Gato: " .. n("tigersFury", "Furia del tigre") },
+      R4 = { "R2 + R4", n("roots", "Raíces enredadoras"), "Oso: " .. n("bash", "Azote"), "Gato: " .. n("shred", "Triturar") },
+      R5 = { "R2 + R5", n("hibernate", "Hibernar"), "Oso: " .. n("demoRoar", "Rugido desmoralizador"), "Gato: " .. n("cower", "Agazapar") } }
+  elseif viewId == "l2r2" then
+    return { L4 = { "L2 + R2 + L4", n("healingTouch", "Toque de sanación"), "al foco" },
+      L5 = { "L2 + R2 + L5", n("regrowth", "Recrecimiento"), "al foco" },
+      R4 = { "L2 + R2 + R4", n("rejuv", "Rejuvenecimiento"), "al foco" },
+      R5 = { "L2 + R2 + R5", n("poison", "Suprimir veneno"), "al foco" } }
+  elseif viewId == "l1" then
+    return { L4 = { "L1 + L4", n("rebirth", "Renacer") }, L5 = { "L1 + L5", "Revivir" },
+      R4 = { "L1 + R4", "Mejor poción de vida" }, R5 = { "L1 + R5", "Mejor poción de maná" } }
+  elseif viewId == "r1" then
+    return { L4 = { "R1 + L4", "Abalorio 1" }, L5 = { "R1 + L5", "Abalorio 2" },
+      R4 = { "R1 + R4", "Mejor comida", "Mantener = mejor venda" },
+      R5 = { "R1 + R5", "Mejor bebida", "Mantener = Claro de la Luna" } }
+  elseif viewId == "town" then
+    return { L4 = { "L4", n("moonkin", "Lechúcico lunar"), "Mantener = Mayús" }, L5 = { "L5", "Viaje / Acuática", "Mantener = Ctrl" },
+      R4 = { "R4", n("bear", "Oso nefasto"), "Mantener = Enfurecer" }, R5 = { "R5", n("cat", "Gato"), "Mantener = Acechar" } }
+  end
+  return { L4 = { "L4", n("moonkin", "Lechúcico lunar") }, L5 = { "L5", "Viaje / Acuática", "Mantener = " .. n("dash", "Diligencia") },
+    R4 = { "R4", n("bear", "Oso nefasto"), "Mantener = " .. n("enrage", "Enfurecer") },
+    R5 = { "R5", n("cat", "Gato"), "Mantener = " .. n("prowl", "Acechar") } }
+end
 -- Con Easy Controller preparado, R3 es el modo sanador
 local RST_EC = { "Stick derecho", "Cámara", "Clic = modo sanador" }
--- Otras vistas: solo lo que cambia (en dorado, el resto atenuado)
+-- Vistas: lo que cambia va en dorado (los traseros cambian en todas menos en Normal)
 local VIEWS = {
-  { id = "normal", button = "Normal", caption = "Juego Combate, sin mantener nada", change = {} },
-  { id = "r5", button = "Mantener R5", caption = "Mientras mantienes R5", change = {
-    AB = { "A B X Y", "A = Renacer", "B = Deshacer maldición", "X = Suprimir veneno", "Y = Marca de lo salvaje" },
-    DP = { "Cruceta", "Arriba = Piedra de hogar", "Abajo = escribir en el chat", "Izq. = arma de lanzador", "Der. = arma feral" },
-    LP = { "Pad izquierdo", "Menú de ventanas", "(ver pantalla)" }, RP = { "Pad derecho", "Rueda de emergencias", "(ver pantalla)" },
-    R5 = { "R5", "Mantenido" } } },
-  { id = "ec", button = "L2 + R2", caption = "Easy Controller: mantén L2 + R2 y pulsa", change = {
-    AB = { "A B X Y", "A = Emergencias", "B = Habilidades", "X = Formas", "Y = Utilidad" },
-    RST = { "Stick derecho", "Apunta en la rueda", "Clic (R3) = modo sanador" },
-    DP = { "Cruceta", "Arriba = utilizables", "Abajo = consumibles", "Izq. = frases típicas" },
-    L2 = { "L2", "Mantenido" }, R2 = { "R2", "Mantenido" } } },
-  { id = "town", button = "Juego Ciudad", caption = "Juego Ciudad: solo lo que cambia", change = {
-    L4 = { "L4", "Viaje / Acuática", "Mantener = Ctrl" }, L5 = { "L5", "Lechúcico (R2 + L5: Oso)", "Mantener = Mayús" },
+  { id = "normal", button = "Normal", caption = "Sin mantener nada", change = {} },
+  { id = "l2", button = "L2", caption = "Mantén L2 + trasero", change = { L2 = { "L2", "Mantenido" } } },
+  { id = "r2", button = "R2", caption = "Mantén R2 + trasero", change = { R2 = { "R2", "Mantenido" },
+    RP = { "Pad derecho", "Rueda de emergencias", "(ver pantalla)" } } },
+  { id = "l2r2", button = "L2 + R2", caption = "Mantén L2 + R2 + trasero", change = { L2 = { "L2", "Mantenido" }, R2 = { "R2", "Mantenido" } } },
+  { id = "l1", button = "L1", caption = "Mantén L1 + trasero", change = { L1 = { "L1", "Mantenido" } } },
+  { id = "r1", button = "R1", caption = "Mantén R1 + trasero", change = { R1 = { "R1", "Mantenido" } } },
+  { id = "town", button = "Ciudad", caption = "Juego Ciudad", change = {
     SE = { "Vista (Select)", "Menú de foco", "Mantener = vuelve a Combate" } } },
 }
 local LEFT_COL  = { "L2", "L1", "SE", "DP", "LST", "LP" }
 local RIGHT_COL = { "R2", "R1", "ST", "AB", "RST", "RP" }
 local SCREEN = {   -- lo que sale en la pantalla de la Deck en cada vista
   normal = { icons = { { "L2 + pad izq.: elegir del grupo", { "yb_me", "yb_p1", "yb_p2", "yb_p3", "yb_p4" }, 5, 44 } },
-             text = { "Botones traseros: toque = forma, mantener = extra.", "Mantén R5 para emergencias y menús.",
-                      "L2 + R2 + botón: ruedas de Easy Controller." } },
-  r5 = { icons = { { "Menú del pad izquierdo", { "yb_map", "yb_bags", "yb_char", "yb_spells", "yb_talents", "yb_social",
-                     "yb_prof", "yb_mount", "yb_panel", "yb_ybmenu" }, 4, 38 },
-                   { "Rueda del pad derecho", { "yb_innervate", "yb_rebirth", "yb_barkskin", "yb_tranquility", "yb_frenzied",
-                     "yb_heal_me", "yb_poison", "yb_curse", "yb_natures_grasp" }, 5, 38 } },
-         text = { "\"Chat + Prof.\" abre ahora las frases de Easy Controller." } },
-  ec = { title = "Ruedas de Easy Controller", text = { "Mantén L2 + R2 y pulsa A, X, Y o B.",
-         "Apunta con el stick y suelta.", "Cruceta: arriba utilizables, abajo consumibles,", "izquierda frases típicas.",
-         "R3 (también con L2, R2 o los dos): modo sanador." } },
-  town = { title = "Juego Ciudad", text = { "Solo cambian L4 y L5 mantenidos:", "Ctrl y Mayús, para Ctrl/Mayús + clic",
-           "(enlazar objetos, partir montones).", " ", "Todo lo demás = juego Combate." } },
+             text = { "Traseros: toque = forma, mantener = extra.", "Con L2, R2, L2 + R2, L1 o R1: otras cosas",
+                      "(botones de arriba). Los lleva Controller Forever." } },
+  l2 = { title = "L2: defensa", text = { "Igual en todas las formas.", "Regeneración frenética te pasa a oso." } },
+  r2 = { icons = { { "R2 + pad derecho", { "yb_innervate", "yb_rebirth", "yb_barkskin", "yb_tranquility", "yb_frenzied",
+           "yb_heal_me", "yb_poison", "yb_curse", "yb_natures_grasp" }, 5, 38 } },
+         text = { "R2 + traseros: el ataque de cada forma." } },
+  l2r2 = { title = "Curas al foco", text = { "Al foco; sin foco, a tu objetivo", "amigo o a ti." } },
+  l1 = { title = "L1 mantenido", text = { "Pociones: Controller Forever coge", "la mejor que lleves en la bolsa." } },
+  r1 = { title = "R1 mantenido", text = { "Comida y bebida: la mejor que lleves.", "Mantener: venda / Claro de la Luna." } },
+  town = { title = "Juego Ciudad", text = { "L4 y L5 mantenidos: Mayús y Ctrl,", "para Ctrl/Mayús + clic",
+           "(enlazar objetos, partir montones).", "Todo lo demás = juego Combate." } },
 }
 
 -- Layout in UI units (page is about 972 x 446)
@@ -106,7 +131,9 @@ end
 local function placeBox(page, key, x, y, ax, ay, view)
   local b = map.boxes[key]
   local change = view.change[key]
-  local data = change or ((key == "RST" and YB.EC and YB.EC:Applied()) and RST_EC or LABELS[key])
+  local isBack = key == "L4" or key == "L5" or key == "R4" or key == "R5"
+  if isBack and view.id ~= "normal" then change = back(view.id)[key] end
+  local data = change or (isBack and back("normal")[key]) or ((key == "RST" and YB.EC and YB.EC:Applied()) and RST_EC or LABELS[key])
   local changed, dim = change ~= nil, view.id ~= "normal" and change == nil
   local n = #data - 1
   local h = 18 + 13 * n
@@ -185,11 +212,6 @@ local function drawScreen(page, viewId)
     local t = text("GameFontNormal"); t:ClearAllPoints(); t:SetPoint("TOPLEFT", page, "TOPLEFT", sx + 14, -ty); t:SetText(cfg.title)
     ty = ty + 20
   end
-  if cfg.id == "ec" and not (YB.EC and YB.EC:Applied()) then
-    local t = { unpack(cfg.text) }
-    table.insert(t, "|cffffff00Aún sin preparar: pestaña Easy Controller.|r")
-    cfg = { title = cfg.title, text = t }
-  end
   for _, l in ipairs(cfg.text or {}) do
     local t = text("GameFontHighlightSmall"); t:ClearAllPoints(); t:SetPoint("TOPLEFT", page, "TOPLEFT", sx + 14, -ty); t:SetText(l)
     ty = ty + 15
@@ -202,8 +224,8 @@ function YB:DeckMapBuild(page)
   map.page = page
   for i, v in ipairs(VIEWS) do
     local b = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
-    b:SetSize(110, 24); b:SetText(v.button)
-    b:SetPoint("TOPLEFT", (i - 1) * 116, 0)
+    b:SetSize(92, 24); b:SetText(v.button)
+    b:SetPoint("TOPLEFT", (i - 1) * 97, 0)
     b:SetScript("OnClick", function() YB:DeckMapShow(v.id) end)
     map.buttons[v.id] = b
   end
